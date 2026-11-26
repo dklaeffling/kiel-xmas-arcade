@@ -13,3 +13,5 @@
 @media(max-width:450px){.game-main{padding:0 10px 24px}.game-header{padding:14px 0 19px}.game-screen{padding:5px}.game-hud{top:7px;left:7px;right:7px}.hud-chip{font-size:.61rem;padding:6px 7px}.control-button{min-width:52px;min-height:50px}.control-button.jump{min-width:104px}.supply-stat{flex:1 1 42%;text-align:center}.supplier-stats{font-size:.68rem;grid-template-columns:1fr 1fr}.supplier-stats span:last-child{grid-column:1/3}}
 
 .card-gift{width:27px;height:27px;object-fit:contain}.card-santa{width:45px;height:54px;object-fit:contain}.supplier{width:38px;height:38px;object-fit:contain}.storm-cloud{width:38px;height:38px;object-fit:contain}.supply-parcel{width:27px;height:27px;object-fit:contain}.supplier-icon img{display:block;width:40px;height:40px}.storm-icon{width:46px;height:46px;object-fit:contain;flex:none}
+
+@media (hover:none) and (pointer:coarse){.touch-controls{display:flex}}
