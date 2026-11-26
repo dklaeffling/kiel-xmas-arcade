@@ -90,7 +90,7 @@
   }
   function draw() {
     ctx.clearRect(0,0,W,H);drawBackground(camera);
-    for(const g of gifts)if(!collected.includes(g)){const gx=g-camera;const giftY=GROUND-46-(g%3)*24;if(gx>-30&&gx<W+30)drawGift(gx,giftY);}
+    for(const g of gifts)if(!collected.includes(g)){const gx=g-camera;const giftY=GROUND-70-(g%3)*22;if(gx>-30&&gx<W+30)drawGift(gx,giftY);}
     for(const o of obstacles)drawObstacle(o);
     drawSanta();
     if(state==='ready'){
@@ -107,7 +107,7 @@
     if(player.y+player.h>=GROUND){player.y=GROUND-player.h;player.vy=0;player.grounded=true;}
     if(hitCooldown>0)hitCooldown-=dt;
     for(const o of obstacles){if(hitCooldown<=0&&player.x+player.w>o.x+7&&player.x<o.x+o.w-5&&player.y+player.h>GROUND-o.h+9){player.x=Math.max(10,player.x-68);player.vy=-260;hitCooldown=.9;message.textContent='Snowy slip! Santa and the tree are back on track.';}}
-    for(const g of gifts){const giftY=GROUND-46-(g%3)*24;const overlaps=player.x+player.w>g-9&&player.x<g+10&&player.y<giftY+8&&player.y+player.h>giftY-11;if(!collected.includes(g)&&overlaps){collected.push(g);message.textContent='A present rescued!';if(window.ArcadeAudio)window.ArcadeAudio.play('pickup');}}
+    for(const g of gifts){const giftY=GROUND-70-(g%3)*22;const overlaps=player.x+player.w>g-9&&player.x<g+10&&player.y<giftY+8&&player.y+player.h>giftY-11;if(!collected.includes(g)&&overlaps){collected.push(g);message.textContent='A present rescued!';if(window.ArcadeAudio)window.ArcadeAudio.play('pickup');}}
     camera=Math.max(0,Math.min(WORLD-W,player.x-240));updateHud();
     if(player.x>=WORLD-190)finish();
   }

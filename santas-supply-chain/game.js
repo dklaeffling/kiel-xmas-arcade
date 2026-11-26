@@ -48,6 +48,8 @@
     const cost = totalCost();
     const score = delivered * giftValue - cost;
     reveal.hidden = false;
+    reveal.classList.toggle('has-storm', Boolean(disrupted));
+    reveal.classList.toggle('clear-weather', !disrupted);
     document.getElementById('storm-icon').src = disrupted ? '../assets/supply-chain/storm.svg' : '../assets/supply-chain/clear.svg';
     document.getElementById('storm-title').textContent = disrupted ? 'A snowstorm hits!' : 'Clear skies!';
     let copy;
