@@ -11,7 +11,7 @@ Open `index.html` in a modern browser. No app install, build step, or back-end s
 
 ## Publish with GitHub Pages
 
-The intended host is a separate public GitHub repository and Pages project site; it will not replace an existing personal Pages site. On GitHub, enable Pages from the repository settings and select the project’s publishing branch and root folder. Ask before publishing the repository publicly.
+The intended host is a separate public GitHub repository and Pages project site; it will not replace an existing personal Pages site. On GitHub, enable Pages from **Settings → Pages** and select the branch containing the site files at its root. A project site uses an address like `https://yourname.github.io/kiel-christmas-arcade/`. The repository and published site are public on the free plan. Ask before creating the remote repository or publishing.
 
 ## Project notes
 
