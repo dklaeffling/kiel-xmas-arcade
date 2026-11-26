@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+<title id="title">Christmas Eve in Kiel</title><desc id="desc">A ferry crosses a snowy waterfront below a glowing institute building, pine trees, and Santa's sleigh.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#162344"/><stop offset="1" stop-color="#5b91a7"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#315f7a"/><stop offset="1" stop-color="#112d4b"/></linearGradient></defs>
+<rect width="760" height="410" fill="url(#sky)"/><circle cx="617" cy="79" r="34" fill="#fff1bf"/><circle cx="617" cy="79" r="49" fill="#ffedb0" opacity=".12"/>
+<g fill="#fff"><rect x="61" y="50" width="4" height="4"/><rect x="152" y="102" width="3" height="3"/><rect x="318" y="49" width="3" height="3"/><rect x="436" y="94" width="4" height="4"/><rect x="704" y="123" width="3" height="3"/><rect x="264" y="141" width="3" height="3"/></g>
+<path d="M0 235h760v175H0z" fill="url(#sea)"/><path d="M0 233h760v15H0z" fill="#e5f1ed"/>
+<!-- Kiel waterfront and trees -->
+<path d="M0 213h58v32H0zm58-21h52v53H58zm52 12h26v42h-26zm26-29h69v73h-69zm69 20h42v53h-42zm42-14h50v67h-50z" fill="#183b43"/>
+<path d="M25 212h-9l12-30 12 30h-7v19H25zm118 0h-10l13-35 13 35h-8v25h-8zm79 4h-9l11-27 11 27h-7v18h-6z" fill="#326d56"/>
+<!-- Institute-like warm building -->
+<rect x="307" y="138" width="190" height="111" fill="#e8d7ae"/><rect x="293" y="128" width="218" height="18" fill="#c95754"/><rect x="321" y="157" width="26" height="30" fill="#ffc96d"/><rect x="362" y="157" width="26" height="30" fill="#ffc96d"/><rect x="403" y="157" width="26" height="30" fill="#ffc96d"/><rect x="444" y="157" width="26" height="30" fill="#ffc96d"/><rect x="379" y="198" width="43" height="51" fill="#536f74"/><rect x="386" y="205" width="29" height="44" fill="#ffc96d"/><rect x="307" y="189" width="190" height="6" fill="#bd9f76"/><path d="M283 247h239v10H283z" fill="#dbe9e4"/>
+<text x="402" y="177" text-anchor="middle" font-family="monospace" font-size="7" fill="#473c38">INSTITUTE</text>
+<!-- ferry -->
+<path d="M75 290h218l-22 42H104z" fill="#f6eee0"/><rect x="121" y="265" width="116" height="25" fill="#e2f0ed"/><rect x="143" y="272" width="17" height="10" fill="#6e9aab"/><rect x="169" y="272" width="17" height="10" fill="#6e9aab"/><rect x="195" y="272" width="17" height="10" fill="#6e9aab"/><rect x="176" y="251" width="8" height="14" fill="#f3f0e2"/><path d="M177 249h6l-3-12z" fill="#e65b55"/><rect x="91" y="337" width="215" height="4" fill="#8dbac4" opacity=".65"/><rect x="110" y="356" width="172" height="3" fill="#8dbac4" opacity=".4"/>
+<!-- shoreline snow -->
+<path d="M0 344h760v66H0z" fill="#f2f2e7"/><path d="M0 344q70-12 142 0t148 0 154 0 155 0 161 0v18H0z" fill="#fffaf0"/>
+<!-- glowing trees -->
+<g><path d="M538 308h-48l25-59 25 59z" fill="#2c7159"/><path d="M547 333h-66l33-72z" fill="#24614f"/><rect x="514" y="333" width="13" height="21" fill="#78513f"/><circle cx="512" cy="296" r="3" fill="#ffc96d"/><circle cx="528" cy="318" r="3" fill="#e75a58"/><path d="M694 299h-42l21-52z" fill="#2c7159"/><path d="M701 324h-56l28-68z" fill="#24614f"/><rect x="673" y="324" width="12" height="22" fill="#78513f"/><circle cx="674" cy="288" r="3" fill="#ffc96d"/><circle cx="684" cy="310" r="3" fill="#e75a58"/></g>
+<!-- Santa silhouette -->
+<g transform="translate(512 73)" fill="#e75a58"><rect x="0" y="12" width="29" height="13"/><rect x="11" y="0" width="14" height="12"/><rect x="20" y="-5" width="14" height="7" fill="#fff3df"/><rect x="18" y="25" width="6" height="8" fill="#714737"/><rect x="35" y="9" width="29" height="4" fill="#78513f"/><circle cx="66" cy="9" r="4" fill="#ffc96d"/><path d="M9 26 0 38h42L31 26z" fill="#a33c48"/></g>
+<g fill="#fff"><rect x="25" y="287" width="4" height="4"/><rect x="345" y="87" width="4" height="4"/><rect x="581" y="211" width="3" height="3"/><rect x="740" y="268" width="4" height="4"/></g>
+</svg>

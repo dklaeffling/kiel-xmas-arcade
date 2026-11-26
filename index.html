@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a37">
+  <meta name="description" content="Two quick Christmas games from Kiel. Choose your mission and play on phone or laptop.">
+  <title>Kiel Christmas Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="shared/audio.js" defer></script>
+</head>
+<body class="home-page">
+  <div class="snow-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Kiel Christmas Arcade home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>Kiel Christmas <strong>Arcade</strong></span>
+    </a>
+    <button class="sound-toggle" type="button" aria-pressed="false" data-sound-toggle>
+      <span aria-hidden="true">♪</span> Sound off
+    </button>
+  </header>
+
+  <main class="home-main">
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A little festive fun from Kiel</p>
+        <h1 id="welcome-title">Choose your<br><span>Christmas mission</span></h1>
+        <p class="hero-text">Snowy streets, very busy elves, and a Christmas deadline. Pick a game and see how your mission goes.</p>
+        <a class="pixel-button hero-button" href="#games">Pick a game <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art-frame">
+        <img class="hero-art" src="assets/kiel-christmas-hero.svg" alt="A snowy Kiel waterfront with a ferry, a glowing institute building, and Santa flying overhead">
+        <div class="art-caption">Kiel · Christmas Eve</div>
+      </div>
+    </section>
+
+    <section class="games-section" id="games" aria-labelledby="games-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Two games · one festive challenge</p>
+          <h2 id="games-title">What will Santa do?</h2>
+        </div>
+        <p class="section-note">Both take just a few minutes<br>and work on phones and laptops.</p>
+      </div>
+      <div class="game-grid">
+        <article class="game-card runner-card">
+          <div class="card-art card-art-runner" aria-hidden="true">
+            <span class="moon-pixel"></span><span class="card-pine pine-one">♠</span><span class="card-pine pine-two">♠</span>
+            <span class="card-gift gift-one">🎁</span><span class="card-gift gift-two">🎁</span>
+            <span class="card-santa">🎅</span>
+          </div>
+          <div class="card-content">
+            <p class="game-label"><span class="label-dot label-red"></span> Run · Jump · Deliver</p>
+            <h3>Sleighing Kiel</h3>
+            <p>Pull an enormous Christmas tree through snowy Kiel. Dodge the obstacles, grab presents, and get it into the Institute’s main hall.</p>
+            <div class="card-footer"><span class="play-time">~3 minutes</span><a class="pixel-button" href="sleighing-kiel/index.html">Play game <span aria-hidden="true">→</span></a></div>
+          </div>
+        </article>
+
+        <article class="game-card supply-card">
+          <div class="card-art card-art-supply" aria-hidden="true">
+            <span class="supply-snow">❄</span><span class="supply-snow supply-snow-two">❄</span>
+            <span class="route route-one"></span><span class="route route-two"></span><span class="route route-three"></span>
+            <span class="supplier supplier-home">🏠</span><span class="supplier supplier-friend">🏭</span><span class="supplier supplier-far">🚢</span>
+            <span class="storm-cloud">☁</span><span class="supply-parcel">🎁</span>
+          </div>
+          <div class="card-content">
+            <p class="game-label"><span class="label-dot label-gold"></span> Plan · Source · Deliver</p>
+            <h3>Santa’s Supply Chain</h3>
+            <p>Choose where to source the presents. Concentrate on the cheap option for a bigger payoff—or spread orders across locations to hedge against a storm.</p>
+            <div class="card-footer"><span class="play-time">~4 minutes</span><a class="pixel-button" href="santas-supply-chain/index.html">Play game <span aria-hidden="true">→</span></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Made for a merry Christmas in Kiel</span><span aria-hidden="true">✦ ❄ ✦</span></footer>
+</body>
+</html>
