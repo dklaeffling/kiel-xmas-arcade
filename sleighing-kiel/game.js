@@ -113,7 +113,7 @@
   }
   function loop(now){if(state==='won')return;const dt=lastTime?Math.min(.035,(now-lastTime)/1000):0;lastTime=now;update(dt);draw();if(state==='playing')requestAnimationFrame(loop);}
   const keyMap={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'jump',' ':'jump',w:'jump'};
-  window.addEventListener('keydown',(e)=>{const k=keyMap[e.key];if(!k)return;e.preventDefault();if(state==='ready')reset();keys.add(k);});
+  window.addEventListener('keydown',(e)=>{if(e.target instanceof Element&&e.target.closest('button,a,input,textarea,select,[contenteditable="true"]'))return;const k=keyMap[e.key];if(!k)return;e.preventDefault();if(state==='ready')reset();keys.add(k);});
   window.addEventListener('keyup',(e)=>{const k=keyMap[e.key];if(k)keys.delete(k);});
   document.querySelectorAll('[data-control]').forEach((button)=>{
     const control=button.dataset.control;
