@@ -252,3 +252,31 @@ User feedback: unclear what to do, unclear whether a storm hits (one cloud sat o
 
   The luck-spread limit in the balance test was raised from 35 to 45, because sinking parcels add luck.
 - **First scenario:** a Baltic storm every week. The cards are: week 1 Baltic deal, week 2 export controls, week 3 canal, week 4 toy craze. The reacting player scores 36.
+
+## Addendum 4: clear forecast (2026-12-09)
+- **One storm front a week.** In 80 % of weeks one sea route lies under a storm front, with a risk of 50–80 %. The other route is calm, with a risk of 0–20 %. Without a front, both routes are calm.
+- **Every shown percentage is the true chance.** At most one route is stormy, so the two risks never add up to more than 100 %. Before this change, two high risks could add up to more than 100 %, and the second route's true chance was then lower than shown.
+- **Simulation, 2,000 scenarios.**
+
+  | Strategy | Mean score | Beats the reacting player in |
+  |---|---|---|
+  | Reacting player | 37.3 | — |
+  | All Faraway (best fixed) | 32.9 | 27 % |
+
+  Score percentiles of the reacting player:
+
+  | Percentile | Score |
+  |---|---|
+  | 10th | 16 |
+  | 25th | 24 |
+  | 75th | 51 |
+  | 90th | 57 |
+
+- **First scenario.** Every storm hits a route the forecast showed as stormy. The reacting player scores 47.
+
+  | Week | Card | Forecast | Storm |
+  |---|---|---|---|
+  | 1 | Baltic deal | Baltic stormy | hits the Baltic |
+  | 2 | export controls | Faraway stormy | misses |
+  | 3 | canal | Baltic stormy | hits the Baltic |
+  | 4 | toy craze | Baltic stormy | hits the Baltic |

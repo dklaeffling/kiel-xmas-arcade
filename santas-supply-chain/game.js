@@ -5,8 +5,8 @@ import { t, setText } from '../shared/i18n.js?v=20261209-9';
 import {
   CONFIG, SUPPLIERS, newGame, orderLimits, orderCost, resolveWeek, isOver, finalScore, endTitle,
   firstGameFlag, pickScenario, createScenario, arrivalWeek, planCoverage, demandAt
-} from './supply-sim.js?v=20261209-5';
-import { createMap } from './map.js?v=20261209-6';
+} from './supply-sim.js?v=20261209-6';
+import { createMap } from './map.js?v=20261209-7';
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -29,7 +29,7 @@ import { createMap } from './map.js?v=20261209-6';
   let paidCoins = null;  // coin chip value while a week plays (before next week's income)
 
   const signed = n => `${n >= 0 ? '+' : ''}${n}`;
-  const riskClass = r => (r < 0.2 ? 'lo' : r < 0.35 ? 'mid' : 'hi');
+  const riskClass = r => (r >= 0.5 ? 'hi' : 'lo'); // storm front (red) or calm (green)
   // "1 North Pole, 3 Baltic" from per-supplier counts.
   const listOf = counts => SUPPLIERS.filter(n => counts[n]).map(n => `${counts[n]} ${t(`supply.${n}.name`)}`).join(', ');
 
@@ -101,7 +101,7 @@ import { createMap } from './map.js?v=20261209-6';
       const riskTag = row.querySelector('[data-risk]');
       const risk = name === 'home' ? 0 : week.risk[name];
       riskTag.textContent = !l.available ? (l.late ? `🎄 ${t('supply.late')}` : t('supply.closed'))
-        : name === 'home' ? t('supply.noStorms') : `⛈ ${Math.round(risk * 100)}%`;
+        : name === 'home' ? t('supply.noStorms') : `${risk >= 0.5 ? '⛈' : '🌤'} ${Math.round(risk * 100)}%`; // storm front vs calm
       riskTag.className = `supply-tag ${l.available ? riskClass(risk) : 'hi'}`;
       row.classList.toggle('closed', !l.available);
       row.querySelector('[data-step="-1"]').disabled = !deciding || orders[name] === 0;

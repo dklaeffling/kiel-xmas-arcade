@@ -207,8 +207,11 @@ export function mulberry32(seed) {
 
 // Tunable scenario parameters (see the balance test).
 export const SCENARIO_PARAMS = {
-  friendRisk: [0, 0.7],
-  distantRisk: [0, 0.8],
+  // Clear forecast: most weeks one sea route lies under a storm front (clearly stormy),
+  // the other route is clearly calm. At most one stormy route, so the shown % is the true chance.
+  stormyWeekChance: 0.8,
+  calmRisk: [0, 0.2],
+  stormyRisk: [0.5, 0.8],
   calmChance: 0.25
 };
 
@@ -226,7 +229,11 @@ export function createScenario(seed, params = SCENARIO_PARAMS) {
   const used = new Set();
   const weeks = [];
   for (let w = 0; w < CONFIG.weeks; w++) {
-    const risk = { friend: between(params.friendRisk), distant: between(params.distantRisk) };
+    const front = rng() < params.stormyWeekChance ? (rng() < 0.5 ? 'friend' : 'distant') : null;
+    const risk = {
+      friend: between(front === 'friend' ? params.stormyRisk : params.calmRisk),
+      distant: between(front === 'distant' ? params.stormyRisk : params.calmRisk)
+    };
     const u = rng();
     const storm = u < risk.friend ? 'friend' : u < risk.friend + risk.distant ? 'distant' : null;
     const deck = (w < 2 ? EARLY_EVENTS : LATE_EVENTS).filter(e => !used.has(e));
@@ -244,10 +251,10 @@ const fixedWeek = (friend, distant, storm, event) => Object.freeze({
 export const FIRST_SCENARIO = Object.freeze({
   id: 'first',
   weeks: Object.freeze([
-    fixedWeek(0.15, 0.3, 'friend', 'balticDeal'),       // cheap Baltic, but even a small storm risk can sink it
-    fixedWeek(0.3, 0.3, 'friend', 'exportControls'),    // no Faraway this week
-    fixedWeek(0.35, 0.3, 'friend', 'canal'),            // chokepoint holds Faraway ships at sea
-    fixedWeek(0.4, 0.3, 'friend', 'toyCraze')           // demand shock in Christmas week
+    fixedWeek(0.6, 0.1, 'friend', 'balticDeal'),        // cheap Baltic, but stormy: the storm hits
+    fixedWeek(0.1, 0.7, null, 'exportControls'),        // Faraway stormy and closed; the storm misses
+    fixedWeek(0.7, 0.15, 'friend', 'canal'),            // chokepoint holds Faraway ships; Baltic storm hits
+    fixedWeek(0.65, 0.2, 'friend', 'toyCraze')          // demand shock and a Baltic storm in Christmas week
   ])
 });
 

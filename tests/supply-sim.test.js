@@ -318,3 +318,19 @@ test('scenario cards fit their week: Faraway-order cards early, late cards only 
   for (const e of ['tariff', 'exportControls']) assert.ok(!LATE_EVENTS.includes(e));
   for (const e of ['iceberg', 'portStrike', 'toyCraze']) assert.ok(!EARLY_EVENTS.includes(e));
 });
+
+// ---- Clear forecast: each sea route is clearly calm or clearly stormy ----
+test('random weeks: at most one stormy route (50–80 %), the other calm (0–20 %), stormy in about 80 % of weeks', () => {
+  let stormyWeeks = 0, weeks = 0;
+  for (let seed = 1; seed <= 2000; seed++) {
+    for (const w of createScenario(seed).weeks) {
+      const risks = [w.risk.friend, w.risk.distant];
+      for (const r of risks) assert.ok((r >= 0 && r <= 0.2) || (r >= 0.5 && r <= 0.8), `seed ${seed}: risk ${r}`);
+      const stormy = risks.filter(r => r >= 0.5).length;
+      assert.ok(stormy <= 1, `seed ${seed}: two stormy routes`);
+      assert.ok(w.risk.friend + w.risk.distant <= 1); // the shown % is the true chance
+      stormyWeeks += stormy; weeks += 1;
+    }
+  }
+  assert.ok(Math.abs(stormyWeeks / weeks - 0.8) < 0.03, `stormy share ${stormyWeeks / weeks}`);
+});

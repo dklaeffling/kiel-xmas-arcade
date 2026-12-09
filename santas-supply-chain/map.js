@@ -3,7 +3,7 @@
 // parcels travel, the storm (if any) rains and flashes on one route and knocks the parcels
 // there into the sea, a banner says what happened, and arrivals reach Kiel.
 import { t } from '../shared/i18n.js?v=20261209-9';
-import { orderLimits } from './supply-sim.js?v=20261209-5';
+import { orderLimits } from './supply-sim.js?v=20261209-6';
 
 const W = 640, H = 400;
 const KIEL = { x: 128, y: 268 };
@@ -198,8 +198,9 @@ export function createMap(canvas) {
     for (const route of ['friend', 'distant']) {
       if (limits && !limits[route].available) continue;
       const c = cloudSpot(route), risk = week.risk[route];
-      drawCloud(c.x + Math.sin(now / 1500 + c.x) * 6, c.y, risk, now, { rain: risk });
-      label(`⛈ ${Math.round(risk * 100)}%`, c.x, c.y + 30 + risk * 14, risk >= 0.35 ? '#ff8f8c' : '#ffc96d');
+      const stormy = risk >= 0.5; // a storm front: dark rain cloud and a red label; calm: small light cloud
+      drawCloud(c.x + Math.sin(now / 1500 + c.x) * 6, c.y, risk, now, { rain: stormy ? risk : 0.1, dark: stormy ? 0.5 : 0 });
+      label(`${stormy ? '⛈' : '🌤'} ${Math.round(risk * 100)}%`, c.x, c.y + 30 + risk * 14, stormy ? '#ff8f8c' : '#8fe3b8');
     }
   }
 
