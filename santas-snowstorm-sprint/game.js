@@ -1,6 +1,6 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
 import { t, setText } from '../shared/i18n.js?v=20261209-7';
-import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './difficulty.js?v=20261209-5';
+import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './difficulty.js?v=20261209-6';
 
 (() => {
   const canvas = document.getElementById('sprint-canvas');
@@ -129,8 +129,9 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
 
   // Garland arch: two candy-cane posts with a thick garland and hanging lights.
   // The garland sits above ducking Santa and below standing Santa.
-  function drawArch(x, y) {
-    const ground=y+21, half=50, barBottom=ground-56, barTop=ground-76;
+  // half = half the width between the posts (wider for arches spanning several lanes).
+  function drawArch(x, y, half=50) {
+    const ground=y+21, barBottom=ground-56, barTop=ground-76;
     for(const px of [x-half,x+half]){
       for(let py=ground;py>barTop-6;py-=8)rect(px-4,py-8,8,8,((ground-py)/8)%2?'#fff5df':'#d7444d');
       rect(px-5,barTop-10,10,5,'#fff5df');
@@ -138,7 +139,8 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
     rect(x-half-2,barTop,half*2+4,barBottom-barTop,'#1f684f');
     for(let gx=x-half;gx<x+half;gx+=8)rect(gx,barTop+((gx/8)%2?2:6),6,5,'#2b8a63');
     const colors=['#e75a58','#ffc96d','#12699b','#f07828'];
-    for(let i=0;i<6;i++){const lx=x-half+10+i*16;rect(lx,barBottom,2,3,'#1f684f');rect(lx-2,barBottom+2,6,5,colors[i%4]);}
+    const lights=Math.floor((half*2-8)/16);
+    for(let i=0;i<lights;i++){const lx=x-half+10+i*16;rect(lx,barBottom,2,3,'#1f684f');rect(lx-2,barBottom+2,6,5,colors[i%4]);}
     rect(x-6,barTop-8,12,8,'#ae4248');rect(x-2,barTop-4,4,4,'#ffd26f'); // bow
   }
 
@@ -146,7 +148,11 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
     const x=laneX(hazard.lane,hazard.y);
     if(hazard.kind==='snowball')drawSnowball(x,hazard.y);
     else if(hazard.kind==='bauble')drawBauble(x,hazard.y,hazard.color);
-    else if(hazard.kind==='arch')drawArch(x,hazard.y);
+    else if(hazard.kind==='arch'){
+      // Wide arch: centred between its first and last lane, posts outside both.
+      const last=laneX(hazard.lane+(hazard.span||1)-1,hazard.y);
+      drawArch((x+last)/2,hazard.y,(last-x)/2+50);
+    }
     else if(hazard.kind==='present')drawPresent(x,hazard.y);
     else drawRoadTree(x,hazard.y);
   }
@@ -221,8 +227,8 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
   }
 
   const COLORS=['#f07828','#12699b'];
-  function makeHazard(lane,kind){
-    return {lane,kind,y:SPAWN_Y,color:COLORS[Math.floor(Math.random()*COLORS.length)]};
+  function makeHazard(lane,kind,span=1){
+    return {lane,kind,span,y:SPAWN_Y,color:COLORS[Math.floor(Math.random()*COLORS.length)]};
   }
 
   // Start the next obstacle pattern; returns how long it lasts (seconds).
@@ -230,8 +236,8 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
     const pattern=pickPattern(elapsed,Math.random);
     let longest=0;
     for(const step of pattern){
-      if(step.delay>0)pending.push({at:elapsed+step.delay,hazard:makeHazard(step.lane,step.kind)});
-      else hazards.push(makeHazard(step.lane,step.kind));
+      if(step.delay>0)pending.push({at:elapsed+step.delay,hazard:makeHazard(step.lane,step.kind,step.span)});
+      else hazards.push(makeHazard(step.lane,step.kind,step.span));
       longest=Math.max(longest,step.delay);
     }
     return longest;
@@ -271,7 +277,8 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
       const inCollisionZone=hazard.y>=PLAYER_Y-29&&hazard.y<=PLAYER_Y+20;
       const jumpedOver=JUMPABLE.includes(hazard.kind)&&jumpHeight()>42;
       const duckedUnder=hazard.kind==='arch'&&duckLeft>0&&jumpLeft<=0; // trees can never be jumped or ducked
-      if(hazard.lane===lane&&inCollisionZone&&!jumpedOver&&!duckedUnder){endRun();break;}
+      const inLane=lane>=hazard.lane&&lane<hazard.lane+hazard.span; // wide arches cover several lanes
+      if(inLane&&inCollisionZone&&!jumpedOver&&!duckedUnder){endRun();break;}
     }
     showTime();draw();
     if(state==='playing')requestAnimationFrame(loop);

@@ -52,17 +52,19 @@ function shuffledLanes(rng) {
   return lanes;
 }
 
-// Pattern weights by phase: [single, double, sequence, wall].
+// Pattern weights by phase: [single, double, sequence, wall, wide arch].
 function weightsAt(t) {
-  if (t < 45) return [1, 0, 0, 0];
-  if (t < 90) return [0.6, 0.4, 0, 0];
-  if (t < 150) return [0.4, 0.35, 0.25, 0];
-  return [0.25, 0.3, 0.25, 0.2];
+  if (t < 20) return [1, 0, 0, 0, 0];
+  if (t < 45) return [0.8, 0, 0, 0, 0.2];
+  if (t < 90) return [0.45, 0.35, 0, 0, 0.2];
+  if (t < 150) return [0.3, 0.3, 0.2, 0, 0.2];
+  return [0.2, 0.25, 0.2, 0.15, 0.2];
 }
 
 /**
- * Next obstacle pattern. Each hazard: { lane, kind, delay } where delay is
- * seconds after the pattern starts.
+ * Next obstacle pattern. Each hazard: { lane, kind, delay, span? } where delay
+ * is seconds after the pattern starts and span (wide arches only) is how many
+ * lanes it covers, starting at lane.
  */
 export function pickPattern(t, rng) {
   const weights = weightsAt(t);
@@ -87,6 +89,15 @@ export function pickPattern(t, rng) {
     const kinds = lanes.map(() => pickKind(rng));
     if (kinds.every(kind => kind === 'tree')) kinds[Math.floor(rng() * 3)] = 'arch';
     return lanes.map((lane, i) => ({ lane, kind: kinds[i], delay: 0 }));
+  }
+  if (shape === 4) {
+    // Wide garland arch: all three lanes (from 45 s) or two lanes, so dodging sideways doesn't help.
+    if (t >= 45 && rng() < 0.4) return [{ lane: 0, span: 3, kind: 'arch', delay: 0 }];
+    const start = rng() < 0.5 ? 0 : 1;
+    const arch = { lane: start, span: 2, kind: 'arch', delay: 0 };
+    // From 90 s the free lane may hold a tree: then ducking is the only way through.
+    if (t >= 90 && rng() < 0.5) return [arch, { lane: start === 0 ? 2 : 0, kind: 'tree', delay: 0 }];
+    return [arch];
   }
   return [{ lane: lanes[0], kind: pickKind(rng), delay: 0 }];
 }

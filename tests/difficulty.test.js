@@ -30,6 +30,8 @@ test('spawn gap shrinks to a floor of 0.55', () => {
   assert.equal(spawnGapAt(1000), 0.55);
 });
 
+const covered = h => Array.from({ length: h.span ?? 1 }, (_, i) => h.lane + i);
+
 test('only single hazards before 45 s', () => {
   for (let seed = 1; seed <= 500; seed++) {
     assert.equal(pickPattern(30, mulberry32(seed)).length, 1);
@@ -67,13 +69,16 @@ test('every pattern is survivable', () => {
     // Group hazards that arrive at the same moment.
     const groups = new Map();
     for (const h of pattern) {
-      assert.ok([0, 1, 2].includes(h.lane));
+      assert.ok(covered(h).every(l => [0, 1, 2].includes(l)), 'arch sticks out of the road');
+      if ((h.span ?? 1) > 1) assert.equal(h.kind, 'arch', 'only arches are wide');
       assert.ok(kinds.has(h.kind));
       if (!groups.has(h.delay)) groups.set(h.delay, []);
       groups.get(h.delay).push(h);
     }
     for (const [delay, group] of groups) {
-      assert.equal(new Set(group.map(h => h.lane)).size, group.length, 'two hazards in one lane at once');
+      const lanesUsed = group.flatMap(covered);
+      assert.equal(new Set(lanesUsed).size, lanesUsed.length, 'two hazards in one lane at once');
+      assert.ok(lanesUsed.length < 3 || group.some(h => h.kind !== 'tree'), 'every lane blocked by trees');
       assert.ok(group.filter(h => h.kind === 'tree').length < 3, 'three trees block every lane');
       if (delay > 0) assert.ok(delay >= DUCK_AFTER_JUMP, 'follow-up too soon to react');
     }
@@ -103,4 +108,25 @@ test('all five obstacle kinds appear in play', () => {
   const seen = new Set();
   for (let i = 0; i < 3000; i++) for (const h of pickPattern(200, rng)) seen.add(h.kind);
   assert.deepEqual([...seen].sort(), ['arch', 'bauble', 'present', 'snowball', 'tree']);
+});
+
+test('wide garland arches span 2 lanes from 20 s and all 3 lanes from 45 s', () => {
+  const spansAt = t => {
+    const rng = mulberry32(99), spans = new Set();
+    for (let i = 0; i < 3000; i++) for (const h of pickPattern(t, rng)) spans.add(h.span ?? 1);
+    return spans;
+  };
+  assert.deepEqual([...spansAt(10)], [1]);
+  assert.ok(spansAt(30).has(2) && !spansAt(30).has(3));
+  assert.ok(spansAt(60).has(2) && spansAt(60).has(3));
+});
+
+test('from 90 s a two-lane arch can come with a tree in the free lane', () => {
+  const rng = mulberry32(5);
+  let found = false;
+  for (let i = 0; i < 3000 && !found; i++) {
+    const p = pickPattern(120, rng);
+    found = p.some(h => h.span === 2) && p.some(h => h.kind === 'tree');
+  }
+  assert.ok(found);
 });
