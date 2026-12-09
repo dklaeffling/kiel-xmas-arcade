@@ -251,3 +251,39 @@ test('Faraway is closed (late) when its parcels would arrive after Christmas', (
   assert.throws(() => resolveWeek(at(calm, 2), o({ distant: 1 }), T), RangeError);
   assert.equal(orderLimits(at(calm, 2), T).home.late, false);
 });
+
+// ---- Clarity pass: arrival weeks, plan coverage, missed Christmas ----
+import { arrivalWeek, planCoverage } from '../santas-supply-chain/supply-sim.js';
+
+test('arrivalWeek gives the week an order placed now arrives in', () => {
+  const s = newGame(scenario({ 0: { event: 'canal' } }), T);
+  assert.equal(arrivalWeek(s, 'home', T), 0);
+  assert.equal(arrivalWeek(s, 'friend', T), 0);
+  assert.equal(arrivalWeek(s, 'distant', T), 3); // 2 weeks + canal
+  assert.equal(arrivalWeek(newGame(scenario(), T), 'distant', T), 2);
+});
+
+test('planCoverage splits this week into safe, at storm risk and missing', () => {
+  // Week 3 (index 2): 2 Faraway parcels arrive (at risk), 1 stored, ordering 1 North Pole + 1 Baltic.
+  const sc = scenario();
+  let s = newGame(sc, T);
+  s = resolveWeek(s, o({ distant: 2, home: 3, friend: 1 }), T).state; // 4 arrive, demand 3 → 1 stored
+  s = resolveWeek(s, o({ friend: 4 }), T).state;                     // 4 arrive, demand 4
+  assert.equal(s.stock, 1);
+  const cov = planCoverage(s, o({ home: 1, friend: 1 }), T);
+  assert.deepEqual(cov, { need: 5, safe: 2, atRisk: 3, missing: 0 });
+  // A parcel already delayed by a storm is safe now.
+  const stormy = scenario({ 0: { storm: 'friend' } });
+  const d = resolveWeek(newGame(stormy, T), o({ friend: 2 }), T).state;
+  assert.deepEqual(planCoverage(d, none, T), { need: 4, safe: 2, atRisk: 0, missing: 2 });
+});
+
+test('storm-hit parcels in the last week miss Christmas and are reported', () => {
+  const sc = scenario({ 3: { storm: 'friend' } });
+  let s = newGame(sc, T);
+  for (let i = 0; i < 3; i++) s = resolveWeek(s, none, T).state;
+  const { report } = resolveWeek(s, o({ friend: 3 }), T);
+  assert.equal(report.missed, 3); assert.equal(report.delayed.friend, 3);
+  const calm = resolveWeek(newGame(scenario(), T), o({ friend: 1 }), T).report;
+  assert.equal(calm.missed, 0);
+});

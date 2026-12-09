@@ -40,6 +40,24 @@ export function newGame(scenario, config = CONFIG) {
 
 export function isOver(state, config = CONFIG) { return state.week >= config.weeks; }
 
+// Week (0-based) an order placed now from `name` arrives in, including the canal delay.
+export function arrivalWeek(state, name, config = CONFIG) {
+  const event = state.scenario.weeks[state.week]?.event;
+  return state.week + config.suppliers[name].lead + (name === 'distant' && event === 'canal' ? 1 : 0);
+}
+
+// This week's plan for the Kiel bar: safe presents (stock, North Pole, parcels already
+// delayed once), presents at storm risk (other parcels arriving this week), and the gap.
+export function planCoverage(state, orders, config = CONFIG) {
+  const need = config.demand[state.week];
+  let safe = state.stock + (orders.home || 0), atRisk = orders.friend || 0;
+  for (const item of state.pipeline) {
+    if (item.arriveWeek !== state.week) continue;
+    if (item.delayed || item.supplier === 'home') safe += item.qty; else atRisk += item.qty;
+  }
+  return { need, safe, atRisk, missing: Math.max(0, need - safe - atRisk) };
+}
+
 // Prices, capacities and availability for the current week, after its event.
 export function orderLimits(state, config = CONFIG) {
   const event = state.scenario.weeks[state.week]?.event;
@@ -47,8 +65,7 @@ export function orderLimits(state, config = CONFIG) {
   for (const name of SUPPLIERS) {
     const s = config.suppliers[name];
     // `late`: parcels ordered now would only arrive after Christmas, so the supplier is closed.
-    const lead = s.lead + (name === 'distant' && event === 'canal' ? 1 : 0);
-    const late = state.week + lead >= config.weeks;
+    const late = arrivalWeek(state, name, config) >= config.weeks;
     limits[name] = { price: s.price, capacity: s.capacity, available: !late, late };
   }
   if (event === 'tariff') limits.distant.price += 1;
@@ -130,7 +147,8 @@ export function resolveWeek(state, orders, config = CONFIG) {
 
   const report = {
     week: w, event: week.event, storm: week.storm, orders: ord, cost,
-    arrived, delayed, melted, demand, served: servedNow, stored: stock, fee
+    arrived, delayed, melted, demand, served: servedNow, stored: stock, fee,
+    missed: w + 1 >= config.weeks ? delayed.friend + delayed.distant : 0 // delayed past Christmas
   };
   const next = {
     ...state, week: nextWeek, coins, stock, pipeline: remaining.filter(item => item.arriveWeek < config.weeks),
