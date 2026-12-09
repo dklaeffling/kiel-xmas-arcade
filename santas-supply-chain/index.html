@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101a37">
-  <title>Santa’s Supply Chain · Kiel Christmas Arcade</title><link rel="stylesheet" href="../styles.css?v=20261209-17">
-  <script type="module" src="../shared/i18n.js?v=20261209-9"></script>
-  <script type="module" src="../shared/audio.js?v=20261209-6"></script>
-  <script type="module" src="../shared/welcome.js?v=20261209-6"></script>
+  <title>Santa’s Supply Chain · Kiel Christmas Arcade</title><link rel="stylesheet" href="../styles.css?v=20261209-18">
+  <script type="module" src="../shared/i18n.js?v=20261209-10"></script>
+  <script type="module" src="../shared/audio.js?v=20261209-7"></script>
+  <script type="module" src="../shared/welcome.js?v=20261209-7"></script>
 </head>
 <body class="game-page">
   <div class="snow-layer" aria-hidden="true"></div>
@@ -29,7 +29,7 @@
                   <li><span class="rule-icons rule-emoji" aria-hidden="true">📰</span><span data-i18n="supply.intro.news"></span></li>
                   <li><span class="rule-icons"><img src="../assets/gift-pixel.svg" alt=""></span><span data-i18n="supply.intro.plan"></span></li>
                 </ul>
-                <p class="supply-goal" data-i18n="supply.intro.goal"></p>
+                <div class="supply-goal"><strong data-i18n="supply.intro.goal"></strong><span data-i18n="supply.intro.points"></span><small data-i18n="supply.intro.extra"></small></div>
                 <button class="pixel-button" type="button" id="start-button"><span data-i18n="supply.start">Start week 1</span> <span aria-hidden="true">→</span></button>
               </div>
             </div>
@@ -46,7 +46,8 @@
                 <div class="new-best" data-new-best hidden><span data-i18n="score.best">New best!</span></div>
                 <div class="result-card">
                   <h2 id="end-title"></h2>
-                  <p class="score-pill" id="end-score"></p>
+                  <p class="supply-end-served" id="end-score"></p>
+                  <p class="score-pill" id="end-formula"></p>
                   <p class="leaderboard-submit-status" id="leaderboard-status" role="status"></p>
                   <div class="result-actions"><a class="secondary-button" href="../index.html" data-i18n="common.otherGame">Choose another game</a><button class="pixel-button" id="replay-button" type="button"><span data-i18n="common.playAgain">Play again</span> <span aria-hidden="true">↻</span></button></div>
                 </div>
@@ -58,7 +59,7 @@
             <p class="supply-task" id="task-line" aria-live="polite"></p>
             <div class="supply-coach" id="coach" hidden><p id="coach-text"></p><button class="secondary-button" type="button" id="coach-ok" data-i18n="supply.coach.ok">Got it</button></div>
             <div class="supply-bar" id="kiel-plan" aria-hidden="true"><span class="bar-safe" id="kiel-safe"></span><span class="bar-risk" id="kiel-risk"></span></div>
-            <div class="supply-legend" aria-hidden="true"><span><i class="bar-safe"></i><span data-i18n="supply.legend.safe"></span></span><span><i class="bar-risk"></i><span data-i18n="supply.legend.risk"></span></span></div>
+            <div class="supply-legend" aria-hidden="true"><span class="supply-surplus" id="kiel-surplus"></span><span><i class="bar-safe"></i><span data-i18n="supply.legend.safe"></span></span><span><i class="bar-risk"></i><span data-i18n="supply.legend.risk"></span></span></div>
             <div class="supply-forecast" id="forecast"></div>
             <p class="supply-rule" data-i18n="supply.stormRule"></p>
             <div class="supply-event" id="event-card"><span class="supply-event-icon" id="event-icon" aria-hidden="true"></span><div><strong id="event-title"></strong><span id="event-effect"></span></div></div>
@@ -86,6 +87,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="game.js?v=20261209-17"></script>
+  <script type="module" src="game.js?v=20261209-18"></script>
 </body>
 </html>

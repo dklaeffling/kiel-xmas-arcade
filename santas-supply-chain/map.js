@@ -2,8 +2,8 @@
 // draw(state) shows the "look & decide" view; play(report, before, after) animates one week:
 // parcels travel, the storm (if any) rains and flashes on one route and knocks the parcels
 // there into the sea, a banner says what happened, and arrivals reach Kiel.
-import { t } from '../shared/i18n.js?v=20261209-9';
-import { orderLimits } from './supply-sim.js?v=20261209-6';
+import { t } from '../shared/i18n.js?v=20261209-10';
+import { orderLimits } from './supply-sim.js?v=20261209-7';
 
 const W = 640, H = 400;
 const KIEL = { x: 128, y: 268 };

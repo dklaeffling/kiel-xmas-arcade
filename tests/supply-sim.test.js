@@ -334,3 +334,14 @@ test('random weeks: at most one stormy route (50–80 %), the other calm (0–20
   }
   assert.ok(Math.abs(stormyWeeks / weeks - 0.8) < 0.03, `stormy share ${stormyWeeks / weeks}`);
 });
+
+// ---- Points shown per week add up to the final score ----
+import { weekPoints } from '../santas-supply-chain/supply-sim.js';
+test('weekPoints = 5 per present on time − coins spent that week (fee included); they sum to the final score', () => {
+  const sc = scenario({ 1: { storm: 'friend' } });
+  const { state, reports } = play(sc, [o({ home: 1, friend: 3 }), o({ friend: 4 }), o({ home: 1, friend: 4 }), o({ home: 1, friend: 4 })]);
+  assert.ok(reports[0].fee > 0); // one extra present stored → a fee is part of week 1
+  const r0 = reports[0];
+  assert.equal(weekPoints(r0, T), T.presentValue * r0.served - r0.cost - r0.fee);
+  assert.equal(reports.reduce((n, r) => n + weekPoints(r, T), 0), finalScore(state, T));
+});

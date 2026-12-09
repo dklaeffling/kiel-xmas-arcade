@@ -175,6 +175,11 @@ export function finalScore(state, config = CONFIG) {
   return config.presentValue * state.served - state.spent;
 }
 
+// Points earned in one week: 5 per present on time minus the coins spent that week (orders + fee).
+export function weekPoints(report, config = CONFIG) {
+  return config.presentValue * report.served - report.cost - report.fee;
+}
+
 // End title from how the game went. Checked in this order:
 //   on time ≤ 60 % of demand          → bullwhip
 //   4+ presents left in stock    → just-in-case champion

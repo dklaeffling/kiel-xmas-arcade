@@ -1,12 +1,12 @@
 // Santa's Supply Chain: game flow (intro → 4 × [look & decide → watch → week summary] → end).
 // Rules live in supply-sim.js, the map in map.js; this file wires the HTML panel.
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-2';
-import { t, setText } from '../shared/i18n.js?v=20261209-9';
+import { t, setText } from '../shared/i18n.js?v=20261209-10';
 import {
   CONFIG, SUPPLIERS, newGame, orderLimits, orderCost, resolveWeek, isOver, finalScore, endTitle,
-  firstGameFlag, pickScenario, createScenario, arrivalWeek, planCoverage, demandAt
-} from './supply-sim.js?v=20261209-6';
-import { createMap } from './map.js?v=20261209-7';
+  firstGameFlag, pickScenario, createScenario, arrivalWeek, planCoverage, demandAt, weekPoints
+} from './supply-sim.js?v=20261209-7';
+import { createMap } from './map.js?v=20261209-8';
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -73,6 +73,8 @@ import { createMap } from './map.js?v=20261209-7';
     const pct = n => `${Math.min(100, (n / need) * 100)}%`;
     $('kiel-safe').style.width = pct(cov.safe);
     $('kiel-risk').style.width = pct(Math.min(cov.atRisk, Math.max(0, need - cov.safe)));
+    const extra = cov.safe + cov.atRisk - need; // more than Kiel needs → goes to the warehouse
+    $('kiel-surplus').textContent = extra > 0 ? t('supply.surplus', { n: extra }) : '';
     renderForecast();
     $('event-icon').textContent = EVENT_ICONS[week.event];
     $('event-title').textContent = t(`supply.event.${week.event}.title`);
@@ -128,6 +130,7 @@ import { createMap } from './map.js?v=20261209-7';
     if (r.melted) items.push(`<li class="bad">🧊 ${t('supply.sum.melted', { n: r.melted })}</li>`);
     items.push(`<li>${t('supply.sum.spent', { n: r.cost + r.fee })}</li>`);
     items.push(`<li>${t('supply.sum.stored', { n: r.stored })}</li>`);
+    items.push(`<li class="points">${t('supply.sum.points', { served: r.served, coins: r.cost + r.fee, points: signed(weekPoints(r)) })}</li>`);
     $('sum-list').innerHTML = items.join('');
     $('next-label').textContent = t(isOver(state) ? 'supply.toEnd' : 'supply.next');
   }
@@ -165,7 +168,8 @@ import { createMap } from './map.js?v=20261209-7';
 
   function renderEnd() {
     setText($('end-title'), endTitle(state));
-    $('end-score').textContent = t('supply.end.score', { served: state.served, total: state.reports.reduce((n, r) => n + r.demand, 0), spent: state.spent, score: signed(finalScore(state)) });
+    $('end-score').textContent = t('supply.end.score', { served: state.served, total: state.reports.reduce((n, r) => n + r.demand, 0) });
+    $('end-formula').textContent = t('supply.end.formula', { served: state.served, spent: state.spent, score: finalScore(state) });
   }
 
   let gameId = 0; // ignores a slow leaderboard answer from a previous game

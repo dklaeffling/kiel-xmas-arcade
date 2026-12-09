@@ -53,7 +53,7 @@ test('every Supply Chain key used by the game exists in both languages', async (
     'supply.thisWeek', 'supply.legend.safe', 'supply.legend.risk', 'supply.stormRule', 'supply.noStorms',
     'supply.banner.storm', 'supply.banner.lost', 'supply.banner.lostOne', 'supply.banner.none',
     'supply.banner.clear', 'supply.sum.title', 'supply.sum.onTime', 'supply.sum.arrived', 'supply.sum.nothing',
-    'supply.sum.lost', 'supply.sum.melted', 'supply.sum.spent', 'supply.sum.stored',
+    'supply.sum.lost', 'supply.sum.melted', 'supply.sum.points', 'supply.intro.points', 'supply.intro.extra', 'supply.end.formula', 'supply.surplus', 'supply.sum.spent', 'supply.sum.stored',
     'supply.next', 'supply.toEnd',
     ...['comparative', 'interdependence', 'derisking', 'autonomy', 'justInCase', 'bullwhip'].map(k => `supply.title.${k}`),
     ...EVENTS.flatMap(e => [`supply.event.${e}.title`, `supply.event.${e}.effect`])
