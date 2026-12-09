@@ -23,7 +23,7 @@ The site works, but feedback from the user's saved comments is that it looks "AI
 
 - Any copyrighted music or recordings (e.g. the supplied "Last Christmas" MP3 must not be used or committed).
 - Text-heavy, boxy, template-looking layout coming back.
-- Sound that plays without the user's choice (the welcome pop-up's start button is that choice; a "without sound" option must be offered).
+- Sound that starts without a user click (music starts only from the welcome pop-up's confirm click or, for returning visitors with sound on, their first interaction). The ♪ button must always be visible to switch it off.
 - A heavy page that loads slowly on phones (no large audio files).
 
 ## Constraints
@@ -67,17 +67,17 @@ Feel: a gallery wall. Large dark "museum" space, generous whitespace, few words,
    🏆 top 3            🏆 top 3            🏆 top 3            line, tiny top-3
 ```
 - *(Assistant's call)* The framed "artworks" reuse and restyle the existing layered card scenes (pines, road, suppliers, Santa, gifts); no new illustration assets.
-- **Remove:** eyebrow lines ("A little festive fun from Kiel", "Three games · one festive challenge"), the "What will Santa do?" heading and its side note, hero paragraph, game description paragraphs, play-time labels, the "Made for a merry Christmas in Kiel" footer text, the nickname explanation sentence.
-- **Keep:** site name, one hero headline, one Play button, sound toggle, game names, short verb line, leaderboards (shown compact: top 3 visible; full top 5 still available on hover/tap or on the game page — builder's call), falling snow, pixel assets.
-- **Welcome pop-up (first thing a visitor sees):** if no nickname is saved, a small pixel-framed dialog opens over the hub: one name field, a primary button "Let's go ♪" (saves the name, switches sound on, starts the music — the click satisfies browser autoplay rules) and a small secondary "Play without sound" link (saves the name, sound stays off). Short privacy hint inside the dialog: name and scores are public, no real name needed. Empty name is allowed (falls back to a default like "Santa's helper") so nobody is blocked. Returning visitors with a saved nickname don't see it; the name stays editable via the compact field below.
-- **Nickname:** a single compact inline field (e.g. near the header or above the gallery) with placeholder text only; the "public to colleagues" privacy note stays reachable in short form (e.g. as the input's helper on focus or a title attribute) since it is a real disclosure.
+- **Remove:** eyebrow lines ("A little festive fun from Kiel", "Three games · one festive challenge"), the "What will Santa do?" heading and its side note, hero paragraph, game description paragraphs, play-time labels, the "Made for a merry Christmas in Kiel" footer text, the whole nickname panel and its explanation sentence.
+- **Keep:** site name, one hero headline, one Play button, icon-only ♪ toggle, game names, short verb line, leaderboards (shown compact: top 3 visible; full top 5 still available on hover/tap or on the game page — builder's call), falling snow, pixel assets.
+- **Welcome pop-up (first thing a visitor sees):** if no nickname is saved, a small pixel-framed dialog opens over the hub with only a name field (placeholder "Your name") and one small confirm button (e.g. "→"). No explanatory text. Confirming saves the name, switches sound on and starts the music (the click satisfies browser autoplay rules). Empty name allowed (falls back to "Santa's helper"). Returning visitors with a saved nickname don't see it.
+- **Changing the name:** no separate nickname panel. The saved name appears small in the header next to ♪; clicking it reopens the same pop-up. *(Assistant's call)* No privacy note text — a name on a public leaderboard is self-evident from context and the placeholder doesn't ask for a real name.
 - **Look:** dark matte background, thin cream frame lines or pixel-border frames around artworks, subtle spotlight gradients above each piece, large confident type (pixel display face for headings, clean sans for the little text that remains), warm gold/cranberry accents, small numbered placards. Hover/tap: artwork lifts slightly, spotlight brightens.
 - Mobile: gallery becomes a single column, same placards.
 - Game pages get the same header and visual language; trim their extra copy in the same spirit (keep only controls hints and result text needed to play).
 
 ### 3. Music and sound (`shared/audio.js`)
 - Extend the existing `ArcadeAudio` module with a small chiptune sequencer (square/triangle oscillators, a simple bass + melody, short note envelopes) playing a loop of public-domain carols: Jingle Bells, O Tannenbaum, Deck the Halls.
-- Sound stays **off by default**; the existing toggle (persisted in `localStorage`) switches music and effects together. Music starts only after the user turns sound on (also satisfies browser autoplay rules).
+- Sound is switched **on by confirming the welcome pop-up**; afterwards a small icon-only ♪ button at the top of every page (no "Sound on/off" text; struck through or dimmed when off) toggles music and effects together, persisted in `localStorage`.
 - Music plays on the homepage and in all games; low volume, ducks/continues under existing effects (bell, pickup, storm). Each page load restarts the loop (no cross-page continuity needed).
 - Pause music when the tab is hidden.
 - *(Assistant's call)* When sound is already saved as "on", browsers still block audio until a user gesture: music starts on the first click/tap/key press anywhere on the new page (the user already opted in). The toggle shows "Sound on" throughout.
