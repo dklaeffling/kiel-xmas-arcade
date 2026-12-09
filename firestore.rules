@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAnonymous() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    function validRecord() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['gameId', 'ownerUid', 'nickname', 'score', 'submittedAt'])
+        && data.keys().hasOnly(['gameId', 'ownerUid', 'nickname', 'score', 'submittedAt'])
+        && data.gameId in ['sleighing-kiel', 'snowstorm-sprint', 'santas-supply-chain']
+        && data.ownerUid == request.auth.uid
+        && data.nickname is string
+        && data.nickname.size() > 0
+        && data.nickname.size() <= 18
+        && data.score is number
+        && data.submittedAt == request.time
+        && (
+          (data.gameId == 'sleighing-kiel' && data.score >= 0.1 && data.score <= 1000)
+          || (data.gameId == 'snowstorm-sprint' && data.score >= 0 && data.score <= 180)
+          || (data.gameId == 'santas-supply-chain' && data.score >= -12 && data.score <= 12)
+        );
+    }
+
+    function scoreImproved() {
+      return request.resource.data.gameId == resource.data.gameId
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && (
+          (resource.data.gameId == 'sleighing-kiel'
+            && request.resource.data.score < resource.data.score)
+          || (resource.data.gameId != 'sleighing-kiel'
+            && request.resource.data.score > resource.data.score)
+          || (request.resource.data.score == resource.data.score
+            && request.resource.data.nickname != resource.data.nickname)
+        );
+    }
+
+    match /scores/{scoreId} {
+      allow read: if true;
+      allow create: if isAnonymous()
+        && validRecord()
+        && scoreId == request.resource.data.gameId + '_' + request.auth.uid;
+      allow update: if isAnonymous()
+        && validRecord()
+        && scoreId == resource.data.gameId + '_' + request.auth.uid
+        && scoreImproved();
+      allow delete: if false;
+    }
+  }
+}

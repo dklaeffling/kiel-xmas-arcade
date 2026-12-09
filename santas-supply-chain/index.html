@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101a37">
-  <title>Santa’s Supply Chain · Kiel Christmas Arcade</title><link rel="stylesheet" href="../styles.css">
-  <script src="../shared/audio.js" defer></script><script src="game.js" defer></script>
+  <title>Santa’s Supply Chain · Kiel Christmas Arcade</title><link rel="stylesheet" href="../styles.css?v=20261208-1">
+  <script src="../shared/audio.js" defer></script>
 </head>
 <body class="game-page">
   <div class="snow-layer" aria-hidden="true"></div>
@@ -12,6 +12,7 @@
     <section class="game-shell">
       <div class="game-heading"><div><p class="eyebrow">Plan · source · deliver</p><h1>Santa’s Supply Chain</h1></div><p>Four parcels. One weather forecast.<br>How much risk will you take?</p></div>
       <div class="supply-game">
+        <div class="supply-holiday-trim" aria-hidden="true"><img src="../assets/garland-pixel.svg" alt=""><img class="holiday-candle" src="../assets/candle-pixel.svg" alt=""><img class="holiday-cookie" src="../assets/gingerbread-pixel.svg" alt=""></div>
         <p class="supply-intro">Choose where to source four presents. Use − and + to move parcels between suppliers; all four must be assigned before you dispatch. The cheaper supplier gives Santa the biggest possible score, but a storm could delay the whole shipment. Pay more to spread orders across locations and soften the hit. There’s no insurance—diversifying is the hedge.</p>
         <div class="supply-topline" aria-live="polite">
           <span class="supply-stat">PARCELS <strong id="assigned-count">4 / 4</strong></span>
@@ -38,10 +39,11 @@
         </div>
         <p class="supplier-risk-note">Weather forecast: 2 of 5 cards hit the distant port, 1 of 5 hits the Baltic route, and 2 of 5 are clear. The card is drawn after you dispatch; storms only delay parcels on the affected route.</p>
         <div class="dispatch-row"><p id="dispatch-guidance">All four parcels are assigned. Each delivered present earns 4 points; sourcing costs are deducted whether the parcel arrives or not.</p><button class="pixel-button" type="button" id="dispatch-button">Dispatch presents <span aria-hidden="true">→</span></button></div>
-        <div class="storm-reveal" id="storm-reveal" hidden aria-live="polite"><img class="storm-icon" id="storm-icon" src="../assets/supply-chain/storm.svg" alt=""><div><h2 id="storm-title">Snowstorm!</h2><p id="storm-copy"></p><p class="score-pill" id="score-result"></p></div></div>
+        <div class="storm-reveal" id="storm-reveal" hidden aria-live="polite"><img class="storm-icon" id="storm-icon" src="../assets/supply-chain/storm.svg" alt=""><div><h2 id="storm-title">Snowstorm!</h2><p id="storm-copy"></p><p class="score-pill" id="score-result"></p><p class="leaderboard-submit-status" id="leaderboard-status" role="status"></p></div></div>
         <div class="supply-controls"><a class="secondary-button" href="../index.html">Choose another game</a><button class="pixel-button" id="replay-button" type="button" hidden>Play again <span aria-hidden="true">↻</span></button></div>
       </div>
     </section>
   </main>
+  <script type="module" src="game.js?v=20261208-2"></script>
 </body>
 </html>

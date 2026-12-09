@@ -1,22 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
-<title id="title">Christmas Eve in Kiel</title><desc id="desc">A ferry crosses a snowy waterfront below a glowing institute building, pine trees, and Santa's sleigh.</desc>
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#162344"/><stop offset="1" stop-color="#5b91a7"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#315f7a"/><stop offset="1" stop-color="#112d4b"/></linearGradient></defs>
-<rect width="760" height="410" fill="url(#sky)"/><circle cx="617" cy="79" r="34" fill="#fff1bf"/><circle cx="617" cy="79" r="49" fill="#ffedb0" opacity=".12"/>
-<g fill="#fff"><rect x="61" y="50" width="4" height="4"/><rect x="152" y="102" width="3" height="3"/><rect x="318" y="49" width="3" height="3"/><rect x="436" y="94" width="4" height="4"/><rect x="704" y="123" width="3" height="3"/><rect x="264" y="141" width="3" height="3"/></g>
-<path d="M0 235h760v175H0z" fill="url(#sea)"/><path d="M0 233h760v15H0z" fill="#e5f1ed"/>
-<!-- Kiel waterfront and trees -->
-<path d="M0 213h58v32H0zm58-21h52v53H58zm52 12h26v42h-26zm26-29h69v73h-69zm69 20h42v53h-42zm42-14h50v67h-50z" fill="#183b43"/>
-<path d="M25 212h-9l12-30 12 30h-7v19H25zm118 0h-10l13-35 13 35h-8v25h-8zm79 4h-9l11-27 11 27h-7v18h-6z" fill="#326d56"/>
-<!-- Institute-like warm building -->
-<rect x="307" y="138" width="190" height="111" fill="#e8d7ae"/><rect x="293" y="128" width="218" height="18" fill="#c95754"/><rect x="321" y="157" width="26" height="30" fill="#ffc96d"/><rect x="362" y="157" width="26" height="30" fill="#ffc96d"/><rect x="403" y="157" width="26" height="30" fill="#ffc96d"/><rect x="444" y="157" width="26" height="30" fill="#ffc96d"/><rect x="379" y="198" width="43" height="51" fill="#536f74"/><rect x="386" y="205" width="29" height="44" fill="#ffc96d"/><rect x="307" y="189" width="190" height="6" fill="#bd9f76"/><path d="M283 247h239v10H283z" fill="#dbe9e4"/>
-<text x="402" y="177" text-anchor="middle" font-family="monospace" font-size="7" fill="#473c38">INSTITUTE</text>
-<!-- ferry -->
-<path d="M75 290h218l-22 42H104z" fill="#f6eee0"/><rect x="121" y="265" width="116" height="25" fill="#e2f0ed"/><rect x="143" y="272" width="17" height="10" fill="#6e9aab"/><rect x="169" y="272" width="17" height="10" fill="#6e9aab"/><rect x="195" y="272" width="17" height="10" fill="#6e9aab"/><rect x="176" y="251" width="8" height="14" fill="#f3f0e2"/><path d="M177 249h6l-3-12z" fill="#e65b55"/><rect x="91" y="337" width="215" height="4" fill="#8dbac4" opacity=".65"/><rect x="110" y="356" width="172" height="3" fill="#8dbac4" opacity=".4"/>
-<!-- shoreline snow -->
-<path d="M0 344h760v66H0z" fill="#f2f2e7"/><path d="M0 344q70-12 142 0t148 0 154 0 155 0 161 0v18H0z" fill="#fffaf0"/>
-<!-- glowing trees -->
-<g><path d="M538 308h-48l25-59 25 59z" fill="#2c7159"/><path d="M547 333h-66l33-72z" fill="#24614f"/><rect x="514" y="333" width="13" height="21" fill="#78513f"/><circle cx="512" cy="296" r="3" fill="#ffc96d"/><circle cx="528" cy="318" r="3" fill="#e75a58"/><path d="M694 299h-42l21-52z" fill="#2c7159"/><path d="M701 324h-56l28-68z" fill="#24614f"/><rect x="673" y="324" width="12" height="22" fill="#78513f"/><circle cx="674" cy="288" r="3" fill="#ffc96d"/><circle cx="684" cy="310" r="3" fill="#e75a58"/></g>
-<!-- Santa silhouette -->
-<g transform="translate(512 73)" fill="#e75a58"><rect x="0" y="12" width="29" height="13"/><rect x="11" y="0" width="14" height="12"/><rect x="20" y="-5" width="14" height="7" fill="#fff3df"/><rect x="18" y="25" width="6" height="8" fill="#714737"/><rect x="35" y="9" width="29" height="4" fill="#78513f"/><circle cx="66" cy="9" r="4" fill="#ffc96d"/><path d="M9 26 0 38h42L31 26z" fill="#a33c48"/></g>
-<g fill="#fff"><rect x="25" y="287" width="4" height="4"/><rect x="345" y="87" width="4" height="4"/><rect x="581" y="211" width="3" height="3"/><rect x="740" y="268" width="4" height="4"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+<title id="title">Starry Christmas at the Kiel Institute</title><desc id="desc">Pixel art of the white Institute waterfront building with its red gabled roof and corner tower, decorated with Christmas lights.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101a37"/><stop offset="1" stop-color="#648b9f"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#315d78"/><stop offset="1" stop-color="#102840"/></linearGradient></defs>
+<rect width="960" height="520" fill="url(#sky)"/>
+<!-- Dense pixel stars across the winter sky. -->
+<g fill="#fff4ce"><path d="M35 34h4v4h-4zm68 48h3v3h-3zm71-51h4v4h-4zm66 76h3v3h-3zm73-66h4v4h-4zm61 69h3v3h-3zm74-80h4v4h-4zm67 53h3v3h-3zm70-45h4v4h-4zm67 68h3v3h-3zm72-77h4v4h-4zm63 48h3v3h-3zm77-43h4v4h-4zm86 56h3v3h-3zM68 143h3v3h-3zm80 20h4v4h-4zm70-30h3v3h-3zm63 48h4v4h-4zm68-30h3v3h-3zm65 49h3v3h-3zm64-58h4v4h-4zm67 38h3v3h-3zm70-32h4v4h-4zm66 50h3v3h-3zm62-56h4v4h-4zm69 38h3v3h-3zm76-48h4v4h-4z"/></g>
+<g fill="#ffd15a"><path d="M61 109h4v4h-4zm128-41h3v3h-3zm99-28h3v3h-3zm99 31h4v4h-4zm128 51h3v3h-3zm132-59h4v4h-4zm121 54h3v3h-3zm116-56h4v4h-4z"/></g>
+<!-- Tree line and left glass annex. -->
+<path fill="#183d39" d="M0 260h960v-35h-40v-30h-38v28h-36v-43h-37v-22h-36v31h-40v-39h-38v26h-36v-31h-41v28h-37v-43h-43v35h-34v-29h-42v44h-37v-29h-38v38h-34v-25h-41v44h-38v-27h-37v40h-37v-28h-40v37z"/>
+<rect x="26" y="293" width="125" height="126" fill="#263d55" stroke="#6d8796" stroke-width="5"/><g fill="#6ca4b2"><path d="M40 307h26v21H40zm37 0h26v21H77zm37 0h23v21h-23zM40 342h26v21H40zm37 0h26v21H77zm37 0h23v21h-23zM40 377h26v26H40zm37 0h26v26H77zm37 0h23v26h-23z"/></g>
+<!-- Main long white facade, red tiled roof, central gables, and entrance. -->
+<rect x="145" y="278" width="617" height="151" fill="#f2ecdc" stroke="#928b7d" stroke-width="5"/><rect x="145" y="414" width="617" height="16" fill="#9e9689"/>
+<path fill="#a7433d" d="M130 282v-28h57v-25h55v-21h57v22h50v-29h59v-25h70v27h58v26h62v-23h55v27h63v49z"/>
+<path fill="#bd5145" d="M376 228v-41h43v-22h56v-20h67v84zM194 255v-25h48v-21h52v25h-42v21zm423 0v-25h45v-21h50v22h-39v24z"/>
+<path fill="#f2ecdc" d="M398 228v-34h27v-18h43v-18h47v70zM196 278v-29h32v-20h38v21h31v28zm421 0v-28h31v-22h42v23h32v27z"/><path fill="#f2ecdc" d="M307 278v-18h18v-12h31v12h18v18zm214 0v-18h18v-12h31v12h18v18z"/><g fill="#d8e2dd" stroke="#716b63" stroke-width="4"><path d="M329 262h15v15h-15zm214 0h15v15h-15z"/></g>
+<rect x="445" y="184" width="29" height="39" fill="#d8e2dd" stroke="#716b63" stroke-width="5"/><path d="M459 185v36m-12-19h26" stroke="#716b63" stroke-width="4"/>
+<g fill="#f4cf7b" stroke="#635e59" stroke-width="5"><path d="M174 298h27v32h-27zM221 298h27v32h-27zM268 298h27v32h-27zM315 298h27v32h-27zM362 298h27v32h-27zM409 298h27v32h-27zM456 298h27v32h-27zM503 298h27v32h-27zM550 298h27v32h-27zM597 298h27v32h-27zM644 298h27v32h-27zM691 298h27v32h-27zM174 341h27v32h-27zM221 341h27v32h-27zM268 341h27v32h-27zM315 341h27v32h-27zM362 341h27v32h-27zM409 341h27v32h-27zM456 341h27v32h-27zM503 341h27v32h-27zM550 341h27v32h-27zM597 341h27v32h-27zM644 341h27v32h-27zM691 341h27v32h-27zM174 384h27v32h-27zM221 384h27v32h-27zM268 384h27v32h-27zM315 384h27v32h-27zM362 384h27v32h-27zM409 384h27v32h-27zM456 384h27v32h-27zM503 384h27v32h-27zM550 384h27v32h-27zM597 384h27v32h-27zM644 384h27v32h-27zM691 384h27v32h-27z"/></g>
+<g stroke="#716b63" stroke-width="3"><path d="M187 298v32 M174 314h27M234 298v32 M221 314h27M281 298v32 M268 314h27M328 298v32 M315 314h27M375 298v32 M362 314h27M422 298v32 M409 314h27M469 298v32 M456 314h27M516 298v32 M503 314h27M563 298v32 M550 314h27M610 298v32 M597 314h27M657 298v32 M644 314h27M704 298v32 M691 314h27M187 341v32 M174 357h27M234 341v32 M221 357h27M281 341v32 M268 357h27M328 341v32 M315 357h27M375 341v32 M362 357h27M422 341v32 M409 357h27M469 341v32 M456 357h27M516 341v32 M503 357h27M563 341v32 M550 357h27M610 341v32 M597 357h27M657 341v32 M644 357h27M704 341v32 M691 357h27M187 384v32 M174 400h27M234 384v32 M221 400h27M281 384v32 M268 400h27M328 384v32 M315 400h27M375 384v32 M362 400h27M422 384v32 M409 400h27M469 384v32 M456 400h27M516 384v32 M503 400h27M563 384v32 M550 400h27M610 384v32 M597 400h27M657 384v32 M644 400h27M704 384v32 M691 400h27"/></g>
+<rect x="435" y="369" width="49" height="60" fill="#5a514d" stroke="#b5a78f" stroke-width="5"/><rect x="444" y="378" width="31" height="51" fill="#f1c876"/><rect x="425" y="359" width="69" height="7" fill="#a7433d"/>
+<!-- Round right corner tower and its tall tiled roof. -->
+<rect x="748" y="281" width="102" height="148" fill="#f2ecdc" stroke="#888173" stroke-width="5"/><path fill="#a7433d" d="M730 286l19-27h19l16-61 19 61h21l20 27z"/><path fill="#c45a48" d="M754 261h20l10-43 8 43h25l10 19h-73z"/>
+<g fill="#f4cf7b" stroke="#635e59" stroke-width="5"><path d="M768 294h25v28h-25zm38 0h25v28h-25zm-38 42h25v28h-25zm38 0h25v28h-25zm-38 42h25v28h-25zm38 0h25v28h-25z"/></g><rect x="787" y="396" width="25" height="33" fill="#72564d"/>
+<!-- Festive garland follows the eaves, with pixel bauble lights and a wreath. -->
+<path d="M146 287h63v5h65v5h62v5h63v-5h65v-5h64v5h64v5h64v-5h62v-5h61v-5h52" fill="none" stroke="#237150" stroke-width="5"/>
+<g stroke="#285d4b" stroke-width="3"><path d="M190 286v11m64-5v12m64-7v12m64-5v12m64-15v12m64-15v12m64-10v12m64-5v12m64-7v12m64-9v12m64-16v12m64-18v12"/></g>
+<g stroke="#ffd15a" stroke-width="2"><rect x="185" y="295" width="9" height="9" fill="#e64e58"/><rect x="249" y="298" width="9" height="9" fill="#ffd15a"/><rect x="313" y="303" width="9" height="9" fill="#54cf8c"/><rect x="377" y="303" width="9" height="9" fill="#e64e58"/><rect x="441" y="296" width="9" height="9" fill="#ffd15a"/><rect x="505" y="296" width="9" height="9" fill="#54cf8c"/><rect x="569" y="301" width="9" height="9" fill="#e64e58"/><rect x="633" y="303" width="9" height="9" fill="#ffd15a"/><rect x="697" y="298" width="9" height="9" fill="#54cf8c"/></g>
+<circle cx="489" cy="381" r="12" fill="#247553"/><circle cx="489" cy="381" r="4" fill="#e64e58"/><rect x="486" y="364" width="7" height="6" fill="#ffd15a"/>
+<!-- Two institute flags use the new blue and orange wordmark palette. -->
+<g shape-rendering="crispEdges">
+  <path d="M380 357v78m149-78v78" stroke="#d7ded9" stroke-width="4"/>
+  <path d="M382 360h48v37h-48z" fill="#f07828"/><path d="M531 360h48v37h-48z" fill="#075485"/>
+  <g fill="#075485"><rect x="386" y="365" width="3" height="13"/><rect x="391" y="362" width="3" height="16"/><rect x="396" y="367" width="3" height="11"/></g>
+  <g fill="#f07828"><rect x="535" y="365" width="3" height="13"/><rect x="540" y="362" width="3" height="16"/><rect x="545" y="367" width="3" height="11"/></g>
+  <text x="407" y="373" fill="#075485" font-family="Arial,sans-serif" font-size="8" font-weight="700">KIEL</text><text x="407" y="384" fill="#075485" font-family="Arial,sans-serif" font-size="6">Institut</text>
+  <text x="556" y="373" fill="#f07828" font-family="Arial,sans-serif" font-size="8" font-weight="700">KIEL</text><text x="556" y="384" fill="#f07828" font-family="Arial,sans-serif" font-size="6">Institut</text>
+</g>
+<!-- Snowy waterfront, masts and little pixel sailboats. -->
+<path fill="#dce8e4" d="M0 430h960v28H0z"/><path fill="url(#water)" d="M0 458h960v62H0z"/><g fill="#8fc1d0"><path d="M14 480h76v4H14zm120 19h104v3H134zm164-27h79v4h-79zm211 29h120v3H509zm275-19h127v4H784z"/></g>
+<g stroke="#e8eee5" stroke-width="4"><path d="M238 361v104m0-96h39m67 7v85m0-77h36m279-80v150m0-142h48m82-23v165m0-158h40"/></g>
+<g fill="#f3eee1" stroke="#526779" stroke-width="3"><path d="M190 464h133l-18 21h-99zM310 465h107l-15 20h-81zM591 462h139l-17 24h-105z"/></g>
+<g fill="#df554c"><path d="M250 405h4v56h-4zm100-4h4v60h-4zm302-17h4v77h-4z"/></g><g fill="#fff7e4"><path d="M254 408l31 43h-31zm104 0l28 43h-28zm302-13l43 57h-43z"/></g>
+<g fill="#1d7152"><path d="M52 430h63l-32-77zm-9 18h82l-41-84zm800-19h54l-27-70zm-10 19h74l-37-84z"/></g><g fill="#8b6242"><path d="M79 448h8v13h-8zm758 0h8v13h-8z"/></g>
+<g fill="#f4cf59"><path d="M73 397h8v8h-8zm28 27h8v8h-8zm751-28h8v8h-8z"/></g><g fill="#e65059"><path d="M96 408h8v8h-8zm744 19h8v8h-8z"/></g>
 </svg>

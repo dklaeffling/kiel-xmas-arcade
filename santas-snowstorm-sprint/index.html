@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a37">
+  <meta name="description" content="A tiny pixel-art winter runner through Kiel.">
+  <title>Santa’s Snowstorm Sprint · Kiel Christmas Arcade</title>
+  <link rel="stylesheet" href="../styles.css?v=20261208-1">
+  <script src="../shared/audio.js" defer></script>
+</head>
+<body class="game-page sprint-page">
+  <div class="snow-layer" aria-hidden="true"></div>
+  <main class="game-main">
+    <header class="game-header"><a class="back-link" href="../index.html">← Christmas Arcade</a><button class="sound-toggle" type="button" aria-pressed="false" data-sound-toggle><span aria-hidden="true">♪</span> Sound off</button></header>
+    <section class="game-shell">
+      <div class="game-heading"><div><p class="eyebrow">Switch · jump · duck</p><h1>Santa’s Snowstorm Sprint</h1></div><p>Dodge blue and orange baubles, jump snowballs, and duck under garlands.<br>Can Santa reach the Institute party?</p></div>
+      <div class="game-screen">
+        <div class="canvas-wrap">
+          <canvas id="sprint-canvas" class="game-canvas" width="960" height="540" aria-label="A three-lane winter runner. Switch lanes with left and right, jump with up or space, and duck with down."></canvas>
+          <div class="game-hud"><span class="hud-chip" id="sprint-time">SURVIVAL 0.0 SEC</span><span class="hud-chip">LANES · JUMP · DUCK</span></div>
+          <div class="result-layer" id="sprint-result" hidden>
+            <div class="result-card"><img class="big-icon" src="../assets/snowflake-pixel.svg" alt=""><h2 id="sprint-result-title">Snowy wipeout!</h2><p id="sprint-result-copy"></p><p class="leaderboard-submit-status" id="sprint-score-status" role="status"></p><div class="result-actions"><button class="pixel-button" type="button" id="sprint-restart">Run again <span aria-hidden="true">↻</span></button><a class="secondary-button" href="../index.html">Choose another game</a></div></div>
+          </div>
+        </div>
+        <div class="touch-controls sprint-controls" aria-label="Touch game controls">
+          <div class="control-cluster"><button class="control-button" type="button" data-sprint-action="left" aria-label="Move one lane left">←</button><button class="control-button" type="button" data-sprint-action="right" aria-label="Move one lane right">→</button></div>
+          <div class="control-cluster"><button class="control-button jump" type="button" data-sprint-action="jump">JUMP</button><button class="control-button sprint-duck" type="button" data-sprint-action="duck">DUCK</button></div>
+        </div>
+      </div>
+      <footer class="game-footer"><span>Computer: <strong>← → lanes · ↑/Space jump · ↓ duck</strong></span><span>Phone: <strong>touch the buttons</strong></span><span class="game-message" id="sprint-message" aria-live="polite">Press a key or tap a control to start.</span></footer>
+    </section>
+  </main>
+  <script type="module" src="game.js?v=20261208-2"></script>
+</body>
+</html>

@@ -16,7 +16,31 @@
 
 @media (hover:none) and (pointer:coarse){.touch-controls{display:flex}}
 
+.sprint-controls .sprint-duck{min-width:76px;background:#17699b;border-bottom-color:#10486d;font-size:.78rem}
+@media(max-width:450px){.runner-hud .hud-chip{font-size:.56rem;padding:5px 6px}.runner-lives{min-height:27px}.runner-lives img{width:15px;height:14px}.sprint-controls .control-button.jump{min-width:78px}.sprint-controls .sprint-duck{min-width:64px}}
+
 @keyframes snowstorm-wiggle{0%,100%{transform:translateX(0) rotate(-3deg)}25%{transform:translateX(4px) rotate(2deg)}50%{transform:translateX(-3px) rotate(-2deg)}75%{transform:translateX(3px) rotate(3deg)}}
 @keyframes clear-sky-glow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,201,109,0))}50%{transform:scale(1.08);filter:drop-shadow(0 0 8px rgba(255,201,109,.8))}}
 .storm-reveal.has-storm .storm-icon{animation:snowstorm-wiggle .8s ease-in-out infinite}
 .storm-reveal.clear-weather .storm-icon{animation:clear-sky-glow 1.5s ease-in-out infinite}
+
+/* Crisp pixel Christmas trim: original SVG sprites, no emoji artwork. */
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.54;background-image:radial-gradient(2px 2px at 18px 23px,#fff8df 98%,transparent),radial-gradient(2px 2px at 73px 54px,#ffd15a 98%,transparent),radial-gradient(1px 1px at 119px 15px,#fff 98%,transparent),radial-gradient(2px 2px at 166px 82px,#fff 98%,transparent),radial-gradient(1px 1px at 211px 39px,#c8edff 98%,transparent);background-size:250px 120px}
+.card-garland{position:absolute;z-index:3;left:0;right:0;top:0;width:100%;height:27px;object-fit:cover;object-position:top;image-rendering:pixelated}
+.big-icon{display:block;width:64px;height:72px;object-fit:contain;margin:0 auto;image-rendering:pixelated}
+.runner-hud{justify-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:6px}.runner-lives{display:inline-flex;align-items:center;gap:3px;min-height:31px}.lives-label{margin-right:3px;color:var(--gold);font-size:.58rem}.runner-lives img{display:block;width:18px;height:16px;image-rendering:pixelated;transition:opacity .15s,filter .15s}.runner-lives img.life-lost{opacity:.28;filter:grayscale(1)}
+.supply-holiday-trim{position:relative;height:43px;display:flex;align-items:center;justify-content:space-between;margin:-8px 0 12px;overflow:hidden}
+.supply-holiday-trim>img:first-child{position:absolute;inset:0;width:100%;height:38px;object-fit:fill;image-rendering:pixelated}
+.supply-holiday-trim .holiday-candle,.supply-holiday-trim .holiday-cookie{position:relative;z-index:1;width:28px;height:38px;object-fit:contain;image-rendering:pixelated}
+@media(max-width:620px){.supply-holiday-trim{height:36px}.supply-holiday-trim>img:first-child{height:30px}}
+
+.card-pine{height:auto;object-fit:contain;filter:drop-shadow(3px 4px 0 #153f42);image-rendering:pixelated}.supply-snow{width:22px;height:22px;object-fit:contain;image-rendering:pixelated}.supply-snow-two{width:16px;height:16px}
+
+.footer-sparks{display:inline-flex;align-items:center;gap:7px}.footer-sparks img{width:14px;height:14px;image-rendering:pixelated}
+
+.nickname-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 18px;margin:0 0 20px;padding:13px 15px;border:1px solid rgba(255,201,109,.3);border-radius:9px;background:rgba(17,31,60,.75)}.nickname-copy label{font-weight:800;color:var(--gold)}.nickname-copy p{margin:4px 0 0;color:var(--muted);font-size:.77rem}.nickname-entry{display:flex;gap:8px}.nickname-entry input{min-width:210px;border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#0f1b35;color:var(--cream);font:inherit}.nickname-entry input:focus{outline:2px solid var(--gold);outline-offset:1px}.nickname-entry .secondary-button{padding:9px 12px;white-space:nowrap}.nickname-message{grid-column:2;color:var(--ice);font-size:.75rem;min-height:1em}.leaderboard{margin-top:19px;padding-top:12px;border-top:1px solid var(--line)}.leaderboard h4{margin:0 0 7px;color:var(--gold);font:700 .68rem ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em}.leaderboard ol{list-style:none;padding:0;margin:0;display:grid;gap:5px}.leaderboard li{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#c5d2df;font:500 .72rem ui-monospace,SFMono-Regular,Menlo,monospace}.leaderboard li strong{color:var(--cream);white-space:nowrap}.leaderboard .leaderboard-message{color:#aebfd1;font-family:Trebuchet MS,Arial,sans-serif;font-size:.78rem;line-height:1.35}.game-card .card-content{padding-bottom:18px}
+@media(max-width:620px){.nickname-panel{grid-template-columns:1fr}.nickname-entry{width:100%}.nickname-entry input{min-width:0;flex:1}.nickname-message{grid-column:1}}
+@media(min-width:1000px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card-content{padding:18px}.card-content h3{font-size:1.3rem}.card-content>p:not(.game-label){font-size:.88rem;line-height:1.5}}
+@media(max-width:620px){.result-layer{align-content:start;place-items:start center;overflow-y:auto;padding:8px}.result-card{margin:0 auto}}
+.leaderboard-submit-status{min-height:1.2em;margin:5px 0 0;color:var(--ice);font-size:.78rem}
+.card-art-sprint{background:linear-gradient(180deg,#1b2848 0%,#344b72 69%,#a7c7d0 70%,#e0ece9 100%)}.sprint-star{position:absolute;width:18px;height:18px;object-fit:contain;image-rendering:pixelated}.sprint-star-one{top:39px;left:20%}.sprint-star-two{top:62px;right:18%;width:13px;height:13px}.sprint-road{position:absolute;left:25%;right:25%;bottom:0;height:96px;background:#243550;clip-path:polygon(24% 0,76% 0,100% 100%,0 100%)}.sprint-road span{position:absolute;top:3px;bottom:0;border-left:3px dashed rgba(255,245,223,.52)}.sprint-road span:first-child{left:34%}.sprint-road span:last-child{left:66%}.sprint-card-santa{position:absolute;left:48%;bottom:9px;width:35px;height:46px;object-fit:contain;z-index:2;image-rendering:pixelated}.sprint-card-gift{position:absolute;left:31%;bottom:22px;width:24px;height:24px;object-fit:contain;z-index:2;image-rendering:pixelated}.sprint-card-snowflake{position:absolute;right:29%;bottom:42px;width:23px;height:23px;object-fit:contain;z-index:2;image-rendering:pixelated}.sprint-controls{justify-content:space-between}.sprint-page .canvas-wrap{background:#1b2b4c}.sprint-page .game-canvas{image-rendering:pixelated}

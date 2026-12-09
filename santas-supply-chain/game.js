@@ -1,3 +1,5 @@
+import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261208-2';
+
 (() => {
   const target = 4;
   const giftValue = 4;
@@ -38,7 +40,7 @@
       guidance.textContent = `All four parcels are assigned. Each delivered present earns ${giftValue} points; sourcing costs are deducted whether the parcel arrives or not.`;
     }
   }
-  function resolve() {
+  async function resolve() {
     if (dispatched || totalAssigned() !== target) return;
     dispatched = true;
     const draw = cards[Math.floor(Math.random() * cards.length)];
@@ -65,6 +67,18 @@
     guidance.textContent = score >= 10 ? 'Bold sourcing, big Christmas payoff!' : score >= 4 ? 'A sensible hedge. Santa’s party is mostly saved.' : 'The storm was rough on Santa’s margins this year.';
     document.getElementById('replay-button').hidden = false;
     dispatchButton.hidden = true;
+    const leaderboardStatus = document.getElementById('leaderboard-status');
+    if (!getNickname()) {
+      leaderboardStatus.textContent = 'Add a public nickname on the home page to save a best score.';
+    } else {
+      leaderboardStatus.textContent = 'Saving your best score…';
+      const saved = await saveBestScore('santas-supply-chain', score);
+      leaderboardStatus.textContent = saved === 'saved'
+        ? 'Personal best saved to the shared board.'
+        : saved === 'unchanged'
+          ? 'Your previous personal best still stands.'
+          : 'Could not reach the shared board. You can still play again.';
+    }
     if (window.ArcadeAudio && disrupted && delayed > 0) window.ArcadeAudio.play('storm');
     else if (window.ArcadeAudio) window.ArcadeAudio.play('bell');
     paint();

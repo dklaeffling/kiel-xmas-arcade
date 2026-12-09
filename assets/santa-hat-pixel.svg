@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 24" shape-rendering="crispEdges">
+  <title>Santa hat</title>
+  <path fill="#d7444d" d="M5 18 8 11 14 5 19 2l2 9 6 7z"/>
+  <path fill="#fff5df" d="M3 17h26v5H3zM18 1h6v6h-6z"/>
+  <path fill="#f07828" d="M10 15h13v3H10z"/>
+</svg>

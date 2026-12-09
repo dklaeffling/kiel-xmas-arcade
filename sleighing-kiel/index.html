@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101a37">
-  <title>Sleighing Kiel · Kiel Christmas Arcade</title><link rel="stylesheet" href="../styles.css">
-  <script src="../shared/audio.js" defer></script><script src="game.js" defer></script>
+  <title>Sleighing Kiel · Kiel Christmas Arcade</title><link rel="stylesheet" href="../styles.css?v=20261208-1">
+  <script src="../shared/audio.js" defer></script>
 </head>
 <body class="game-page">
   <div class="snow-layer" aria-hidden="true"></div>
   <main class="game-main">
     <header class="game-header"><a class="back-link" href="../index.html">← Christmas Arcade</a><button class="sound-toggle" type="button" aria-pressed="false" data-sound-toggle><span aria-hidden="true">♪</span> Sound off</button></header>
     <section class="game-shell">
-      <div class="game-heading"><div><p class="eyebrow">Run · jump · deliver</p><h1>Sleighing Kiel</h1></div><p>Get the oversized tree to the Institute’s main hall.<br>Pick up presents for bonus points.</p></div>
+      <div class="game-heading"><div><p class="eyebrow">Run · jump · deliver</p><h1>Sleighing Kiel</h1></div><p>Get the oversized tree to the Institute’s main hall.<br>Each present saves 1 second; an obstacle hit adds 5 seconds and costs a life.</p></div>
       <div class="game-screen">
         <div class="canvas-wrap">
           <canvas id="runner-canvas" class="game-canvas" width="960" height="540" aria-label="A snowy side-scrolling game through Kiel. Use the controls to pull the Christmas tree to the Institute."></canvas>
-          <div class="game-hud"><span class="hud-chip" id="gift-count">PRESENTS 0 / 5</span><span class="hud-chip" id="distance-count">KIEL → INSTITUTE</span></div>
+          <div class="game-hud runner-hud"><span class="hud-chip" id="gift-count">PRESENTS 0 / 5</span><span class="hud-chip" id="distance-count">KIEL → INSTITUTE</span><span class="hud-chip" id="runner-time">TIME 0.0s</span><span class="hud-chip runner-lives" id="runner-lives" role="img" aria-label="3 lives remaining"><span class="lives-label">LIVES</span><img data-life src="../assets/santa-hat-pixel.svg" alt=""><img data-life src="../assets/santa-hat-pixel.svg" alt=""><img data-life src="../assets/santa-hat-pixel.svg" alt=""></span></div>
           <div class="result-layer" id="runner-result" hidden>
-            <div class="result-card"><div class="big-icon" id="result-icon">🎄</div><h2 id="result-title">Tree delivered!</h2><p id="result-copy"></p><div class="result-actions"><button class="pixel-button" type="button" id="restart-run">Play again <span aria-hidden="true">↻</span></button><a class="secondary-button" href="../index.html">Choose another game</a></div></div>
+            <div class="result-card"><img class="big-icon" id="result-icon" src="../assets/christmas-tree-pixel.svg" alt=""><h2 id="result-title">Tree delivered!</h2><p id="result-copy"></p><p class="leaderboard-submit-status" id="score-status" role="status"></p><div class="result-actions"><button class="pixel-button" type="button" id="restart-run">Play again <span aria-hidden="true">↻</span></button><a class="secondary-button" href="../index.html">Choose another game</a></div></div>
           </div>
         </div>
         <div class="touch-controls" aria-label="Touch game controls">
@@ -27,5 +27,6 @@
       <footer class="game-footer"><span>Computer: <strong>← → to move · Space to jump</strong></span><span>Phone: <strong>touch the buttons</strong></span><span class="game-message" id="runner-message" aria-live="polite"></span></footer>
     </section>
   </main>
+  <script type="module" src="game.js?v=20261208-2"></script>
 </body>
 </html>
