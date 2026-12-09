@@ -1,4 +1,4 @@
-import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
+import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-2';
 import { t, setText } from '../shared/i18n.js?v=20261209-7';
 
 (() => {

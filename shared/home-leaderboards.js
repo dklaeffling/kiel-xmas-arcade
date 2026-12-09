@@ -1,12 +1,12 @@
 // Homepage: fill each game's compact top-3 board from the shared leaderboard.
-import { loadTopScores } from "./leaderboards.js?v=20261209-1";
+import { loadTopScores } from "./leaderboards.js?v=20261209-2";
 import { t } from "./i18n.js?v=20261209-7";
 
 const SHOWN = 3;
 const formatters = {
   "sleighing-kiel": score => `${Number(score).toFixed(1)} s`,
   "snowstorm-sprint": score => `${Number(score).toFixed(1)} s`,
-  "santas-supply-chain": score => `${score > 0 ? "+" : ""}${Number(score)}`
+  "santas-supply-chain-v2": score => `${score > 0 ? "+" : ""}${Number(score)}`
 };
 
 // Messages carry data-i18n so switching language re-translates them.

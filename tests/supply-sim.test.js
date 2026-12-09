@@ -224,3 +224,17 @@ test('pickScenario uses the fixed scenario only for the first game', () => {
   assert.equal(pickScenario(first, 5), FIRST_SCENARIO);
   assert.deepEqual(pickScenario(again, 5), createScenario(5));
 });
+
+// ---- Leaderboard v2 id (Task 4) ----
+import { readFileSync } from 'node:fs';
+
+test('leaderboard config and Firestore rules allow exactly SCORE_BOUNDS for the v2 id', () => {
+  const root = new URL('../', import.meta.url);
+  const lb = readFileSync(new URL('shared/leaderboards.js', root), 'utf8');
+  const rules = readFileSync(new URL('firestore.rules', root), 'utf8');
+  const { min, max } = SCORE_BOUNDS;
+  assert.match(lb, new RegExp(`"santas-supply-chain-v2": \\{ direction: "desc", min: ${min}, max: ${max} \\}`));
+  assert.match(rules, /gameId in \[[^\]]*'santas-supply-chain-v2'[^\]]*\]/);
+  assert.match(rules, new RegExp(`data.gameId == 'santas-supply-chain-v2' && data.score >= ${min} && data.score <= ${max}`));
+  assert.doesNotMatch(rules, /'santas-supply-chain'[,\]]/); // old id no longer accepted
+});

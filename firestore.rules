@@ -10,7 +10,7 @@ service cloud.firestore {
       let data = request.resource.data;
       return data.keys().hasAll(['gameId', 'ownerUid', 'nickname', 'score', 'submittedAt'])
         && data.keys().hasOnly(['gameId', 'ownerUid', 'nickname', 'score', 'submittedAt'])
-        && data.gameId in ['sleighing-kiel', 'snowstorm-sprint', 'santas-supply-chain']
+        && data.gameId in ['sleighing-kiel', 'snowstorm-sprint', 'santas-supply-chain-v2']
         && data.ownerUid == request.auth.uid
         && data.nickname is string
         && data.nickname.size() > 0
@@ -20,7 +20,7 @@ service cloud.firestore {
         && (
           (data.gameId == 'sleighing-kiel' && data.score >= 0.1 && data.score <= 1000)
           || (data.gameId == 'snowstorm-sprint' && data.score >= 0 && data.score <= 1800)
-          || (data.gameId == 'santas-supply-chain' && data.score >= -12 && data.score <= 12)
+          || (data.gameId == 'santas-supply-chain-v2' && data.score >= -60 && data.score <= 100)
         );
     }
 
