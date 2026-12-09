@@ -3,7 +3,7 @@
 // parcels travel, the storm (if any) rains and flashes on one route and knocks the parcels
 // there into the sea, a banner says what happened, and arrivals reach Kiel.
 import { t } from '../shared/i18n.js?v=20261209-8';
-import { orderLimits } from './supply-sim.js?v=20261209-3';
+import { orderLimits } from './supply-sim.js?v=20261209-4';
 
 const W = 640, H = 400;
 const KIEL = { x: 128, y: 268 };
@@ -253,8 +253,11 @@ export function createMap(canvas) {
     const w = before.week; const movers = [];
     const storm = report.storm === 'friend' || report.storm === 'distant' ? report.storm : null;
     const lastWeek = !after.scenario.weeks[w + 1];
+    const canal = report.event === 'canal';
     for (const item of before.pipeline) {
       const from = spot(item, w);
+      const held = canal && item.supplier === 'distant' && !item.delayed; // stuck behind the blocked canal
+      if (held) { movers.push({ supplier: item.supplier, qty: item.qty, from, to: from, start: 0.4, end: 2.4 }); continue; }
       if (item.arriveWeek === w) {
         const hit = !item.delayed && storm === item.supplier;
         movers.push({ supplier: item.supplier, qty: item.qty, from, to: hit ? HIT_AT[item.supplier] : 1, hit, sea: item.delayed, start: 0.4, end: hit ? 2.4 : 4.6 });

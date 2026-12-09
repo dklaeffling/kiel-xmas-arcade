@@ -137,8 +137,8 @@ test('score is 5 × on-time presents − coins spent and always an integer', () 
 });
 
 test('theoretical bounds fit inside SCORE_BOUNDS', () => {
-  assert.deepEqual(theoreticalBounds(T), { min: -42, max: 90 });
-  assert.deepEqual(theoreticalBounds(), { min: -34, max: 100 });
+  assert.deepEqual(theoreticalBounds(T), { min: -42, max: 100 });
+  assert.deepEqual(theoreticalBounds(), { min: -38, max: 110 });
   const b = theoreticalBounds();
   assert.ok(b.min >= SCORE_BOUNDS.min && b.max <= SCORE_BOUNDS.max);
 });
@@ -286,4 +286,41 @@ test('storm-hit parcels in the last week miss Christmas and are reported', () =>
   assert.equal(report.missed, 3); assert.equal(report.delayed.friend, 3);
   const calm = resolveWeek(newGame(scenario(), T), o({ friend: 1 }), T).report;
   assert.equal(calm.missed, 0);
+});
+
+// ---- Week-aware event cards (every card matters when it is drawn) ----
+import { demandAt, EARLY_EVENTS, LATE_EVENTS } from '../santas-supply-chain/supply-sim.js';
+
+test('canal also delays Faraway ships already at sea by one week', () => {
+  const sc = scenario({ 2: { event: 'canal' } });
+  let s = newGame(sc, T);
+  s = resolveWeek(s, o({ distant: 3 }), T).state;          // arrives week 3 (index 2)
+  s = resolveWeek(s, o({ distant: 2 }), T).state;          // arrives week 4 (index 3)
+  const r3 = resolveWeek(s, none, T);                      // canal week: both pushed back
+  assert.equal(r3.report.arrived.distant, 0);
+  const r4 = resolveWeek(r3.state, none, T);
+  assert.equal(r4.report.arrived.distant, 3);              // the first shipment arrives a week late
+  assert.equal(r4.state.served, 3);                         // the second one would arrive after Christmas
+});
+
+test("port strike closes the Baltic; toy craze adds 2 to this week's demand", () => {
+  const strike = newGame(scenario({ 0: { event: 'portStrike' } }), T);
+  assert.equal(orderLimits(strike, T).friend.available, false);
+  assert.throws(() => resolveWeek(strike, o({ friend: 1 }), T), RangeError);
+  const craze = newGame(scenario({ 0: { event: 'toyCraze' } }), T);
+  assert.equal(demandAt(craze, T), 5);
+  const { report } = resolveWeek(craze, o({ home: 3, friend: 2 }), T);
+  assert.equal(report.demand, 5); assert.equal(report.served, 5);
+  assert.equal(planCoverage(craze, none, T).need, 5);
+});
+
+test('scenario cards fit their week: Faraway-order cards early, late cards only in weeks 3–4', () => {
+  for (let seed = 1; seed <= 2000; seed++) {
+    createScenario(seed).weeks.forEach((w, i) => {
+      if (w.event === 'calm') return;
+      assert.ok((i < 2 ? EARLY_EVENTS : LATE_EVENTS).includes(w.event), `seed ${seed} week ${i + 1}: ${w.event}`);
+    });
+  }
+  for (const e of ['tariff', 'exportControls']) assert.ok(!LATE_EVENTS.includes(e));
+  for (const e of ['iceberg', 'portStrike', 'toyCraze']) assert.ok(!EARLY_EVENTS.includes(e));
 });

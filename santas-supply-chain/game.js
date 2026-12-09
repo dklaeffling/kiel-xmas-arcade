@@ -4,9 +4,9 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
 import { t, setText } from '../shared/i18n.js?v=20261209-8';
 import {
   CONFIG, SUPPLIERS, newGame, orderLimits, orderCost, resolveWeek, isOver, finalScore, endTitle,
-  firstGameFlag, pickScenario, createScenario, arrivalWeek, planCoverage
-} from './supply-sim.js?v=20261209-3';
-import { createMap } from './map.js?v=20261209-4';
+  firstGameFlag, pickScenario, createScenario, arrivalWeek, planCoverage, demandAt
+} from './supply-sim.js?v=20261209-4';
+import { createMap } from './map.js?v=20261209-5';
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -14,10 +14,9 @@ import { createMap } from './map.js?v=20261209-4';
   const flag = firstGameFlag(storage);
   const randomSeed = () => Math.floor(Math.random() * 2 ** 31);
   const map = createMap($('supply-map'));
-  const EVENT_ICONS = { canal: '🚧', tariff: '💸', exportControls: '🛑', energy: '⚡', balticDeal: '🤝', iceberg: '🧊', boom: '📈', calm: '🌊' };
+  const EVENT_ICONS = { canal: '🚧', tariff: '💸', exportControls: '🛑', energy: '⚡', balticDeal: '🤝', iceberg: '🧊', boom: '📈', portStrike: '✊', toyCraze: '🧸', calm: '🌊' };
   const OUTLOOK_ICONS = { calm: '🌤️', snowy: '🌨️', stormy: '⛈️' };
   const COACH = ['supply.coach.need', 'supply.coach.rows', 'supply.coach.send'];
-  const totalDemand = CONFIG.demand.reduce((a, b) => a + b, 0);
   const emptyOrders = () => ({ home: 0, friend: 0, distant: 0 });
 
   let firstGame = flag.isFirst();
@@ -48,14 +47,6 @@ import { createMap } from './map.js?v=20261209-4';
     $('forecast').innerHTML = cells.join('');
   }
 
-  function renderHistory() {
-    $('history').innerHTML = state.reports.map(r => {
-      const ok = r.served >= r.demand;
-      const storm = r.delayed.friend + r.delayed.distant > 0 ? ' ⛈' : '';
-      return `<span class="history-cell ${ok ? 'ok' : 'short'}">${t('supply.forecast.week', { n: r.week + 1 })} ${r.served}/${r.demand} ${ok ? '✓' : '✗'}${storm}</span>`;
-    }).join('');
-  }
-
   function renderCoach() {
     const deciding = phase === 'decide';
     const show = deciding && coachStep < COACH.length;
@@ -74,15 +65,15 @@ import { createMap } from './map.js?v=20261209-4';
     $('hud-week').textContent = t('supply.hud.week', { n: w + 1, total: CONFIG.weeks });
     const cost = over ? 0 : orderCost(state, orders);
     $('hud-coins').textContent = `🪙 ${paidCoins ?? state.coins - cost}`;
-    const need = CONFIG.demand[w];
+    const need = over ? CONFIG.demand[w] : demandAt(state);
     $('kiel-line').textContent = t('supply.kiel', { need, stock: state.stock });
     $('task-line').textContent = over ? '' : t('supply.task', { n: state.week + 1, need });
+    $('task-line').classList.toggle('empty', over);
     const cov = over ? { safe: 0, atRisk: 0, need } : planCoverage(state, orders);
     const pct = n => `${Math.min(100, (n / need) * 100)}%`;
     $('kiel-safe').style.width = pct(cov.safe);
     $('kiel-risk').style.width = pct(Math.min(cov.atRisk, Math.max(0, need - cov.safe)));
     renderForecast();
-    renderHistory();
     $('event-icon').textContent = EVENT_ICONS[week.event];
     $('event-title').textContent = t(`supply.event.${week.event}.title`);
     $('event-effect').textContent = t(`supply.event.${week.event}.effect`);
@@ -100,6 +91,9 @@ import { createMap } from './map.js?v=20261209-4';
       const priceTag = row.querySelector('[data-price]');
       priceTag.textContent = `🪙${l.price}`;
       priceTag.classList.toggle('changed', l.price !== CONFIG.suppliers[name].price);
+      const maxTag = row.querySelector('[data-max]');
+      maxTag.textContent = t('supply.max', { n: l.capacity });
+      maxTag.className = `supply-tag${orders[name] >= l.capacity && l.available ? ' full' : ''}`;
       const arrives = arrivalWeek(state, name);
       const leadTag = row.querySelector('[data-lead]');
       leadTag.textContent = arrives === state.week ? t('supply.thisWeek') : t('supply.arrives', { n: arrives + 1 });
@@ -173,7 +167,7 @@ import { createMap } from './map.js?v=20261209-4';
 
   function renderEnd() {
     setText($('end-title'), endTitle(state));
-    $('end-score').textContent = t('supply.end.score', { served: state.served, total: totalDemand, spent: state.spent, score: signed(finalScore(state)) });
+    $('end-score').textContent = t('supply.end.score', { served: state.served, total: state.reports.reduce((n, r) => n + r.demand, 0), spent: state.spent, score: signed(finalScore(state)) });
   }
 
   let gameId = 0; // ignores a slow leaderboard answer from a previous game

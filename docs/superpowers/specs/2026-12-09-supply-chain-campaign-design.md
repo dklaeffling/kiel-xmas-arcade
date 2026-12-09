@@ -205,3 +205,33 @@ User feedback: unclear what to do, unclear whether a storm hits (one cloud sat o
 - A week-by-week row in the panel shows past weeks, for example "W1 2/2 ✓ · W2 1/4 ⛈".
 
 **Rules unchanged**, except that the report adds `missed` (storm-hit parcels in the last week, which are lost).
+
+## Addendum 2: cards that matter in their week (2026-12-09, user feedback)
+- Supplier rows show their weekly capacity ("max 3"); the tag lights up when it is reached. The week-history row and the "Resilience premium" line are removed.
+- **Week-aware deck.** Weeks 1–2 draw from: canal, tariff, export controls, energy, Baltic deal, boom. Weeks 3–4 draw from: canal, iceberg, port strike, toy craze, energy, Baltic deal, boom. The chance of a calm week stays 25 %, and no card repeats.
+- **Canal** now also holds up Faraway ships already at sea by one week (not parcels already knocked into the water).
+- **New cards.** Port strike closes the Baltic for the week. Toy craze adds +2 to this week's demand.
+- **Re-balanced numbers.**
+  - Weekly income is +7.
+  - Storm risk is Baltic 0–70 % and Faraway 0–80 % (more informative forecasts).
+  - The score range is −38…110, and the leaderboard bounds are now −60…120 (`shared/leaderboards.js`, `firestore.rules`).
+  - Simulation, 2,000 scenarios:
+
+    | Strategy | Mean score | Beats the reacting player in |
+    |---|---|---|
+    | Reacting player | 43.5 | — |
+    | All Faraway | 41.5 | 37 % |
+    | Even spread | 38.3 | — |
+    | All Baltic | 36.1 | — |
+    | All North Pole | 33.6 | — |
+
+    The reacting player's 10th–90th percentile range is 24–58.
+  - A planning (look-ahead) player reaches about 46.6, which shows the storms keep a large share of luck.
+- **First scenario** (score 49, between the 25th and 75th percentiles of 36–52):
+
+  | Week | Card | Storm |
+  |---|---|---|
+  | 1 | Baltic deal | small Baltic storm (15 %), which shows how delays work |
+  | 2 | export controls | — |
+  | 3 | canal | Faraway storm |
+  | 4 | toy craze | Baltic storm |

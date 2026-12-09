@@ -33,7 +33,7 @@ Pure game logic (song data, translations, Snowstorm Sprint difficulty and obstac
 
 The browser configuration is public. Firestore rules limit record writes to each anonymous browser identity and expose only nicknames and scores. These casual game scores are not verified or cheat-proof.
 
-The Supply Chain campaign saves under the game id `santas-supply-chain-v2` (score range −60…100). After changing `firestore.rules`, run `firebase deploy --only firestore:rules` again; until then, Supply Chain scores show “Not saved”.
+The Supply Chain campaign saves under the game id `santas-supply-chain-v2` (score range −60…120). After changing `firestore.rules`, run `firebase deploy --only firestore:rules` again; until then, Supply Chain scores show “Not saved”.
 
 ## Publish with GitHub Pages
 

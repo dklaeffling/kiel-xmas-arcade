@@ -20,7 +20,7 @@ service cloud.firestore {
         && (
           (data.gameId == 'sleighing-kiel' && data.score >= 0.1 && data.score <= 1000)
           || (data.gameId == 'snowstorm-sprint' && data.score >= 0 && data.score <= 1800)
-          || (data.gameId == 'santas-supply-chain-v2' && data.score >= -60 && data.score <= 100)
+          || (data.gameId == 'santas-supply-chain-v2' && data.score >= -60 && data.score <= 120)
         );
     }
 

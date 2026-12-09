@@ -6,7 +6,7 @@ export const DEFAULT_NICKNAME = "Santa's helper";
 const GAMES = {
   "sleighing-kiel": { direction: "asc", min: 0.1, max: 1000 },
   "snowstorm-sprint": { direction: "desc", min: 0, max: 1800 },
-  "santas-supply-chain-v2": { direction: "desc", min: -60, max: 100 }
+  "santas-supply-chain-v2": { direction: "desc", min: -60, max: 120 }
 };
 
 let servicesPromise;

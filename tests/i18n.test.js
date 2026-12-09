@@ -48,7 +48,7 @@ test('every Supply Chain key used by the game exists in both languages', async (
     'supply.intro.title', 'supply.intro.order', 'supply.intro.forecast', 'supply.intro.news', 'supply.intro.plan',
     'supply.intro.goal', 'supply.start', 'supply.resume', 'supply.help', 'supply.map', 'supply.skip', 'supply.hud.week', 'supply.kiel',
     'supply.send', 'supply.home.name', 'supply.friend.name', 'supply.distant.name', 'supply.closed', 'supply.late', 'supply.forecast.week', 'supply.outlook.calm', 'supply.outlook.snowy',
-    'supply.outlook.stormy', 'supply.resilience', 'supply.end.score', 'supply.fewer', 'supply.more',
+    'supply.outlook.stormy', 'supply.max', 'supply.end.score', 'supply.fewer', 'supply.more',
     'supply.task', 'supply.coach.need', 'supply.coach.rows', 'supply.coach.send', 'supply.coach.ok', 'supply.arrives',
     'supply.thisWeek', 'supply.legend.safe', 'supply.legend.risk', 'supply.stormRule', 'supply.noStorms', 'supply.lateTag',
     'supply.banner.storm', 'supply.banner.delayed', 'supply.banner.delayedOne', 'supply.banner.missed', 'supply.banner.none',
