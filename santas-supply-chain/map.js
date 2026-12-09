@@ -1,7 +1,7 @@
 // Santa's Supply Chain: the animated pixel map (Canvas 2D).
 // draw(state) shows the "look & decide" view; play(report, before, after) animates one week.
 import { t } from '../shared/i18n.js?v=20261209-8';
-import { orderLimits } from './supply-sim.js?v=20261209-1';
+import { orderLimits } from './supply-sim.js?v=20261209-2';
 
 const W = 640, H = 400;
 const KIEL = { x: 128, y: 268 };
@@ -64,6 +64,7 @@ export function createMap(canvas) {
   function label(text, x, y, color = '#fff5df', bg = 'rgba(16,26,55,.88)') {
     ctx.font = 'bold 12px ui-monospace, Menlo, monospace';
     const w = Math.ceil(ctx.measureText(text).width) + 10;
+    x = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x)); // keep labels inside the map
     rect(x - w / 2, y - 10, w, 17, bg);
     ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.fillText(text, Math.round(x), Math.round(y + 3));
   }
@@ -118,7 +119,7 @@ export function createMap(canvas) {
       if (ready(ART[name])) ctx.drawImage(ART[name], x - s / 2, y - s / 2 - 6, s, s);
       else rect(x - 14, y - 18, 28, 24, COLORS[name]);
       label(t(`supply.${name}.name`).toUpperCase(), x, y + s / 2 + 4);
-      if (limits && !limits[name].available) label('✕ ' + t('supply.closed').toUpperCase(), x, y - s / 2 - 14, '#fff', '#a93c46');
+      if (limits && !limits[name].available) label(limits[name].late ? '🎄 ' + t('supply.late') : '✕ ' + t('supply.closed').toUpperCase(), x, y - s / 2 - 14, '#fff', '#a93c46');
     }
     // Kiel with the Institute.
     if (ready(ART.institute)) ctx.drawImage(ART.institute, 120, 140, 750, 295, KIEL.x - 104, KIEL.y - 34, 120, 47);

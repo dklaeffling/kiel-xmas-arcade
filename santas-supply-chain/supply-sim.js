@@ -46,7 +46,10 @@ export function orderLimits(state, config = CONFIG) {
   const limits = {};
   for (const name of SUPPLIERS) {
     const s = config.suppliers[name];
-    limits[name] = { price: s.price, capacity: s.capacity, available: true };
+    // `late`: parcels ordered now would only arrive after Christmas, so the supplier is closed.
+    const lead = s.lead + (name === 'distant' && event === 'canal' ? 1 : 0);
+    const late = state.week + lead >= config.weeks;
+    limits[name] = { price: s.price, capacity: s.capacity, available: !late, late };
   }
   if (event === 'tariff') limits.distant.price += 1;
   if (event === 'exportControls') limits.distant.available = false;

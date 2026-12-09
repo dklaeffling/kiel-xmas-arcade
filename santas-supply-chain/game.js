@@ -5,8 +5,8 @@ import { t, setText } from '../shared/i18n.js?v=20261209-8';
 import {
   CONFIG, SUPPLIERS, newGame, orderLimits, orderCost, resolveWeek, isOver, finalScore, endTitle,
   firstGameFlag, pickScenario, createScenario
-} from './supply-sim.js?v=20261209-1';
-import { createMap } from './map.js?v=20261209-1';
+} from './supply-sim.js?v=20261209-2';
+import { createMap } from './map.js?v=20261209-3';
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -81,7 +81,7 @@ import { createMap } from './map.js?v=20261209-1';
       leadTag.classList.toggle('changed', name === 'distant' && week.event === 'canal');
       const riskTag = row.querySelector('[data-risk]');
       const risk = name === 'home' ? 0 : week.risk[name];
-      riskTag.textContent = l.available ? `⛈ ${Math.round(risk * 100)}%` : t('supply.closed');
+      riskTag.textContent = l.available ? `⛈ ${Math.round(risk * 100)}%` : l.late ? `🎄 ${t('supply.late')}` : t('supply.closed');
       riskTag.className = `supply-tag ${l.available ? riskClass(risk) : 'hi'}`;
       row.classList.toggle('closed', !l.available);
       row.querySelector('[data-step="-1"]').disabled = !deciding || orders[name] === 0;

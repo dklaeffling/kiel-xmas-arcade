@@ -48,7 +48,7 @@ test('every Supply Chain key used by the game exists in both languages', async (
     'supply.intro.title', 'supply.intro.order', 'supply.intro.forecast', 'supply.intro.news', 'supply.intro.plan',
     'supply.intro.goal', 'supply.start', 'supply.resume', 'supply.help', 'supply.map', 'supply.skip', 'supply.hud.week', 'supply.kiel',
     'supply.send', 'supply.home.name', 'supply.friend.name', 'supply.distant.name', 'supply.weeks.now',
-    'supply.weeks.later', 'supply.closed', 'supply.forecast.week', 'supply.outlook.calm', 'supply.outlook.snowy',
+    'supply.weeks.later', 'supply.closed', 'supply.late', 'supply.forecast.week', 'supply.outlook.calm', 'supply.outlook.snowy',
     'supply.outlook.stormy', 'supply.resilience', 'supply.result.week', 'supply.end.score', 'supply.fewer', 'supply.more',
     ...['comparative', 'interdependence', 'derisking', 'autonomy', 'justInCase', 'bullwhip'].map(k => `supply.title.${k}`),
     ...EVENTS.flatMap(e => [`supply.event.${e}.title`, `supply.event.${e}.effect`])

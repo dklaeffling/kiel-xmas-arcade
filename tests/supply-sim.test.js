@@ -84,8 +84,8 @@ test('canal event adds one week to Faraway orders placed that week, which then f
 test('each event changes prices or availability as specified', () => {
   const lim = event => orderLimits(newGame(scenario({ 0: { event } }), T), T);
   assert.deepEqual(lim('calm'), {
-    home: { price: 3, capacity: 3, available: true }, friend: { price: 2, capacity: 4, available: true },
-    distant: { price: 1, capacity: 8, available: true }
+    home: { price: 3, capacity: 3, available: true, late: false }, friend: { price: 2, capacity: 4, available: true, late: false },
+    distant: { price: 1, capacity: 8, available: true, late: false }
   });
   assert.equal(lim('tariff').distant.price, 2);
   assert.equal(lim('exportControls').distant.available, false);
@@ -237,4 +237,17 @@ test('leaderboard config and Firestore rules allow exactly SCORE_BOUNDS for the 
   assert.match(rules, /gameId in \[[^\]]*'santas-supply-chain-v2'[^\]]*\]/);
   assert.match(rules, new RegExp(`data.gameId == 'santas-supply-chain-v2' && data.score >= ${min} && data.score <= ${max}`));
   assert.doesNotMatch(rules, /'santas-supply-chain'[,\]]/); // old id no longer accepted
+});
+
+// ---- Final review fix: no paying for parcels that can only arrive after Christmas ----
+test('Faraway is closed (late) when its parcels would arrive after Christmas', () => {
+  const at = (sc, weeksPlayed) => { let s = newGame(sc, T); for (let i = 0; i < weeksPlayed; i++) s = resolveWeek(s, none, T).state; return s; };
+  const calm = scenario();
+  assert.equal(orderLimits(at(calm, 1), T).distant.late, false);           // week 2 → arrives week 4
+  assert.equal(orderLimits(at(calm, 2), T).distant.late, true);            // week 3 → would arrive after Christmas
+  assert.equal(orderLimits(at(calm, 2), T).distant.available, false);
+  const canalWeek2 = scenario({ 1: { event: 'canal' } });
+  assert.equal(orderLimits(at(canalWeek2, 1), T).distant.late, true);      // canal week 2 → week 5
+  assert.throws(() => resolveWeek(at(calm, 2), o({ distant: 1 }), T), RangeError);
+  assert.equal(orderLimits(at(calm, 2), T).home.late, false);
 });
