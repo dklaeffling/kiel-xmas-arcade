@@ -164,12 +164,12 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock } from './difficulty.js?
   function submitRecord() {
     const status=document.getElementById('sprint-score-status');
     if(!getNickname()){
-      status.textContent='Add a name at the top to save scores.';
+      status.textContent='Add a name at the top';
       return;
     }
-    status.textContent='Saving your longest run…';
+    status.textContent='…';
     saveBestScore('snowstorm-sprint',elapsed).then(saved=>{
-      status.textContent=saved==='saved'?'Personal best saved to the shared board.':saved==='unchanged'?'Your longer personal best still stands.':'Could not reach the shared board. You can still run again.';
+      status.textContent=saved==='saved'?'★ New best':saved==='unchanged'?'':'Not saved';
     });
   }
 

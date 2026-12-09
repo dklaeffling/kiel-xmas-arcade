@@ -69,15 +69,11 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     dispatchButton.hidden = true;
     const leaderboardStatus = document.getElementById('leaderboard-status');
     if (!getNickname()) {
-      leaderboardStatus.textContent = 'Add a name at the top to save scores.';
+      leaderboardStatus.textContent = 'Add a name at the top';
     } else {
-      leaderboardStatus.textContent = 'Saving your best score…';
+      leaderboardStatus.textContent = '…';
       const saved = await saveBestScore('santas-supply-chain', score);
-      leaderboardStatus.textContent = saved === 'saved'
-        ? 'Personal best saved to the shared board.'
-        : saved === 'unchanged'
-          ? 'Your previous personal best still stands.'
-          : 'Could not reach the shared board. You can still play again.';
+      leaderboardStatus.textContent = saved === 'saved' ? '★ New best' : saved === 'unchanged' ? '' : 'Not saved';
     }
     if (window.ArcadeAudio && disrupted && delayed > 0) window.ArcadeAudio.play('storm');
     else if (window.ArcadeAudio) window.ArcadeAudio.play('bell');

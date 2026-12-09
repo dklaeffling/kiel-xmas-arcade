@@ -21,7 +21,7 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
   ];
   let snowballs = snowballStart.map(ball => ({ ...ball, active: true }));
   const instituteArt = new Image();
-  instituteArt.src = '../assets/kiel-christmas-hero.svg';
+  instituteArt.src = '../assets/kiel-christmas-hero.svg?v=20261209-3';
   let player = { x: 72, y: GROUND - 56, vy: 0, speed: 0, w: 37, h: 56, grounded: true };
   let camera = 0, collected = [], state = 'ready', lastTime = 0, hitCooldown = 0;
   let lives = 3, hitPenaltySeconds = 0;
@@ -64,14 +64,14 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     state = 'won'; result.hidden = false;
     const rawSeconds = (performance.now() - startedAt) / 1000;
     const elapsedSeconds = Math.max(.1, rawSeconds + hitPenaltySeconds - collected.length);
-    document.getElementById('result-copy').textContent = `The tree made it to the main hall, along with ${collected.length} of ${gifts.length} presents. Each present saved 1 second; obstacle hits added ${hitPenaltySeconds} seconds. Final time: ${elapsedSeconds.toFixed(1)} sec.`;
-    document.getElementById('result-title').textContent = collected.length === gifts.length ? 'Tree and presents delivered!' : 'Tree delivered!';
+    document.getElementById('result-copy').textContent = '';
+    document.getElementById('result-title').textContent = `${elapsedSeconds.toFixed(1)} s`;
     const scoreStatus=document.getElementById('score-status');
-    if(!getNickname())scoreStatus.textContent='Add a name at the top to save scores.';
+    if(!getNickname())scoreStatus.textContent='Add a name at the top';
     else {
-      scoreStatus.textContent='Saving your fastest delivery…';
+      scoreStatus.textContent='…';
       saveBestScore('sleighing-kiel',elapsedSeconds).then(saved=>{
-        scoreStatus.textContent=saved==='saved'?'Personal best saved to the shared board.':saved==='unchanged'?'Your faster personal best still stands.':'Could not reach the shared board. You can still play again.';
+        scoreStatus.textContent=saved==='saved'?'★ New best':saved==='unchanged'?'':'Not saved';
       });
     }
     if (window.ArcadeAudio) window.ArcadeAudio.play('bell');
@@ -80,9 +80,9 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     if (state !== 'playing') return;
     state = 'lost';
     result.hidden = false;
-    document.getElementById('result-title').textContent = 'Santa ran out of lives!';
-    document.getElementById('result-copy').textContent = `Three obstacle hits stopped the delivery. ${collected.length} of ${gifts.length} presents were collected; penalty time added: ${hitPenaltySeconds} seconds.`;
-    document.getElementById('score-status').textContent = 'Reach the Institute to set a best time. Try again!';
+    document.getElementById('result-title').textContent = 'Out of lives';
+    document.getElementById('result-copy').textContent = '';
+    document.getElementById('score-status').textContent = '';
     if (window.ArcadeAudio) window.ArcadeAudio.play('storm');
   }
   function hitObstacle(messageText, obstacle) {

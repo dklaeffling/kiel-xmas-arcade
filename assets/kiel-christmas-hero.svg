@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
 <title id="title">Starry Christmas at the Kiel Institute</title><desc id="desc">Pixel art of the white Institute waterfront building with its snow-covered red gabled roof and corner tower, decorated with Christmas lights.</desc>
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101a37"/><stop offset="1" stop-color="#648b9f"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#315d78"/><stop offset="1" stop-color="#102840"/></linearGradient></defs>
 <rect width="960" height="520" fill="url(#sky)"/>
