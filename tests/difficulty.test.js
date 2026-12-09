@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  speedAt, spawnGapAt, travelTime, pickPattern, DUCK_AFTER_JUMP, advanceClock, MAX_FRAME_SECONDS
+  speedAt, spawnGapAt, travelTime, pickPattern, DUCK_AFTER_JUMP, advanceClock, MAX_FRAME_SECONDS, JUMPABLE
 } from '../santas-snowstorm-sprint/difficulty.js';
 
 // Small seeded random generator so every run draws the same patterns.
@@ -59,7 +59,7 @@ test('no sequences before 90 s and no walls before 150 s', () => {
 
 test('every pattern is survivable', () => {
   const rng = mulberry32(2026);
-  const kinds = new Set(['crate', 'bauble', 'snowball', 'garland']);
+  const kinds = new Set(['tree', 'bauble', 'snowball', 'present', 'arch']);
   for (let i = 0; i < 5000; i++) {
     const t = rng() * 600;
     const pattern = pickPattern(t, rng);
@@ -74,15 +74,15 @@ test('every pattern is survivable', () => {
     }
     for (const [delay, group] of groups) {
       assert.equal(new Set(group.map(h => h.lane)).size, group.length, 'two hazards in one lane at once');
-      assert.ok(group.filter(h => h.kind === 'crate').length < 3, 'three crates block every lane');
+      assert.ok(group.filter(h => h.kind === 'tree').length < 3, 'three trees block every lane');
       if (delay > 0) assert.ok(delay >= DUCK_AFTER_JUMP, 'follow-up too soon to react');
     }
-    // A sequence is: jumpable hazard, then a garland in the same lane.
+    // A sequence is: jumpable hazard, then an arch to duck under in the same lane.
     const later = pattern.filter(h => h.delay > 0);
     for (const second of later) {
       const first = pattern.find(h => h.delay === 0 && h.lane === second.lane);
-      assert.ok(first && ['bauble', 'snowball'].includes(first.kind));
-      assert.equal(second.kind, 'garland');
+      assert.ok(first && JUMPABLE.includes(first.kind));
+      assert.equal(second.kind, 'arch');
     }
   }
 });
@@ -92,4 +92,15 @@ test('run clock ignores time spent away from the tab', () => {
   assert.equal(advanceClock(10, 600), 10 + MAX_FRAME_SECONDS);
   assert.ok(Math.abs(advanceClock(10, 0.016) - 10.016) < 1e-9);
   assert.equal(advanceClock(5, -1), 5);
+});
+
+test('jumpable objects are baubles, snowballs and presents', () => {
+  assert.deepEqual([...JUMPABLE].sort(), ['bauble', 'present', 'snowball']);
+});
+
+test('all five obstacle kinds appear in play', () => {
+  const rng = mulberry32(99);
+  const seen = new Set();
+  for (let i = 0; i < 3000; i++) for (const h of pickPattern(200, rng)) seen.add(h.kind);
+  assert.deepEqual([...seen].sort(), ['arch', 'bauble', 'present', 'snowball', 'tree']);
 });

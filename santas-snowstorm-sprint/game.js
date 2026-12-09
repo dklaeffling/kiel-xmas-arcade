@@ -1,5 +1,5 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
-import { speedAt, spawnGapAt, pickPattern, advanceClock } from './difficulty.js?v=20261209-2';
+import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './difficulty.js?v=20261209-4';
 
 (() => {
   const canvas = document.getElementById('sprint-canvas');
@@ -71,12 +71,14 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock } from './difficulty.js?
     // Three-lane snowy street narrowing toward the Institute.
     ctx.fillStyle='#b8d2d3';ctx.beginPath();ctx.moveTo(410,80);ctx.lineTo(550,80);ctx.lineTo(830,H);ctx.lineTo(130,H);ctx.closePath();ctx.fill();
     ctx.fillStyle='#e5edf0';ctx.beginPath();ctx.moveTo(420,80);ctx.lineTo(540,80);ctx.lineTo(790,H);ctx.lineTo(170,H);ctx.closePath();ctx.fill();
-    ctx.strokeStyle='#7d969c';ctx.lineWidth=4;ctx.setLineDash([20,24]);ctx.lineDashOffset=-roadOffset;
-    for(const lane of [0,1]){
-      const topX=456+lane*48, bottomX=363+lane*117;
-      ctx.beginPath();ctx.moveTo(topX,82);ctx.lineTo(bottomX,H);ctx.stroke();
+    // No lane lines: small snow tufts slide along both road edges to show speed.
+    for(let i=0;i<6;i++){
+      const p=((i*88+roadOffset*1.5)%528)/528, y=82+p*(H-82), size=3+p*9;
+      for(const [topX,bottomX] of [[420,170],[540,790]]){
+        const x=topX+(bottomX-topX)*p;
+        rect(x-size,y-size*.5,size*2,size,'#c9dadd');rect(x-size*.5,y-size,size,size*.6,'#f6fafa');
+      }
     }
-    ctx.setLineDash([]);
     // Garland and lights across the top edge of the playfield.
     rect(0,0,W,7,'#1f684f');
     for(let x=28;x<W;x+=68){rect(x,7,5,7,'#257451');rect(x-3,14,7,7,['#e75a58','#ffc96d','#50a77c'][Math.floor(x/68)%3]);}
@@ -87,16 +89,34 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock } from './difficulty.js?
   }
 
   function drawSnowball(x, y) {
+    ctx.fillStyle='#5d7686';ctx.beginPath();ctx.arc(x,y,20,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#f8fbf8';ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.fill();
     rect(x-9,y-9,7,5,'#fff');rect(x+5,y+5,7,5,'#d0e2e7');rect(x-20,y+4,4,3,'#d0e2e7');
   }
 
-  function drawCrate(x, y) {
-    rect(x-23,y-21,46,42,'#9b5738');rect(x-19,y-17,38,34,'#c27a44');
-    rect(x-4,y-17,8,34,'#f4cf67');rect(x-19,y-3,38,7,'#f4cf67');rect(x-24,y-25,48,7,'#75462f');
-    rect(x-3,y-2,6,6,'#d7434f');
+  // Present: jump over it (wrapped box with ribbon and bow).
+  function drawPresent(x, y) {
+    rect(x-23,y-21,46,42,'#9b2f3c');rect(x-19,y-17,38,34,'#d7444d');
+    rect(x-4,y-17,8,34,'#f4cf67');rect(x-19,y-3,38,7,'#f4cf67');
+    rect(x-14,y-29,10,8,'#f4cf67');rect(x+4,y-29,10,8,'#f4cf67');rect(x-4,y-25,8,6,'#e0a93a');
   }
 
+  // Christmas tree standing in the road: too tall to jump, too low to duck, so dodge it.
+  function drawRoadTree(x, y) {
+    const ground=y+21;
+    ctx.fillStyle='rgba(28,48,65,.25)';ctx.beginPath();ctx.ellipse(x,ground,34,8,0,0,Math.PI*2);ctx.fill();
+    rect(x-6,ground-16,12,16,'#74503d');
+    ctx.fillStyle='#1d5a49';
+    for(const [top,half,base] of [[110,24,70],[82,32,42],[56,40,14]]){
+      ctx.beginPath();ctx.moveTo(x,ground-top);ctx.lineTo(x-half,ground-base);ctx.lineTo(x+half,ground-base);ctx.closePath();ctx.fill();
+    }
+    ctx.strokeStyle='#0f3a31';ctx.lineWidth=2;
+    for(const [top,half,base] of [[110,24,70],[82,32,42],[56,40,14]]){
+      ctx.beginPath();ctx.moveTo(x,ground-top);ctx.lineTo(x-half,ground-base);ctx.lineTo(x+half,ground-base);ctx.closePath();ctx.stroke();
+    }
+    rect(x-4,ground-120,8,8,'#ffd26f');
+    for(const [dx,dy,c] of [[-12,62,'#e75a58'],[10,50,'#f07828'],[-18,30,'#12699b'],[16,24,'#ffd26f'],[0,38,'#e75a58'],[-6,86,'#12699b'],[8,76,'#ffd26f']])rect(x+dx-3,ground-dy-3,6,6,c);
+  }
   function drawBauble(x, y, color) {
     rect(x - 5, y - 22, 10, 7, '#c7d4d7');
     ctx.fillStyle = color;
@@ -106,22 +126,28 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock } from './difficulty.js?
     ctx.strokeStyle = '#fff2d6';ctx.lineWidth = 2;ctx.beginPath();ctx.arc(x, y, 16, -.9, .25);ctx.stroke();
   }
 
-  function drawGarlandHazard(x, y) {
-    rect(x - 38, y - 28, 76, 8, '#21674f');
-    rect(x - 39, y - 24, 8, 8, '#e0782b');rect(x + 31, y - 24, 8, 8, '#17699b');
-    for (let i = 0; i < 5; i++) {
-      const lx = x - 28 + i * 14;
-      rect(lx, y - 20, 3, 10 + (i % 2) * 4, '#2b7c58');
+  // Garland arch: two candy-cane posts with a thick garland and hanging lights.
+  // The garland sits above ducking Santa and below standing Santa.
+  function drawArch(x, y) {
+    const ground=y+21, half=50, barBottom=ground-56, barTop=ground-76;
+    for(const px of [x-half,x+half]){
+      for(let py=ground;py>barTop-6;py-=8)rect(px-4,py-8,8,8,((ground-py)/8)%2?'#fff5df':'#d7444d');
+      rect(px-5,barTop-10,10,5,'#fff5df');
     }
-    rect(x - 4, y - 34, 8, 8, '#ffc96d');
+    rect(x-half-2,barTop,half*2+4,barBottom-barTop,'#1f684f');
+    for(let gx=x-half;gx<x+half;gx+=8)rect(gx,barTop+((gx/8)%2?2:6),6,5,'#2b8a63');
+    const colors=['#e75a58','#ffc96d','#12699b','#f07828'];
+    for(let i=0;i<6;i++){const lx=x-half+10+i*16;rect(lx,barBottom,2,3,'#1f684f');rect(lx-2,barBottom+2,6,5,colors[i%4]);}
+    rect(x-6,barTop-8,12,8,'#ae4248');rect(x-2,barTop-4,4,4,'#ffd26f'); // bow
   }
 
   function drawHazard(hazard) {
     const x=laneX(hazard.lane,hazard.y);
     if(hazard.kind==='snowball')drawSnowball(x,hazard.y);
     else if(hazard.kind==='bauble')drawBauble(x,hazard.y,hazard.color);
-    else if(hazard.kind==='garland')drawGarlandHazard(x,hazard.y);
-    else drawCrate(x,hazard.y);
+    else if(hazard.kind==='arch')drawArch(x,hazard.y);
+    else if(hazard.kind==='present')drawPresent(x,hazard.y);
+    else drawRoadTree(x,hazard.y);
   }
 
   function jumpHeight() {
@@ -148,8 +174,10 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock } from './difficulty.js?
 
   function draw() {
     drawBackground();
-    for(const hazard of hazards)drawHazard(hazard);
+    const inFront=hazard=>hazard.kind==='arch'||hazard.y>PLAYER_Y+10;
+    for(const hazard of hazards)if(!inFront(hazard))drawHazard(hazard);
     drawSanta();
+    for(const hazard of hazards)if(inFront(hazard))drawHazard(hazard);
     if(state==='ready'){
       ctx.fillStyle='rgba(11,21,42,.68)';ctx.fillRect(116,204,728,151);ctx.strokeStyle='#ffc96d';ctx.lineWidth=2;ctx.strokeRect(117,205,726,149);
       ctx.textAlign='center';ctx.fillStyle='#fff5df';ctx.font='bold 30px Trebuchet MS,Arial';ctx.fillText('Keep Santa moving!',W/2,258);
@@ -234,8 +262,8 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock } from './difficulty.js?
     hazards=hazards.filter(hazard=>hazard.y<H+40);
     for(const hazard of hazards){
       const inCollisionZone=hazard.y>=PLAYER_Y-29&&hazard.y<=PLAYER_Y+20;
-      const jumpedOver=['snowball','bauble'].includes(hazard.kind)&&jumpHeight()>42;
-      const duckedUnder=hazard.kind==='garland'&&duckLeft>0&&jumpLeft<=0;
+      const jumpedOver=JUMPABLE.includes(hazard.kind)&&jumpHeight()>42;
+      const duckedUnder=hazard.kind==='arch'&&duckLeft>0&&jumpLeft<=0; // trees can never be jumped or ducked
       if(hazard.lane===lane&&inCollisionZone&&!jumpedOver&&!duckedUnder){endRun();break;}
     }
     showTime();draw();

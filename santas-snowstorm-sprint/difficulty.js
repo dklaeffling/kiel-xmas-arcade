@@ -6,7 +6,10 @@
 const SPAWN_Y = 105;
 const PLAYER_Y = 374;
 
-/** Seconds between a jump and a garland in the same lane (jump lasts 0.72 s). */
+/** Objects Santa can jump over. Ducking clears an 'arch'; a 'tree' must be dodged. */
+export const JUMPABLE = ['bauble', 'snowball', 'present'];
+
+/** Seconds between a jump and an arch in the same lane (jump lasts 0.72 s). */
 export const DUCK_AFTER_JUMP = 0.85;
 
 /** Longest step one animation frame may add to the run clock (seconds). */
@@ -37,7 +40,7 @@ export function travelTime(t) {
 
 function pickKind(rng) {
   const roll = rng();
-  return roll < 0.3 ? 'bauble' : roll < 0.55 ? 'snowball' : roll < 0.78 ? 'garland' : 'crate';
+  return roll < 0.22 ? 'bauble' : roll < 0.42 ? 'snowball' : roll < 0.62 ? 'present' : roll < 0.82 ? 'arch' : 'tree';
 }
 
 function shuffledLanes(rng) {
@@ -75,14 +78,14 @@ export function pickPattern(t, rng) {
   if (shape === 2) {
     // Jump, then duck, in the same lane.
     return [
-      { lane: lanes[0], kind: rng() < 0.5 ? 'bauble' : 'snowball', delay: 0 },
-      { lane: lanes[0], kind: 'garland', delay: DUCK_AFTER_JUMP }
+      { lane: lanes[0], kind: JUMPABLE[Math.floor(rng() * JUMPABLE.length)], delay: 0 },
+      { lane: lanes[0], kind: 'arch', delay: DUCK_AFTER_JUMP }
     ];
   }
   if (shape === 3) {
-    // All three lanes, but never three crates: one lane is always passable by jumping or ducking.
+    // All three lanes, but never three trees: one lane is always passable by jumping or ducking.
     const kinds = lanes.map(() => pickKind(rng));
-    if (kinds.every(kind => kind === 'crate')) kinds[Math.floor(rng() * 3)] = 'garland';
+    if (kinds.every(kind => kind === 'tree')) kinds[Math.floor(rng() * 3)] = 'arch';
     return lanes.map((lane, i) => ({ lane, kind: kinds[i], delay: 0 }));
   }
   return [{ lane: lanes[0], kind: pickKind(rng), delay: 0 }];
