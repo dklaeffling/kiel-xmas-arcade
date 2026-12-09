@@ -97,7 +97,7 @@ function startMusic() {
   if (!enabled || schedulerId) return;
   try {
     const ctx = getContext();
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     const start = ctx.currentTime + 0.1;
     Object.assign(music, { song: 0, melodyIndex: 0, bassIndex: 0, melodyTime: start, bassTime: start });
     scheduleMusic();
@@ -140,24 +140,29 @@ document.addEventListener('click', event => {
 // Browsers keep audio suspended until a real gesture. Returning visitors with
 // sound on, or an enable that came from a non-activating key (e.g. Escape),
 // get started/resumed at the next click, tap or key press on this page.
+// Touch pointerdown does not count as activation in some browsers (iOS Safari),
+// so listen to several gesture events and stop only once audio really runs.
+const UNLOCK_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+function disarmUnlock() {
+  UNLOCK_EVENTS.forEach(type => document.removeEventListener(type, unlockOnGesture, true));
+}
 function unlockOnGesture() {
-  document.removeEventListener('pointerdown', unlockOnGesture, true);
-  document.removeEventListener('keydown', unlockOnGesture, true);
-  if (!enabled) return;
-  if (context?.state === 'suspended' && !document.hidden) context.resume();
+  if (!enabled) { disarmUnlock(); return; }
   startMusic();
+  if (!context || document.hidden) return;
+  if (context.state === 'running') { disarmUnlock(); return; }
+  context.resume().then(() => { if (context.state === 'running') disarmUnlock(); }).catch(() => {});
 }
 function armUnlock() {
-  document.addEventListener('pointerdown', unlockOnGesture, true);
-  document.addEventListener('keydown', unlockOnGesture, true);
+  UNLOCK_EVENTS.forEach(type => document.addEventListener(type, unlockOnGesture, true));
 }
 if (enabled) armUnlock();
 
 // Pause while the tab is hidden (other tab, locked phone), resume on return.
 document.addEventListener('visibilitychange', () => {
   if (!context || !enabled) return;
-  if (document.hidden) context.suspend();
-  else context.resume();
+  if (document.hidden) context.suspend().catch(() => {});
+  else context.resume().catch(() => {});
 });
 
 window.ArcadeAudio = {

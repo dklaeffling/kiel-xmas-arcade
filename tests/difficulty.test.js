@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  speedAt, spawnGapAt, travelTime, pickPattern, DUCK_AFTER_JUMP
+  speedAt, spawnGapAt, travelTime, pickPattern, DUCK_AFTER_JUMP, advanceClock, MAX_FRAME_SECONDS
 } from '../santas-snowstorm-sprint/difficulty.js';
 
 // Small seeded random generator so every run draws the same patterns.
@@ -85,4 +85,11 @@ test('every pattern is survivable', () => {
       assert.equal(second.kind, 'garland');
     }
   }
+});
+
+test('run clock ignores time spent away from the tab', () => {
+  // A 10-minute gap (hidden tab, locked phone) adds only one capped frame.
+  assert.equal(advanceClock(10, 600), 10 + MAX_FRAME_SECONDS);
+  assert.ok(Math.abs(advanceClock(10, 0.016) - 10.016) < 1e-9);
+  assert.equal(advanceClock(5, -1), 5);
 });

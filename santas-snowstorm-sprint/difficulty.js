@@ -9,6 +9,17 @@ const PLAYER_Y = 374;
 /** Seconds between a jump and a garland in the same lane (jump lasts 0.72 s). */
 export const DUCK_AFTER_JUMP = 0.85;
 
+/** Longest step one animation frame may add to the run clock (seconds). */
+export const MAX_FRAME_SECONDS = 0.035;
+
+/**
+ * Advance the run clock by one frame. Frames stop while the tab is hidden, so a
+ * long gap counts as a single capped frame instead of wall-clock time away.
+ */
+export function advanceClock(elapsed, rawSeconds) {
+  return elapsed + Math.min(MAX_FRAME_SECONDS, Math.max(0, rawSeconds));
+}
+
 /** Hazard speed in px/s after t seconds. */
 export function speedAt(t) {
   return 220 + 1.6 * t + 0.006 * t * t;

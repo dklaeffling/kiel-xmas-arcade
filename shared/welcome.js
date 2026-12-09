@@ -44,6 +44,12 @@ dialog.addEventListener('cancel', event => {
   dialog.close();
 });
 
+// Safety net: some browsers close the dialog on Escape without a 'cancel'
+// event (no user activation yet). Never leave a visitor without a name.
+dialog.addEventListener('close', () => {
+  if (!getNickname()) confirmName();
+});
+
 export function openWelcome() {
   input.value = getNickname();
   dialog.showModal();

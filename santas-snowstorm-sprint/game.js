@@ -1,5 +1,5 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
-import { speedAt, spawnGapAt, pickPattern } from './difficulty.js?v=20261209-1';
+import { speedAt, spawnGapAt, pickPattern, advanceClock } from './difficulty.js?v=20261209-2';
 
 (() => {
   const canvas = document.getElementById('sprint-canvas');
@@ -176,7 +176,6 @@ import { speedAt, spawnGapAt, pickPattern } from './difficulty.js?v=20261209-1';
   function endRun() {
     if(state!=='playing')return;
     state='ended';
-    elapsed=(performance.now()-startedAt)/1000;
     showTime();
     document.getElementById('sprint-result-title').textContent='Snowy wipeout!';
     document.getElementById('sprint-result-copy').textContent=`${elapsed.toFixed(1)} s`;
@@ -220,8 +219,10 @@ import { speedAt, spawnGapAt, pickPattern } from './difficulty.js?v=20261209-1';
 
   function loop(now) {
     if(state!=='playing')return;
-    const dt=lastTime?Math.min(.035,(now-lastTime)/1000):0;
-    lastTime=now;elapsed=(now-startedAt)/1000;
+    const raw=lastTime?(now-lastTime)/1000:0;
+    lastTime=now;
+    // Run clock grows only by capped frame steps, so time away from the tab never counts.
+    const before=elapsed;elapsed=advanceClock(elapsed,raw);const dt=elapsed-before;
     const speed=speedAt(elapsed);
     roadOffset=(roadOffset+speed*dt)%88;
     jumpLeft=Math.max(0,jumpLeft-dt);
