@@ -4,11 +4,19 @@ A cozy pixel-art Christmas game site for Kiel Institute colleagues, with three s
 
 - **Sleighing Kiel** — pull a Christmas tree through snowy Kiel and collect presents on the way to the Institute.
 - **Santa’s Supply Chain** — choose how Santa splits orders across suppliers and see whether a snowstorm disrupts the plan.
-- **Santa’s Snowstorm Sprint** — dodge hazards in a three-lane winter runner.
+- **Santa’s Snowstorm Sprint** — endless three-lane winter runner that keeps getting harder.
 
 ## Play locally
 
 Serve the folder locally with any simple static web server, then open its `index.html` address in a modern browser. For example, from this folder run `python3 -m http.server 8000` and open `http://localhost:8000`. Don't open the HTML file directly from Dropbox (`file://`): the browser blocks the JavaScript modules the games use. No app install or build step is required. Shared leaderboards need a Firebase project and an internet connection; the games remain playable without it.
+
+## Music and sound
+
+Sound is generated in the browser (Web Audio): short effects plus 8-bit arrangements of public-domain carols (Jingle Bells, O Tannenbaum, Deck the Halls) in `shared/chiptune.js`. No audio files. Confirming the name pop-up on the first visit turns sound on; the ♪ button toggles it.
+
+## Tests
+
+Pure game logic (song data, Snowstorm Sprint difficulty and obstacle patterns) is tested with Node's built-in runner. From this folder run `npm test` (Node 20+; no dependencies to install).
 
 ## Configure shared leaderboards
 
@@ -27,4 +35,4 @@ The intended host is a separate public GitHub repository and Pages project site;
 
 ## Project notes
 
-See `docs/superpowers/specs/2026-11-26-kiel-christmas-arcade-design.md`, `docs/superpowers/specs/2026-12-07-three-games-shared-leaderboards-design.md`, and the plans in `docs/superpowers/plans/`.
+See the design specs in `docs/superpowers/specs/` (latest: `2026-12-09-arcade-refresh-design.md`) and the plans in `docs/superpowers/plans/`.
