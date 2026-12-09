@@ -1,0 +1,148 @@
+# Santa's Supply Chain as a 4-week campaign: design (2026-12-09)
+
+## Intent
+The current Supply Chain game is one decision followed by one card draw. "All parcels to Faraway" always has the best expected value, so the game is a coin flip, not a strategy game. It is also visually a form: cards, +/− buttons and a text result. The user wants a game of **2–3 minutes with several real decisions**, an **animated pixel map** with a **storm forecast** and **geoeconomics events**. Audience: Kiel Institute colleagues, many of them trade economists, so the copy should carry light trade and geoeconomics jokes.
+
+## Goals
+- Several decisions per game, where no fixed strategy always wins; reacting to the forecast and events should pay.
+- A map that comes alive: sleds and ships travel, storms drift, delayed parcels visibly get stuck, and Kiel's stock fills up.
+- A short intro screen with the scenario and the rules.
+- Trade-economist jokes in the intro, event headlines and end titles.
+- EN/DE like the rest of the arcade; best score on the existing leaderboard.
+
+## Non-goals / anti-goals
+- Not a spreadsheet: as little text as possible (arcade-wide rule). Numbers sit in small tags, not sentences.
+- No dominant strategy. If simulation shows one fixed plan always wins, the design has failed even if it runs.
+- No build step and no dependencies: static HTML/CSS and vanilla ES modules, like the other games.
+- No copyrighted music, art or game recreation.
+
+## Decisions made with the user
+- **Direction:** a 4-round campaign (the Advent weeks), not a single dramatic draw.
+- **Randomness:** the first finished game in a browser uses one **fixed scenario**, the same for everyone. Every later game is a **new random scenario**. "First" is remembered in `localStorage`, under the key `kiel-christmas-arcade-supply-played`, set once week 4 resolves. A new device or browser gets the fixed scenario again; that's accepted.
+- **Leaderboard:** the **best score across all games** counts, the same as the other games.
+- **Layout B:** the map is on the left and the control panel on the right; on phones they stack, map first. The panel holds, in order:
+  1. Kiel demand/stock line with bar;
+  2. 3-week forecast strip;
+  3. this week's event card;
+  4. three supplier rows: icon, name, − count +, and tags for price, delivery time and risk %;
+  5. the Send button.
+
+  The HUD chips on the map show the week (`WEEK 2/4`) and coins. The mockup is in `.superpowers/brainstorm/` (gitignored).
+- **Intro screen** over the map before week 1, with a Start button and a small **?** button to reopen it. Copy (EN; DE equivalent, informal "du"):
+  > **Christmas is coming, and Kiel needs presents every Advent week.**
+  > 🏔️⚓🚢 **Source** from three workshops: reshoring, friendshoring or offshoring.
+  > ⛈️ **Watch the forecast:** storms delay parcels by one week.
+  > 📰 **React to the news:** tariffs, blocked canals, export controls.
+  > 📦 **Just-in-time or just-in-case?** Faraway takes 2 weeks, and surplus waits in the Kiel warehouse.
+  > **Deliver as many presents on time as you can, for as few coins as possible.**
+
+  The final art uses pixel sprites; emoji in the copy are placeholders the builder may replace with small inline sprites. In week 1, a first-time player gets a brief highlight of the + buttons and the Send button.
+- **Event headlines:** one card per week, drawn from this deck. Effects are the starting values.
+
+  | Headline | Effect |
+  |---|---|
+  | 🚧 "Chokepoint blocked! Canal closed." | Faraway orders this week take +1 week. |
+  | 💸 "Tariff man strikes again." | Faraway costs +1 this week. |
+  | 🛑 "Export controls on toy chips." | Faraway can't be ordered this week. |
+  | ⚡ "Energy price shock at the North Pole." | North Pole costs +1 this week. |
+  | 🤝 "Baltic free trade deal signed." | Baltic costs −1 this week. |
+  | 🧊 "Iceberg trade costs: literally." | Half (rounded down) of the Faraway parcels arriving this week melt away. |
+  | 📈 "Kiel Trade Indicator: shipping is booming." | All prices −1 this week, minimum 1. |
+  | (quiet week) "Calm seas." | No effect. |
+
+- **End titles** picked from how the game went (the builder sets the thresholds):
+
+  | Title | When |
+  |---|---|
+  | "Comparative advantage!" | mostly Faraway, good outcome |
+  | "Weaponised interdependence." | mostly Faraway, bad outcome |
+  | "De-risking." | spread across suppliers |
+  | "Strategic autonomy." | mostly North Pole |
+  | "Just-in-case champion." | large leftover stock |
+  | "Bullwhip effect." | too few presents on time |
+
+- One line in the forecast strip: *"Resilience premium: priceless."* German uses the established loanwords (Friendshoring, Just-in-time, Chokepoint, Entkopplung where needed).
+
+## Rules (starting values; final numbers come from the balance simulation)
+- **Weeks:** 4. Demand per week is 3, 4, 5, 6 (18 in total). Unmet demand in a week is lost, so there is no backfilling later.
+- **Coins (builder's call):** start with 10, plus +8 at the start of each week (unspent coins carry over; ~42 in total). You can't spend more than you have. Orders are paid when placed; nothing is refunded (melted parcels, parcels that miss Christmas).
+- **Score:** `5 × presents on time − coins spent`. Coins spent covers orders and storage actually paid (a fee that can't be paid is waived, not counted). Unspent coins therefore count implicitly. The score is an integer. With these numbers the score lies between −(total coins) and 5 × total demand (−42…90).
+- **Suppliers:**
+
+  | Supplier | Price | Arrives | Capacity per week | Storm risk |
+  |---|---|---|---|---|
+  | North Pole (reshoring) | 3 | same week | 3 | none |
+  | Baltic partner (friendshoring) | 2 | same week | 4 | medium |
+  | Faraway port (offshoring) | 1 | 2 weeks later | 8 | high |
+
+- **Storm:**
+  - Each week, at most one route is hit (or none).
+  - The forecast for the current week shows the **true probabilities** per route, as % on the map and in the tags. The draw uses exactly those numbers.
+  - Later weeks show only a coarse icon (calm, snowy or stormy) that hints at that week's distribution.
+  - Storm risk applies in the week a shipment **arrives** in Kiel. So a Faraway order from week 1 faces the week-3 storm, which was only vaguely known at order time.
+  - A hit shipment is delayed by one week and then arrives for sure (it is not hit again). A shipment delayed by the chokepoint event is exposed to the storm in its new arrival week, like any arrival. Parcels delayed past week 4 miss Christmas.
+- **Warehouse:**
+  - Each week, arrivals plus stock serve the demand.
+  - Surplus is stored and costs ½ coin per parcel per week, rounded up per week.
+  - The fee is paid at the end of the week. If coins run short, it goes to 0, never negative.
+- **Scenario:** a seeded sequence of 4 weeks. Each week has a storm probability per route, the actual storm draw and one event card. Random games get a random seed. The fixed first-game scenario is hand-made and should be interesting. It includes the canal blockage and export controls, and an early week where friendshoring pays off. It must sit inside the normal difficulty band, not be easier or harder.
+
+## Balance requirement (tested)
+A Node simulation (part of `npm test`) plays many seeded games with these fixed strategies:
+- all Faraway, ordered early;
+- all North Pole;
+- all Baltic;
+- an even spread;
+- a simple adaptive heuristic that reads the current forecast, the event and the remaining demand.
+
+When a fixed strategy can't follow its plan (out of coins, capacity, export controls), it buys as much as it can from its supplier and puts the rest on the next-cheapest available supplier.
+
+Pass conditions (builder's call on the exact measures), over at least 2,000 seeded scenarios:
+- The adaptive heuristic's mean score beats every fixed strategy's mean.
+- No fixed strategy scores higher than the adaptive heuristic in more than 40 % of scenarios.
+- The adaptive heuristic's 10th–90th percentile score range is at most 35 points, so no seed is a giveaway.
+- The fixed first scenario's adaptive score lies between the 25th and 75th percentile of random scenarios.
+- The theoretical score bounds of the final numbers fit inside the leaderboard bounds (a test checks this).
+
+The builder tunes the numbers above until these hold and records the final numbers in the spec or README.
+
+## Approaches considered
+1. **Chosen:** the canvas map and the HTML panel are separate, and a pure rules module drives both. The canvas matches the pixel look and smooth animation of the other two games. The HTML panel keeps i18n (`data-i18n`, `setText`, `arcade:langchange`), phone layout and accessibility working as today. The pure module makes rules, scenarios and balance testable in Node.
+2. **Map built from page elements (SVG/DOM)**, as in the mockup: quicker to start, but storms, stuck parcels and multi-week animation get fiddly, and it would look different from the other games.
+3. **Everything on canvas, panel included:** the most uniform look, but i18n, buttons, phone layout and accessibility would have to be rebuilt by hand.
+
+## Architecture
+- `santas-supply-chain/supply-sim.js`: pure, with no DOM.
+  - Seeded RNG;
+  - scenario generation (random from seed, plus the fixed first scenario);
+  - game state;
+  - `orderLimits(state)` (prices, capacities and availability after the event);
+  - `resolveWeek(state, orders)`, which returns the new state plus a week report: shipments dispatched, hit or delayed, arrived, served, stored and fees;
+  - final score and end title.
+- `santas-supply-chain/game.js`: panel UI, intro, the round flow (look → decide → watch), the leaderboard save and the first-game flag.
+- `santas-supply-chain/map.js` (or inside `game.js` if small): canvas drawing and the "watch" animation.
+  - Shows the North Pole, the Baltic harbour, the Faraway port and the canal.
+  - Kiel is shown with the Institute building, which the arcade already draws in Sleighing Kiel; reuse its look.
+  - Shows the routes with % labels, parcels in transit on their routes, and the drifting storm cloud with its forecast zone.
+  - The watch phase lasts about 6–8 s and can be skipped with a click or tap.
+  - It respects `prefers-reduced-motion`.
+- `index.html` is rewritten for layout B; `styles.css` gets new panel styles; `shared/strings.js` gets all new EN/DE keys and drops obsolete `supply.*` keys.
+- `tests/supply-sim.test.js`: rules (lead time, capacity, storm delay, event effects, warehouse fee, score, integer, coin floor), seeded determinism, the fixed first scenario identical every time, and the balance test.
+- After a week resolves, the panel announces the result in a short live-region line, for example "Week 2: 5 of 6 on time".
+
+## Leaderboard and Firebase (needs the user)
+- The score range changes from −12…12 to the formula's bounds plus a margin: −60…100 in the leaderboard config and `firestore.rules` (a test checks the tuned numbers fit). Old scores were on a different scale and would sit on the same board.
+- **Builder's call:** switch to a new game id, `santas-supply-chain-v2`, so old entries are simply ignored and nothing has to be deleted. Update the `GAMES` entry in `shared/leaderboards.js`, the home-board formatter and the board id in `index.html`.
+- `firestore.rules` must allow the new id and range. **The user deploys the rules**: the assistant never deploys. The game must show "Not saved" gracefully until the rules are deployed.
+
+## Constraints
+- Static site, no dependencies, cache-busting `?v=` strings. Every importer of `i18n.js` uses the identical query string.
+- Minimal text, informal German "du", game name stays English.
+- Copyright-safe: original pixel art only.
+
+## Left to the builder
+- Exact pixel art and map geography; animation timing and easing.
+- Exact German wording and the threshold values for end titles.
+- The final balanced numbers, within the rules' shape above.
+- Whether map drawing lives in its own file.
+- The exact layout of the week-result moment, kept minimal.
