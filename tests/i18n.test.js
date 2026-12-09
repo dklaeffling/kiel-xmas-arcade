@@ -41,3 +41,13 @@ test('missing German text falls back to English, then to the key', () => {
   assert.equal(translate('de', 'only', {}, dict), 'English only');
   assert.equal(translate('de', 'missing.key', {}, dict), 'missing.key');
 });
+
+test('German storm messages stay grammatical with any place name and one parcel', () => {
+  const de = STRINGS.de;
+  // Place names are quoted as a route name, so no article/case ending is needed.
+  for (const key of ['supply.copy.missed', 'supply.copy.delayed', 'supply.copy.delayedOne']) {
+    assert.match(de[key], /Route „\{place\}“/, key);
+  }
+  // Exactly one delivered parcel uses singular wording.
+  assert.match(translate('de', 'supply.copy.delayedOne', { delayed: 3, place: 'X' }), /1 Paket kam/);
+});

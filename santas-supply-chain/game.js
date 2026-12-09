@@ -1,5 +1,5 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
-import { t, setText } from '../shared/i18n.js?v=20261209-5';
+import { t, setText } from '../shared/i18n.js?v=20261209-6';
 
 (() => {
   const target = 4;
@@ -57,6 +57,7 @@ import { t, setText } from '../shared/i18n.js?v=20261209-5';
     let copy;
     if (!disrupted) copy = t('supply.copy.clear', { total: target });
     else if (delayed === 0) copy = t('supply.copy.missed', { place: placeName(disrupted), total: target });
+    else if (delivered === 1) copy = t('supply.copy.delayedOne', { delayed, place: placeName(disrupted) });
     else copy = t('supply.copy.delayed', { delayed, place: placeName(disrupted), delivered });
     document.getElementById('storm-copy').textContent = copy;
     document.getElementById('score-result').textContent = t('supply.scoreLine', { delivered, total: target, cost, score: `${score >= 0 ? '+' : ''}${score}` });

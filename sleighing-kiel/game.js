@@ -1,5 +1,5 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
-import { t, setText } from '../shared/i18n.js?v=20261209-5';
+import { t, setText } from '../shared/i18n.js?v=20261209-6';
 
 (() => {
   const canvas = document.getElementById('runner-canvas');
@@ -48,7 +48,7 @@ import { t, setText } from '../shared/i18n.js?v=20261209-5';
   function updateHud() {
     giftLabel.textContent = t('sleigh.hud.presents', { n: collected.length, total: gifts.length });
     const left = Math.max(0, Math.ceil((WORLD - player.x) / 100));
-    distLabel.textContent = left < 6 ? t('sleigh.hud.ahead') : t('sleigh.hud.streets', { n: left });
+    distLabel.textContent = state === 'ready' ? t('sleigh.hud.route') : left < 6 ? t('sleigh.hud.ahead') : t('sleigh.hud.streets', { n: left });
     lifeHats.forEach((hat, index) => {
       hat.classList.toggle('life-lost', index >= lives);
       hat.setAttribute('aria-hidden', index >= lives ? 'true' : 'false');
@@ -283,6 +283,7 @@ import { t, setText } from '../shared/i18n.js?v=20261209-5';
   document.getElementById('restart-run').addEventListener('click',reset);
   // Language switch: refresh HUD text and the canvas start screen.
   window.addEventListener('arcade:langchange',()=>{updateHud();if(state!=='playing')draw();});
+  updateHud(); // translate the HUD before the first run
   instituteArt.addEventListener('load', draw);
   draw();
 })();
