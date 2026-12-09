@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101a37">
-  <title>Sleighing Kiel · Kiel Christmas Arcade</title><link rel="stylesheet" href="../styles.css?v=20261209-1">
+  <title>Sleighing Kiel · Kiel Christmas Arcade</title><link rel="stylesheet" href="../styles.css?v=20261209-5">
   <script type="module" src="../shared/audio.js?v=20261209-1"></script>
   <script type="module" src="../shared/welcome.js?v=20261209-1"></script>
 </head>
 <body class="game-page">
   <div class="snow-layer" aria-hidden="true"></div>
   <main class="game-main">
-    <header class="game-header"><a class="back-link" href="../index.html">← Christmas Arcade</a><div class="header-tools"><button class="player-name" type="button" data-player-name hidden></button><button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off" data-sound-toggle>♪</button></div></header>
+    <header class="game-header"><a class="back-link" href="../index.html">← Arcade</a><div class="header-tools"><button class="player-name" type="button" data-player-name hidden></button><button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off" data-sound-toggle>♪</button></div></header>
     <section class="game-shell">
-      <div class="game-heading"><div><p class="eyebrow">Run · jump · deliver</p><h1>Sleighing Kiel</h1></div><p>Get the oversized tree to the Institute’s main hall.<br>Each present saves 1 second; an obstacle hit adds 5 seconds and costs a life.</p></div>
+      <div class="game-heading"><h1>Sleighing Kiel</h1></div>
       <div class="game-screen">
         <div class="canvas-wrap">
           <canvas id="runner-canvas" class="game-canvas" width="960" height="540" aria-label="A snowy side-scrolling game through Kiel. Use the controls to pull the Christmas tree to the Institute."></canvas>
@@ -25,7 +25,7 @@
           <button class="control-button jump" type="button" data-control="jump">JUMP</button>
         </div>
       </div>
-      <footer class="game-footer"><span>Computer: <strong>← → to move · Space to jump</strong></span><span>Phone: <strong>touch the buttons</strong></span><span class="game-message" id="runner-message" aria-live="polite"></span></footer>
+      <footer class="game-footer"><span class="keys-hint">← → · Space</span><span class="game-message" id="runner-message" aria-live="polite"></span></footer>
     </section>
   </main>
   <script type="module" src="game.js?v=20261208-2"></script>

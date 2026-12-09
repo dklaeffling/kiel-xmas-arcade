@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#101a37">
   <meta name="description" content="A tiny pixel-art winter runner through Kiel.">
   <title>Santa’s Snowstorm Sprint · Kiel Christmas Arcade</title>
-  <link rel="stylesheet" href="../styles.css?v=20261209-1">
+  <link rel="stylesheet" href="../styles.css?v=20261209-5">
   <script type="module" src="../shared/audio.js?v=20261209-1"></script>
   <script type="module" src="../shared/welcome.js?v=20261209-1"></script>
 </head>
 <body class="game-page sprint-page">
   <div class="snow-layer" aria-hidden="true"></div>
   <main class="game-main">
-    <header class="game-header"><a class="back-link" href="../index.html">← Christmas Arcade</a><div class="header-tools"><button class="player-name" type="button" data-player-name hidden></button><button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off" data-sound-toggle>♪</button></div></header>
+    <header class="game-header"><a class="back-link" href="../index.html">← Arcade</a><div class="header-tools"><button class="player-name" type="button" data-player-name hidden></button><button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off" data-sound-toggle>♪</button></div></header>
     <section class="game-shell">
-      <div class="game-heading"><div><p class="eyebrow">Switch · jump · duck</p><h1>Santa’s Snowstorm Sprint</h1></div><p>Dodge blue and orange baubles, jump snowballs, and duck under garlands.<br>Can Santa reach the Institute party?</p></div>
+      <div class="game-heading"><h1>Santa’s Snowstorm Sprint</h1></div>
       <div class="game-screen">
         <div class="canvas-wrap">
           <canvas id="sprint-canvas" class="game-canvas" width="960" height="540" aria-label="A three-lane winter runner. Switch lanes with left and right, jump with up or space, and duck with down."></canvas>
@@ -29,7 +29,7 @@
           <div class="control-cluster"><button class="control-button jump" type="button" data-sprint-action="jump">JUMP</button><button class="control-button sprint-duck" type="button" data-sprint-action="duck">DUCK</button></div>
         </div>
       </div>
-      <footer class="game-footer"><span>Computer: <strong>← → lanes · ↑/Space jump · ↓ duck</strong></span><span>Phone: <strong>touch the buttons</strong></span><span class="game-message" id="sprint-message" aria-live="polite">Press a key or tap a control to start.</span></footer>
+      <footer class="game-footer"><span class="keys-hint">← → · ↑ jump · ↓ duck</span><span class="game-message" id="sprint-message" aria-live="polite">Press a key or tap a control to start.</span></footer>
     </section>
   </main>
   <script type="module" src="game.js?v=20261208-2"></script>

@@ -4,99 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a37">
-  <meta name="description" content="Three quick Christmas games from Kiel. Choose your mission and play on phone or laptop.">
+  <meta name="description" content="Three Christmas games from Kiel.">
   <title>Kiel Christmas Arcade</title>
-  <link rel="stylesheet" href="styles.css?v=20261209-1">
+  <link rel="stylesheet" href="styles.css?v=20261209-5">
   <script type="module" src="shared/audio.js?v=20261209-1"></script>
   <script type="module" src="shared/welcome.js?v=20261209-1"></script>
 </head>
 <body class="home-page">
   <div class="snow-layer" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Kiel Christmas Arcade home">
-      <span class="brand-mark" aria-hidden="true">✦</span>
-      <span>Kiel Christmas <strong>Arcade</strong></span>
-    </a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Kiel Christmas Arcade</a>
     <div class="header-tools"><button class="player-name" type="button" data-player-name hidden></button><button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off" data-sound-toggle>♪</button></div>
   </header>
 
   <main class="home-main">
     <section class="hero" aria-labelledby="welcome-title">
-      <div class="hero-copy">
-        <p class="eyebrow">A little festive fun from Kiel</p>
-        <h1 id="welcome-title">Choose your<br><span>Christmas mission</span></h1>
-        <p class="hero-text">Snowy streets, very busy elves, and a Christmas deadline. Pick a game and see how your mission goes.</p>
-        <a class="pixel-button hero-button" href="#games">Pick a game <span aria-hidden="true">↓</span></a>
+      <div class="hero-frame">
+        <img class="hero-art" src="assets/kiel-christmas-hero.svg" alt="The snowy Kiel Institute building at night on Christmas Eve">
       </div>
-      <div class="hero-art-frame">
-        <img class="hero-art" src="assets/kiel-christmas-hero.svg" alt="A snowy Kiel waterfront with a ferry, a glowing institute building, and Santa flying overhead">
-        <div class="art-caption">Kiel · Christmas Eve</div>
+      <div class="hero-copy">
+        <h1 id="welcome-title">Choose your<br><span>Christmas mission</span></h1>
+        <a class="pixel-button" href="#games">Play <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <section class="games-section" id="games" aria-labelledby="games-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Three games · one festive challenge</p>
-          <h2 id="games-title">What will Santa do?</h2>
-        </div>
-        <p class="section-note">Each takes just a few minutes<br>and works on phones and laptops.</p>
-      </div>
-      <form class="nickname-panel" id="nickname-form">
-        <div class="nickname-copy"><label for="player-nickname">Your leaderboard nickname</label><p>Nicknames and scores are public to colleagues. No real name needed.</p></div>
-        <div class="nickname-entry"><input id="player-nickname" name="nickname" maxlength="18" autocomplete="nickname" placeholder="Santa's helper"><button class="secondary-button" type="submit">Save name</button></div>
-        <span class="nickname-message" id="nickname-message" aria-live="polite"></span>
-      </form>
-      <div class="game-grid">
-        <article class="game-card runner-card">
-          <div class="card-art card-art-runner" aria-hidden="true"><img class="card-garland" src="assets/garland-pixel.svg" alt="">
+    <section class="gallery" id="games" aria-label="Games">
+      <article class="exhibit">
+        <a class="exhibit-link" href="sleighing-kiel/index.html">
+          <div class="exhibit-frame"><div class="card-art card-art-runner" aria-hidden="true"><img class="card-garland" src="assets/garland-pixel.svg" alt="">
             <span class="moon-pixel"></span><img class="card-pine pine-one" src="assets/pine-pixel.svg" alt=""><img class="card-pine pine-two" src="assets/pine-pixel.svg" alt="">
             <img class="card-gift gift-one" src="assets/gift-pixel.svg" alt=""><img class="card-gift gift-two" src="assets/gift-pixel.svg" alt="">
             <img class="card-santa" src="assets/santa-pixel.svg" alt="">
-          </div>
-          <div class="card-content">
-            <p class="game-label"><span class="label-dot label-red"></span> Run · Jump · Deliver</p>
-            <h3>Sleighing Kiel</h3>
-            <p>Pull an enormous Christmas tree through snowy Kiel. Dodge the obstacles, grab presents, and get it into the Institute’s main hall.</p>
-            <div class="card-footer"><span class="play-time">~3 minutes</span><a class="pixel-button" href="sleighing-kiel/index.html">Play game <span aria-hidden="true">→</span></a></div>
-            <section class="leaderboard" aria-label="Sleighing Kiel best times"><h4>Fastest deliveries</h4><ol data-leaderboard="sleighing-kiel"><li>Loading scores…</li></ol></section>
-          </div>
-        </article>
-
-        <article class="game-card sprint-card">
-          <div class="card-art card-art-sprint" aria-hidden="true"><img class="card-garland" src="assets/garland-pixel.svg" alt="">
+          </div></div>
+          <div class="placard"><span class="placard-num">01</span><h2>Sleighing Kiel</h2><p>Run · Jump</p></div>
+        </a>
+        <ol class="mini-board" data-leaderboard="sleighing-kiel" aria-label="Sleighing Kiel fastest times"><li>…</li></ol>
+      </article>
+      <article class="exhibit">
+        <a class="exhibit-link" href="santas-snowstorm-sprint/index.html">
+          <div class="exhibit-frame"><div class="card-art card-art-sprint" aria-hidden="true"><img class="card-garland" src="assets/garland-pixel.svg" alt="">
             <img class="sprint-star sprint-star-one" src="assets/star-pixel.svg" alt=""><img class="sprint-star sprint-star-two" src="assets/star-pixel.svg" alt="">
             <div class="sprint-road"><span></span><span></span></div><img class="sprint-card-santa" src="assets/santa-pixel.svg" alt=""><img class="sprint-card-gift" src="assets/gift-pixel.svg" alt="">
             <img class="sprint-card-snowflake" src="assets/snowflake-pixel.svg" alt="">
-          </div>
-          <div class="card-content">
-            <p class="game-label"><span class="label-dot label-red"></span> Switch · Jump · Duck</p>
-            <h3>Santa’s Snowstorm Sprint</h3>
-            <p>Race through snowy Kiel, jump baubles and snowballs, duck under garlands, and see how long Santa can survive.</p>
-            <div class="card-footer"><span class="play-time">~1–3 minutes</span><a class="pixel-button" href="santas-snowstorm-sprint/index.html">Play game <span aria-hidden="true">→</span></a></div>
-            <section class="leaderboard" aria-label="Santa's Snowstorm Sprint longest runs"><h4>Longest runs</h4><ol data-leaderboard="snowstorm-sprint"><li>Loading scores…</li></ol></section>
-          </div>
-        </article>
-
-        <article class="game-card supply-card">
-          <div class="card-art card-art-supply" aria-hidden="true"><img class="card-garland" src="assets/garland-pixel.svg" alt="">
+          </div></div>
+          <div class="placard"><span class="placard-num">02</span><h2>Snowstorm Sprint</h2><p>Switch · Duck</p></div>
+        </a>
+        <ol class="mini-board" data-leaderboard="snowstorm-sprint" aria-label="Snowstorm Sprint longest runs"><li>…</li></ol>
+      </article>
+      <article class="exhibit">
+        <a class="exhibit-link" href="santas-supply-chain/index.html">
+          <div class="exhibit-frame"><div class="card-art card-art-supply" aria-hidden="true"><img class="card-garland" src="assets/garland-pixel.svg" alt="">
             <img class="supply-snow" src="assets/snowflake-pixel.svg" alt=""><img class="supply-snow supply-snow-two" src="assets/snowflake-pixel.svg" alt="">
             <span class="route route-one"></span><span class="route route-two"></span><span class="route route-three"></span>
             <img class="supplier supplier-home" src="assets/supply-chain/supplier-home.svg" alt=""><img class="supplier supplier-friend" src="assets/supply-chain/supplier-friend.svg" alt=""><img class="supplier supplier-far" src="assets/supply-chain/supplier-distant.svg" alt="">
             <img class="storm-cloud" src="assets/supply-chain/storm.svg" alt=""><img class="supply-parcel" src="assets/gift-pixel.svg" alt="">
-          </div>
-          <div class="card-content">
-            <p class="game-label"><span class="label-dot label-gold"></span> Plan · Source · Deliver</p>
-            <h3>Santa’s Supply Chain</h3>
-            <p>Choose where to source the presents. Concentrate on the cheap option for a bigger payoff—or spread orders across locations to hedge against a storm.</p>
-            <div class="card-footer"><span class="play-time">~4 minutes</span><a class="pixel-button" href="santas-supply-chain/index.html">Play game <span aria-hidden="true">→</span></a></div>
-            <section class="leaderboard" aria-label="Santa's Supply Chain top scores"><h4>Top scores</h4><ol data-leaderboard="santas-supply-chain"><li>Loading scores…</li></ol></section>
-          </div>
-        </article>
-      </div>
+          </div></div>
+          <div class="placard"><span class="placard-num">03</span><h2>Supply Chain</h2><p>Plan · Source</p></div>
+        </a>
+        <ol class="mini-board" data-leaderboard="santas-supply-chain" aria-label="Supply Chain top scores"><li>…</li></ol>
+      </article>
     </section>
   </main>
-  <footer class="site-footer"><span>Made for a merry Christmas in Kiel</span><span class="footer-sparks" aria-hidden="true"><img src="assets/star-pixel.svg" alt=""><img src="assets/snowflake-pixel.svg" alt=""><img src="assets/star-pixel.svg" alt=""></span></footer>
-  <script type="module" src="shared/home-leaderboards.js?v=20261208-2"></script>
+  <script type="module" src="shared/home-leaderboards.js?v=20261209-2"></script>
 </body>
 </html>
