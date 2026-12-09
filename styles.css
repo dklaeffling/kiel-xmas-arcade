@@ -87,3 +87,4 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 .result-card p:empty{display:none}
 /* EN | DE language toggle */
 .lang-toggle{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--line);background:rgba(13,24,49,.65);cursor:pointer;font:700 .7rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}.lang-toggle span{padding:5px 6px;color:var(--muted)}.lang-toggle span.is-active{background:var(--gold);color:var(--night)}.lang-toggle:hover{border-color:var(--gold)}.lang-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:450px){.header-tools{gap:6px}.player-name{max-width:26vw;font-size:.68rem}.lang-toggle span{padding:4px 5px}.sound-toggle{width:36px;height:36px}}

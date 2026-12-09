@@ -14,9 +14,13 @@ Serve the folder locally with any simple static web server, then open its `index
 
 Sound is generated in the browser (Web Audio): short effects plus 8-bit arrangements of public-domain carols (Jingle Bells, O Tannenbaum, Deck the Halls) in `shared/chiptune.js`. No audio files. Confirming the name pop-up on the first visit turns sound on; the ♪ button toggles it.
 
+## Languages
+
+Every page has an EN | DE toggle. All text lives in `shared/strings.js` (English and German, same keys); `shared/i18n.js` picks the saved choice or the browser language and translates elements marked `data-i18n` / `data-i18n-attr`. To change or add text, edit both languages in `shared/strings.js`; `npm test` checks they match.
+
 ## Tests
 
-Pure game logic (song data, Snowstorm Sprint difficulty and obstacle patterns) is tested with Node's built-in runner. From this folder run `npm test` (Node 20+; no dependencies to install).
+Pure game logic (song data, translations, Snowstorm Sprint difficulty and obstacle patterns) is tested with Node's built-in runner. From this folder run `npm test` (Node 20+; no dependencies to install).
 
 ## Configure shared leaderboards
 
