@@ -1,10 +1,11 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
+import { speedAt, spawnGapAt, pickPattern } from './difficulty.js?v=20261209-1';
 
 (() => {
   const canvas = document.getElementById('sprint-canvas');
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
-  const PLAYER_Y = 374, MAX_SECONDS = 180, JUMP_SECONDS = .72, DUCK_SECONDS = .7;
+  const PLAYER_Y = 374, SPAWN_Y = 105, JUMP_SECONDS = .72, DUCK_SECONDS = .7;
   const santa = new Image();
   santa.src = '../assets/santa-pixel.svg';
   const laneKeys = { ArrowLeft: -1, a: -1, ArrowRight: 1, d: 1 };
@@ -13,7 +14,8 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
   const result = document.getElementById('sprint-result');
   let state = 'ready', lane = 1, santaX = 480, hazards = [];
   let elapsed = 0, startedAt = 0, lastTime = 0, jumpLeft = 0, duckLeft = 0, roadOffset = 0, spawnIn = 1;
-  let previousLane = 1;
+  // Hazards from multi-step patterns waiting to appear: { at: elapsed seconds, hazard }.
+  let pending = [];
 
   function rect(x, y, w, h, color) {
     ctx.fillStyle = color;
@@ -151,7 +153,7 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     if(state==='ready'){
       ctx.fillStyle='rgba(11,21,42,.68)';ctx.fillRect(116,204,728,151);ctx.strokeStyle='#ffc96d';ctx.lineWidth=2;ctx.strokeRect(117,205,726,149);
       ctx.textAlign='center';ctx.fillStyle='#fff5df';ctx.font='bold 30px Trebuchet MS,Arial';ctx.fillText('Keep Santa moving!',W/2,258);
-      ctx.fillStyle='#d5e5ee';ctx.font='18px Trebuchet MS,Arial';ctx.fillText('Switch lanes past crates. Jump baubles and snowballs; duck under garlands.',W/2,293);ctx.fillText('Press a key or tap a control to start.',W/2,324);
+      ctx.fillStyle='#d5e5ee';ctx.font='18px Trebuchet MS,Arial';ctx.fillText('Lanes past crates · jump baubles & snowballs · duck garlands',W/2,293);ctx.fillText('Press a key or tap to start',W/2,324);
     }
   }
 
@@ -171,34 +173,39 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     });
   }
 
-  function endRun(capped=false) {
+  function endRun() {
     if(state!=='playing')return;
     state='ended';
-    elapsed=capped?MAX_SECONDS:Math.min(MAX_SECONDS,(performance.now()-startedAt)/1000);
+    elapsed=(performance.now()-startedAt)/1000;
     showTime();
-    document.getElementById('sprint-result-title').textContent=capped?'Santa made the Institute party!':'Snowy wipeout!';
-    document.getElementById('sprint-result-copy').textContent=capped
-      ? 'Three minutes on the snowy streets. Santa made it to the Institute just in time.'
-      : `Santa stayed on his feet for ${elapsed.toFixed(1)} seconds before the snowstorm won this round.`;
+    document.getElementById('sprint-result-title').textContent='Snowy wipeout!';
+    document.getElementById('sprint-result-copy').textContent=`${elapsed.toFixed(1)} s`;
     result.hidden=false;
-    message.textContent=capped?'Run complete.':'The snowstorm got Santa this time.';
+    message.textContent='';
     submitRecord();
-    if(window.ArcadeAudio)window.ArcadeAudio.play(capped?'bell':'storm');
+    if(window.ArcadeAudio)window.ArcadeAudio.play('storm');
   }
 
-  function spawnHazard() {
-    const lanes=[0,1,2].filter(value=>value!==previousLane);
-    const nextLane=lanes[Math.floor(Math.random()*lanes.length)];
-    previousLane=nextLane;
-    const roll=Math.random();
-    const kind=roll<.3?'bauble':roll<.55?'snowball':roll<.78?'garland':'crate';
-    const colors=['#f07828','#12699b'];
-    hazards.push({lane:nextLane,y:105,kind,color:colors[Math.floor(Math.random()*colors.length)]});
+  const COLORS=['#f07828','#12699b'];
+  function makeHazard(lane,kind){
+    return {lane,kind,y:SPAWN_Y,color:COLORS[Math.floor(Math.random()*COLORS.length)]};
+  }
+
+  // Start the next obstacle pattern; returns how long it lasts (seconds).
+  function spawnPattern() {
+    const pattern=pickPattern(elapsed,Math.random);
+    let longest=0;
+    for(const step of pattern){
+      if(step.delay>0)pending.push({at:elapsed+step.delay,hazard:makeHazard(step.lane,step.kind)});
+      else hazards.push(makeHazard(step.lane,step.kind));
+      longest=Math.max(longest,step.delay);
+    }
+    return longest;
   }
 
   function start() {
     if(state!=='ready')return;
-    state='playing';startedAt=performance.now();lastTime=startedAt;elapsed=0;spawnIn=1.8;message.textContent='Switch lanes, jump, and duck. The Institute is ahead.';
+    state='playing';startedAt=performance.now();lastTime=startedAt;elapsed=0;spawnIn=1.8;message.textContent='';
     requestAnimationFrame(loop);
   }
 
@@ -214,13 +221,14 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
   function loop(now) {
     if(state!=='playing')return;
     const dt=lastTime?Math.min(.035,(now-lastTime)/1000):0;
-    lastTime=now;elapsed=Math.min(MAX_SECONDS,(now-startedAt)/1000);
-    const speed=220+elapsed*1.25;
+    lastTime=now;elapsed=(now-startedAt)/1000;
+    const speed=speedAt(elapsed);
     roadOffset=(roadOffset+speed*dt)%88;
     jumpLeft=Math.max(0,jumpLeft-dt);
     duckLeft=Math.max(0,duckLeft-dt);
     spawnIn-=dt;
-    if(spawnIn<=0){spawnHazard();spawnIn=Math.max(.68,1.5-elapsed*.0045)+Math.random()*.15;}
+    if(spawnIn<=0){const longest=spawnPattern();spawnIn=spawnGapAt(elapsed)+longest+Math.random()*.15;}
+    while(pending.length&&pending[0].at<=elapsed)hazards.push(pending.shift().hazard);
     for(const hazard of hazards)hazard.y+=speed*dt*(hazard.kind==='snowball'?1.04:.96);
     hazards=hazards.filter(hazard=>hazard.y<H+40);
     for(const hazard of hazards){
@@ -229,14 +237,13 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
       const duckedUnder=hazard.kind==='garland'&&duckLeft>0&&jumpLeft<=0;
       if(hazard.lane===lane&&inCollisionZone&&!jumpedOver&&!duckedUnder){endRun();break;}
     }
-    if(state==='playing'&&elapsed>=MAX_SECONDS)endRun(true);
     showTime();draw();
     if(state==='playing')requestAnimationFrame(loop);
   }
 
   function reset() {
-    state='ready';lane=1;santaX=480;hazards=[];elapsed=0;jumpLeft=0;duckLeft=0;roadOffset=0;spawnIn=1.8;previousLane=1;
-    result.hidden=true;message.textContent='Press a key or tap a control to start.';showTime();draw();
+    state='ready';lane=1;santaX=480;hazards=[];elapsed=0;jumpLeft=0;duckLeft=0;roadOffset=0;spawnIn=1.8;pending=[];
+    result.hidden=true;message.textContent='';showTime();draw();
   }
 
   window.addEventListener('keydown',event=>{

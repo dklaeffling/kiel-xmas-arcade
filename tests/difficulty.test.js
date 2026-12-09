@@ -1,0 +1,88 @@
+// Tests for Snowstorm Sprint's endless difficulty curve and obstacle patterns.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  speedAt, spawnGapAt, travelTime, pickPattern, DUCK_AFTER_JUMP
+} from '../santas-snowstorm-sprint/difficulty.js';
+
+// Small seeded random generator so every run draws the same patterns.
+function mulberry32(seed) {
+  return () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+test('speed rises monotonically', () => {
+  for (let t = 0; t < 600; t++) assert.ok(speedAt(t + 1) > speedAt(t), `t=${t}`);
+});
+
+test('early game is reactable, ~4 min is not', () => {
+  assert.ok(travelTime(0) > 1.1);
+  assert.ok(travelTime(180) < 0.4);
+  assert.ok(travelTime(240) < 0.3);
+});
+
+test('spawn gap shrinks to a floor of 0.55', () => {
+  assert.equal(spawnGapAt(0), 1.5);
+  assert.equal(spawnGapAt(1000), 0.55);
+});
+
+test('only single hazards before 45 s', () => {
+  for (let seed = 1; seed <= 500; seed++) {
+    assert.equal(pickPattern(30, mulberry32(seed)).length, 1);
+  }
+});
+
+test('combinations appear later', () => {
+  const rng = mulberry32(42);
+  const shapes = new Set();
+  for (let i = 0; i < 2000; i++) {
+    const pattern = pickPattern(200, rng);
+    const isSequence = pattern.some(h => h.delay > 0);
+    shapes.add(isSequence ? 'sequence' : `size${pattern.length}`);
+  }
+  for (const shape of ['size1', 'size2', 'size3', 'sequence']) assert.ok(shapes.has(shape), shape);
+});
+
+test('no sequences before 90 s and no walls before 150 s', () => {
+  const rng = mulberry32(7);
+  for (let i = 0; i < 2000; i++) {
+    const early = pickPattern(80, rng);
+    assert.ok(early.every(h => h.delay === 0));
+    assert.ok(early.length <= 2);
+    assert.ok(pickPattern(140, rng).length <= 2);
+  }
+});
+
+test('every pattern is survivable', () => {
+  const rng = mulberry32(2026);
+  const kinds = new Set(['crate', 'bauble', 'snowball', 'garland']);
+  for (let i = 0; i < 5000; i++) {
+    const t = rng() * 600;
+    const pattern = pickPattern(t, rng);
+    assert.ok(pattern.length >= 1);
+    // Group hazards that arrive at the same moment.
+    const groups = new Map();
+    for (const h of pattern) {
+      assert.ok([0, 1, 2].includes(h.lane));
+      assert.ok(kinds.has(h.kind));
+      if (!groups.has(h.delay)) groups.set(h.delay, []);
+      groups.get(h.delay).push(h);
+    }
+    for (const [delay, group] of groups) {
+      assert.equal(new Set(group.map(h => h.lane)).size, group.length, 'two hazards in one lane at once');
+      assert.ok(group.filter(h => h.kind === 'crate').length < 3, 'three crates block every lane');
+      if (delay > 0) assert.ok(delay >= DUCK_AFTER_JUMP, 'follow-up too soon to react');
+    }
+    // A sequence is: jumpable hazard, then a garland in the same lane.
+    const later = pattern.filter(h => h.delay > 0);
+    for (const second of later) {
+      const first = pattern.find(h => h.delay === 0 && h.lane === second.lane);
+      assert.ok(first && ['bauble', 'snowball'].includes(first.kind));
+      assert.equal(second.kind, 'garland');
+    }
+  }
+});
