@@ -165,3 +165,43 @@ The builder tunes the numbers above until these hold and records the final numbe
   | All North Pole | 32.9 | 11 % |
 
   The reacting player's 10th–90th percentile range is 31–61. The first scenario scores 55 (the 25th–75th percentile range is 41–56).
+
+## Addendum: clarity pass (2026-12-09, after the user's first play)
+User feedback: unclear what to do, unclear whether a storm hits (one cloud sat on Faraway only), and unclear what happened after sending. Decisions made with the user:
+
+**Before deciding**
+- A task line each week: "Week n: Kiel needs X presents. Order with +, then send."
+- First game, week 1: three pointers shown one after another, each with "Got it":
+  1. what Kiel needs;
+  2. the supplier rows (price, arrival, storm risk);
+  3. the Send button.
+- Tags show the arrival week ("arrives W3" or "this week") instead of travel time.
+- The Kiel bar shows the plan:
+  - green: safe presents (stock, the North Pole, already-delayed parcels);
+  - striped: presents at storm risk (Baltic or Faraway parcels arriving this week);
+  - empty: the gap.
+
+  A two-item legend sits under the bar.
+
+**The forecast**
+- One cloud per sea route, sized and darkened by its chance and labelled "⛈ 30 %". The North Pole route reads "no storms". The old single forecast zone is removed.
+- One rule line: "At most one route gets a storm. Parcels on it arrive one week late." The "Resilience premium" joke moves to the end screen.
+
+**After sending**
+- The animation shows the storm explicitly:
+  - The hit route's cloud moves onto the parcels, darkens and rains, and a lightning bolt flashes.
+  - Hit parcels drop into the sea and bob there with a "late" tag. They also show bobbing on next week's map, and arrive that week.
+  - In Christmas week, hit parcels sink: "missed Christmas".
+  - Without a storm, the clouds drift off and a sun appears.
+- A banner on the map states the outcome: "⛈ Storm on the Baltic route! 3 parcels delayed", or "None of your parcels were there", or "☀ No storm this week".
+- Afterwards, a week summary sits over the map, with a "Next week →" button ("To Christmas →" after week 4):
+  - on time;
+  - arrived, per supplier;
+  - delayed, and which week they now arrive;
+  - missed Christmas;
+  - melted;
+  - coins spent;
+  - in the warehouse.
+- A week-by-week row in the panel shows past weeks, for example "W1 2/2 ✓ · W2 1/4 ⛈".
+
+**Rules unchanged**, except that the report adds `missed` (storm-hit parcels in the last week, which are lost).
