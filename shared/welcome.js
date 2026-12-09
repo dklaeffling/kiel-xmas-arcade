@@ -1,0 +1,56 @@
+// Name pop-up shown to first-time visitors on every page, plus the small
+// player name in the header (click it to change the name).
+// Confirming the very first time also switches sound on (that click is the
+// user gesture browsers require before audio may play).
+import { DEFAULT_NICKNAME, getNickname, setNickname } from './leaderboards.js?v=20261209-1';
+
+const dialog = document.createElement('dialog');
+dialog.className = 'welcome-dialog';
+dialog.innerHTML = `
+  <form method="dialog" class="welcome-form">
+    <input name="nickname" maxlength="18" placeholder="Your name" autocomplete="nickname" aria-label="Your name">
+    <button type="submit" class="pixel-button welcome-go" aria-label="Start">→</button>
+  </form>`;
+const input = dialog.querySelector('input');
+document.body.append(dialog);
+
+const nameButton = document.querySelector('[data-player-name]');
+
+function renderName() {
+  const name = getNickname();
+  if (!nameButton) return;
+  nameButton.textContent = name;
+  nameButton.hidden = !name;
+  nameButton.setAttribute('aria-label', `Player name: ${name}. Change name`);
+}
+
+// True while this is the visitor's first confirm (no name saved yet).
+let firstVisit = !getNickname();
+
+function confirmName() {
+  setNickname(input.value.trim() || DEFAULT_NICKNAME);
+  if (firstVisit) {
+    firstVisit = false;
+    window.ArcadeAudio?.setEnabled(true); // runs inside the submit/keydown gesture
+  }
+  renderName();
+}
+
+dialog.querySelector('form').addEventListener('submit', confirmName);
+// Escape: treat like confirming, so nobody is left without a name.
+dialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  confirmName();
+  dialog.close();
+});
+
+export function openWelcome() {
+  input.value = getNickname();
+  dialog.showModal();
+  input.focus();
+  input.select();
+}
+
+nameButton?.addEventListener('click', openWelcome);
+renderName();
+if (firstVisit) openWelcome();

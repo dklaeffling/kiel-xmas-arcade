@@ -1,4 +1,4 @@
-import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261208-2';
+import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
 
 (() => {
   const canvas = document.getElementById('sprint-canvas');
@@ -162,7 +162,7 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261208
   function submitRecord() {
     const status=document.getElementById('sprint-score-status');
     if(!getNickname()){
-      status.textContent='Add a public nickname on the home page to save a best time.';
+      status.textContent='Add a name at the top to save scores.';
       return;
     }
     status.textContent='Saving your longest run…';

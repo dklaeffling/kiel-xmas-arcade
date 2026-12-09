@@ -129,7 +129,7 @@ function setEnabled(on) {
   enabled = Boolean(on);
   try { localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off'); } catch { /* Works for this visit only. */ }
   paint();
-  if (enabled) startMusic();
+  if (enabled) { startMusic(); armUnlock(); }
   else stopMusic();
 }
 
@@ -137,16 +137,21 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-sound-toggle]')) setEnabled(!enabled);
 });
 
-// Returning visitor with sound on: start at the first interaction on this page.
+// Browsers keep audio suspended until a real gesture. Returning visitors with
+// sound on, or an enable that came from a non-activating key (e.g. Escape),
+// get started/resumed at the next click, tap or key press on this page.
 function unlockOnGesture() {
   document.removeEventListener('pointerdown', unlockOnGesture, true);
   document.removeEventListener('keydown', unlockOnGesture, true);
+  if (!enabled) return;
+  if (context?.state === 'suspended' && !document.hidden) context.resume();
   startMusic();
 }
-if (enabled) {
+function armUnlock() {
   document.addEventListener('pointerdown', unlockOnGesture, true);
   document.addEventListener('keydown', unlockOnGesture, true);
 }
+if (enabled) armUnlock();
 
 // Pause while the tab is hidden (other tab, locked phone), resume on return.
 document.addEventListener('visibilitychange', () => {

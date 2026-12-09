@@ -1,4 +1,4 @@
-import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261208-2';
+import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
 
 (() => {
   const canvas = document.getElementById('runner-canvas');
@@ -67,7 +67,7 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261208
     document.getElementById('result-copy').textContent = `The tree made it to the main hall, along with ${collected.length} of ${gifts.length} presents. Each present saved 1 second; obstacle hits added ${hitPenaltySeconds} seconds. Final time: ${elapsedSeconds.toFixed(1)} sec.`;
     document.getElementById('result-title').textContent = collected.length === gifts.length ? 'Tree and presents delivered!' : 'Tree delivered!';
     const scoreStatus=document.getElementById('score-status');
-    if(!getNickname())scoreStatus.textContent='Add a public nickname on the home page to save a best time.';
+    if(!getNickname())scoreStatus.textContent='Add a name at the top to save scores.';
     else {
       scoreStatus.textContent='Saving your fastest delivery…';
       saveBestScore('sleighing-kiel',elapsedSeconds).then(saved=>{

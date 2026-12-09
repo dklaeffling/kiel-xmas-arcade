@@ -1,4 +1,4 @@
-import { getNickname, loadTopScores, setNickname } from "./leaderboards.js?v=20261208-2";
+import { getNickname, loadTopScores, setNickname } from "./leaderboards.js?v=20261209-1";
 
 const form = document.getElementById("nickname-form");
 const nameInput = document.getElementById("player-nickname");

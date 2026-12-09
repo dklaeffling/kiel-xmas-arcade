@@ -2,6 +2,7 @@ import { firebaseConfig } from "./firebase-config.js?v=20261208-2";
 
 const SDK_VERSION = "13.4.0";
 const NICKNAME_KEY = "kiel-christmas-arcade-nickname";
+export const DEFAULT_NICKNAME = "Santa's helper";
 const GAMES = {
   "sleighing-kiel": { direction: "asc", min: 0.1, max: 1000 },
   "snowstorm-sprint": { direction: "desc", min: 0, max: 180 },
@@ -86,7 +87,7 @@ export async function loadTopScores(gameId) {
   return snapshot.docs.map(record => {
     const data = record.data();
     return {
-      nickname: cleanNickname(data.nickname) || "Santa's helper",
+      nickname: cleanNickname(data.nickname) || DEFAULT_NICKNAME,
       score: data.score,
       submittedAt: data.submittedAt?.toMillis?.() ?? 0
     };

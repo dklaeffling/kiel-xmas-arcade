@@ -1,4 +1,4 @@
-import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261208-2';
+import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
 
 (() => {
   const target = 4;
@@ -69,7 +69,7 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261208
     dispatchButton.hidden = true;
     const leaderboardStatus = document.getElementById('leaderboard-status');
     if (!getNickname()) {
-      leaderboardStatus.textContent = 'Add a public nickname on the home page to save a best score.';
+      leaderboardStatus.textContent = 'Add a name at the top to save scores.';
     } else {
       leaderboardStatus.textContent = 'Saving your best score…';
       const saved = await saveBestScore('santas-supply-chain', score);
