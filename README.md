@@ -3,7 +3,7 @@
 A cozy pixel-art Christmas game site for Kiel Institute colleagues, with three short browser games:
 
 - **Sleighing Kiel** — pull a Christmas tree through snowy Kiel and collect presents on the way to the Institute.
-- **Santa’s Supply Chain** — choose how Santa splits orders across suppliers and see whether a snowstorm disrupts the plan.
+- **Santa’s Supply Chain** — a 4-week Advent campaign on an animated map. Each week, order presents from the North Pole (safe, pricey), the Baltic partner (medium) or the Faraway port (cheap, 2 weeks at sea), using the storm forecast and a geoeconomics news card (tariffs, a blocked canal, export controls …). Storms delay parcels by a week, and surplus waits in the Kiel warehouse. Score = 5 × presents on time − coins spent. The first game in a browser uses the same fixed scenario for everyone; later games are random. Rules: `santas-supply-chain/supply-sim.js`; balance numbers: `docs/superpowers/specs/2026-12-09-supply-chain-campaign-design.md`.
 - **Santa’s Snowstorm Sprint** — endless three-lane winter runner that keeps getting harder.
 
 ## Play locally
@@ -20,7 +20,7 @@ Every page has an EN | DE toggle. All text lives in `shared/strings.js` (English
 
 ## Tests
 
-Pure game logic (song data, translations, Snowstorm Sprint difficulty and obstacle patterns) is tested with Node's built-in runner. From this folder run `npm test` (Node 20+; no dependencies to install).
+Pure game logic (song data, translations, Snowstorm Sprint difficulty and obstacle patterns, Supply Chain rules and a balance simulation over 2,000 scenarios) is tested with Node's built-in runner. From this folder run `npm test` (Node 20+; no dependencies to install).
 
 ## Configure shared leaderboards
 
@@ -32,6 +32,8 @@ Pure game logic (song data, translations, Snowstorm Sprint difficulty and obstac
 6. Add the GitHub Pages host (`yourname.github.io`) to Authentication's **Settings → Authorized domains**. Add `localhost` only if Firebase reports an unauthorized-domain error during local play.
 
 The browser configuration is public. Firestore rules limit record writes to each anonymous browser identity and expose only nicknames and scores. These casual game scores are not verified or cheat-proof.
+
+The Supply Chain campaign saves under the game id `santas-supply-chain-v2` (score range −60…100). After changing `firestore.rules`, run `firebase deploy --only firestore:rules` again; until then, Supply Chain scores show “Not saved”.
 
 ## Publish with GitHub Pages
 
