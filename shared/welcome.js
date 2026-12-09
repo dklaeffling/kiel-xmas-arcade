@@ -31,7 +31,10 @@ function confirmName() {
   setNickname(input.value.trim() || DEFAULT_NICKNAME);
   if (firstVisit) {
     firstVisit = false;
-    window.ArcadeAudio?.setEnabled(true); // runs inside the submit/keydown gesture
+    // Turn sound on only if the visitor never chose a sound setting before.
+    let soundChoice = null;
+    try { soundChoice = localStorage.getItem('kiel-christmas-arcade-sound'); } catch { /* storage blocked */ }
+    if (soundChoice === null) window.ArcadeAudio?.setEnabled(true); // runs inside the submit gesture
   }
   renderName();
 }
