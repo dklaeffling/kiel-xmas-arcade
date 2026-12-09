@@ -157,3 +157,74 @@ export function endTitle(state, config = CONFIG) {
   if (state.ordered.home / all > 0.5) return 'supply.title.autonomy';
   return 'supply.title.derisking';
 }
+
+// ---- Scenarios ----
+
+// Small seeded random generator, so a seed always gives the same scenario.
+export function mulberry32(seed) {
+  return () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Tunable scenario parameters (see the balance test).
+export const SCENARIO_PARAMS = {
+  friendRisk: [0.1, 0.35],
+  distantRisk: [0.2, 0.5],
+  calmChance: 0.25
+};
+
+// Coarse icon for later weeks: the sum of the route risks.
+export function outlookFor(risk) {
+  const total = risk.friend + risk.distant;
+  return total < 0.4 ? 'calm' : total < 0.6 ? 'snowy' : 'stormy';
+}
+
+const round2 = x => Math.round(x * 20) / 20; // risks in steps of 5 %
+
+export function createScenario(seed, params = SCENARIO_PARAMS) {
+  const rng = mulberry32(seed);
+  const between = ([lo, hi]) => round2(lo + rng() * (hi - lo));
+  const deck = EVENTS.filter(e => e !== 'calm');
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  const weeks = [];
+  for (let w = 0; w < CONFIG.weeks; w++) {
+    const risk = { friend: between(params.friendRisk), distant: between(params.distantRisk) };
+    const u = rng();
+    const storm = u < risk.friend ? 'friend' : u < risk.friend + risk.distant ? 'distant' : null;
+    const event = rng() < params.calmChance ? 'calm' : deck.pop();
+    weeks.push({ risk, storm, event, outlook: outlookFor(risk) });
+  }
+  return { id: `r${seed}`, weeks };
+}
+
+// The hand-made scenario every player gets in their first game.
+const fixedWeek = (friend, distant, storm, event) => Object.freeze({
+  risk: Object.freeze({ friend, distant }), storm, event, outlook: outlookFor({ friend, distant })
+});
+export const FIRST_SCENARIO = Object.freeze({
+  id: 'first',
+  weeks: Object.freeze([
+    fixedWeek(0.1, 0.3, null, 'balticDeal'),          // friendshoring pays early
+    fixedWeek(0.3, 0.3, 'friend', 'canal'),            // chokepoint + a Baltic storm
+    fixedWeek(0.2, 0.45, 'distant', 'exportControls'), // Faraway hit as it arrives
+    fixedWeek(0.15, 0.35, null, 'tariff')
+  ])
+});
+
+// ---- First-game memory (fails open: any storage error means "first game") ----
+export const FIRST_GAME_KEY = 'kiel-christmas-arcade-supply-played';
+
+export function firstGameFlag(storage) {
+  return {
+    isFirst() { try { return storage.getItem(FIRST_GAME_KEY) !== '1'; } catch { return true; } },
+    markPlayed() { try { storage.setItem(FIRST_GAME_KEY, '1'); } catch { /* storage blocked: stay "first" */ } }
+  };
+}
+
+export function pickScenario(flag, randomSeed) {
+  return flag.isFirst() ? FIRST_SCENARIO : createScenario(randomSeed);
+}

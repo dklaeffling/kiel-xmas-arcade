@@ -156,3 +156,65 @@ test('end title follows how the game went', () => {
   assert.equal(titleOf(scenario(), [o({ home: 3, distant: 8 }), o({ friend: 4, distant: 1 }), none, o({ friend: 4, home: 2 })]),
     'supply.title.justInCase');
 });
+
+// ---- Scenarios, seeded RNG and the first-game flag (Task 2) ----
+import {
+  createScenario, FIRST_SCENARIO, FIRST_GAME_KEY, firstGameFlag, pickScenario, outlookFor, EVENTS
+} from '../santas-supply-chain/supply-sim.js';
+
+test('same seed gives the same scenario; different seeds differ', () => {
+  assert.deepEqual(createScenario(42), createScenario(42));
+  assert.notDeepEqual(createScenario(42).weeks, createScenario(43).weeks);
+  assert.equal(createScenario(42).id, 'r42');
+  for (const week of createScenario(7).weeks) {
+    assert.ok(EVENTS.includes(week.event));
+    assert.ok([null, 'friend', 'distant'].includes(week.storm));
+    assert.equal(week.outlook, outlookFor(week.risk));
+  }
+});
+
+test('storm draw matches the shown probabilities', () => {
+  let storms = 0, risk = 0; const n = 20000;
+  for (let seed = 1; seed <= n; seed++) {
+    const w = createScenario(seed).weeks[0];
+    risk += w.risk.friend; if (w.storm === 'friend') storms++;
+  }
+  assert.ok(Math.abs(storms / n - risk / n) < 0.02, `${storms / n} vs ${risk / n}`);
+});
+
+test('events never repeat within a scenario (except calm)', () => {
+  for (let seed = 1; seed <= 500; seed++) {
+    const events = createScenario(seed).weeks.map(w => w.event).filter(e => e !== 'calm');
+    assert.equal(new Set(events).size, events.length, `seed ${seed}`);
+  }
+});
+
+test('first scenario contains the canal blockage and export controls and is identical every call', () => {
+  const events = FIRST_SCENARIO.weeks.map(w => w.event);
+  assert.ok(events.includes('canal')); assert.ok(events.includes('exportControls'));
+  assert.equal(FIRST_SCENARIO.id, 'first'); assert.equal(FIRST_SCENARIO.weeks.length, 4);
+  assert.ok(Object.isFrozen(FIRST_SCENARIO));
+  for (const week of FIRST_SCENARIO.weeks) assert.equal(week.outlook, outlookFor(week.risk));
+});
+
+test('first-game flag: first until marked; fails open when storage throws', () => {
+  const map = new Map();
+  const storage = { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v) };
+  const flag = firstGameFlag(storage);
+  assert.equal(flag.isFirst(), true);
+  flag.markPlayed();
+  assert.equal(map.get(FIRST_GAME_KEY), '1');
+  assert.equal(flag.isFirst(), false);
+  const broken = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
+  const flag2 = firstGameFlag(broken);
+  assert.equal(flag2.isFirst(), true);
+  assert.doesNotThrow(() => flag2.markPlayed());
+  assert.equal(firstGameFlag(undefined).isFirst(), true);
+});
+
+test('pickScenario uses the fixed scenario only for the first game', () => {
+  const first = { isFirst: () => true, markPlayed() {} };
+  const again = { isFirst: () => false, markPlayed() {} };
+  assert.equal(pickScenario(first, 5), FIRST_SCENARIO);
+  assert.deepEqual(pickScenario(again, 5), createScenario(5));
+});
