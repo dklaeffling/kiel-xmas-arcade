@@ -42,12 +42,21 @@ test('missing German text falls back to English, then to the key', () => {
   assert.equal(translate('de', 'missing.key', {}, dict), 'missing.key');
 });
 
-test('German storm messages stay grammatical with any place name and one parcel', () => {
-  const de = STRINGS.de;
-  // Place names are quoted as a route name, so no article/case ending is needed.
-  for (const key of ['supply.copy.missed', 'supply.copy.delayed', 'supply.copy.delayedOne']) {
-    assert.match(de[key], /Route „\{place\}“/, key);
+test('every Supply Chain key used by the game exists in both languages', async () => {
+  const { EVENTS } = await import('../santas-supply-chain/supply-sim.js');
+  const keys = [
+    'supply.intro.title', 'supply.intro.order', 'supply.intro.forecast', 'supply.intro.news', 'supply.intro.plan',
+    'supply.intro.goal', 'supply.start', 'supply.help', 'supply.map', 'supply.skip', 'supply.hud.week', 'supply.kiel',
+    'supply.send', 'supply.home.name', 'supply.friend.name', 'supply.distant.name', 'supply.weeks.now',
+    'supply.weeks.later', 'supply.closed', 'supply.forecast.week', 'supply.outlook.calm', 'supply.outlook.snowy',
+    'supply.outlook.stormy', 'supply.resilience', 'supply.result.week', 'supply.end.score', 'supply.fewer', 'supply.more',
+    ...['comparative', 'interdependence', 'derisking', 'autonomy', 'justInCase', 'bullwhip'].map(k => `supply.title.${k}`),
+    ...EVENTS.flatMap(e => [`supply.event.${e}.title`, `supply.event.${e}.effect`])
+  ];
+  for (const key of keys) {
+    assert.ok(STRINGS.en[key], `en ${key}`); assert.ok(STRINGS.de[key], `de ${key}`);
   }
-  // Exactly one delivered parcel uses singular wording.
-  assert.match(translate('de', 'supply.copy.delayedOne', { delayed: 3, place: 'X' }), /1 Paket kam/);
+  // No leftover keys from the old one-round game.
+  const unused = Object.keys(STRINGS.en).filter(k => k.startsWith('supply.') && !keys.includes(k));
+  assert.deepEqual(unused, []);
 });
