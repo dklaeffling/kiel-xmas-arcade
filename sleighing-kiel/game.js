@@ -156,7 +156,7 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     drawKielLandmarks(cam);
     // Harbor ferry.
     const ferryX=300-cam*.12;rect(ferryX,309,130,26,'#f6eee0');rect(ferryX+20,289,86,21,'#d8e8e5');rect(ferryX+38,294,14,9,'#6c94a5');rect(ferryX+60,294,14,9,'#6c94a5');
-    for(let i=0;i<7;i++){let x=((i*190-cam*.38)%W+W)%W;drawPine(x,GROUND,58+(i%3)*12,i%2?'#28604f':'#2c6b58');}
+    for(let i=0;i<7;i++){let x=((i*190-cam*.38)%W+W)%W;drawPine(x,GROUND,58+(i%3)*12,i%2?'#1d4740':'#21503f');}
     // Snowy ground and faint footpath.
     rect(0,GROUND,W,H-GROUND,'#f2f1e8');rect(0,GROUND-5,W,9,'#fffaf1');
     for(let i=0;i<9;i++){let x=((i*139-cam*.7)%W+W)%W;rect(x,GROUND+26+(i%3)*21,44,3,'#d9e5df');}
@@ -167,19 +167,50 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     rect(x-9,y-11,19,19,'#e75a58');rect(x-2,y-11,5,19,'#ffd26f');rect(x-9,y-4,19,4,'#ffd26f');
     ctx.strokeStyle='#ffd26f';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-13,4,Math.PI,Math.PI*1.9);ctx.arc(x+3,y-13,4,Math.PI*1.1,Math.PI*2);ctx.stroke();
   }
+  // Obstacles use dark outlines and warning colours so they read as hazards, not scenery.
+  const OUTLINE='#1a2238';
+  function drawBarrier(x,o){
+    const top=GROUND-o.h;
+    // Posts
+    rect(x+4,top+4,7,o.h-4,OUTLINE);rect(x+o.w-11,top+4,7,o.h-4,OUTLINE);
+    rect(x+6,top+6,3,o.h-6,'#d7dde0');rect(x+o.w-9,top+6,3,o.h-6,'#d7dde0');
+    // Two striped boards with outline
+    for(const by of [top+6,top+o.h*.52]){
+      rect(x-2,by-2,o.w+4,13,OUTLINE);
+      for(let sx=0;sx<o.w;sx+=10)rect(x+sx,by,Math.min(10,o.w-sx),9,(sx/10)%2?'#fff5df':'#d7444d');
+    }
+    // Orange warning lamp
+    rect(x+o.w/2-5,top-7,10,9,OUTLINE);rect(x+o.w/2-3,top-5,6,5,'#ffb03b');
+  }
+  function drawGrumpySnowman(x){
+    ctx.fillStyle=OUTLINE;
+    ctx.beginPath();ctx.arc(x+24,GROUND-35,23,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+24,GROUND-7,27,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#fff';
+    ctx.beginPath();ctx.arc(x+24,GROUND-35,21,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+24,GROUND-7,25,0,Math.PI*2);ctx.fill();
+    // Angry slanted brows and eyes
+    rect(x+13,GROUND-45,3,3,OUTLINE);rect(x+16,GROUND-43,3,3,OUTLINE);
+    rect(x+32,GROUND-45,3,3,OUTLINE);rect(x+29,GROUND-43,3,3,OUTLINE);
+    rect(x+15,GROUND-40,4,4,OUTLINE);rect(x+29,GROUND-40,4,4,OUTLINE);
+    rect(x+20,GROUND-32,11,3,'#e78958');
+    rect(x+17,GROUND-25,14,2,OUTLINE); // frown
+    // Cranberry scarf with a flapping end
+    rect(x+5,GROUND-19,38,6,'#ae4248');rect(x+33,GROUND-15,7,13,'#ae4248');rect(x+33,GROUND-3,7,2,'#7e2c35');
+    // Hat
+    rect(x+11,GROUND-61,26,8,OUTLINE);rect(x+13,GROUND-59,22,5,'#253653');rect(x+16,GROUND-70,16,10,'#253653');
+  }
   function drawObstacle(o) {
     const x=o.x-camera;
-    if(o.kind==='snowbank'){
-      ctx.fillStyle='#e9f3ef';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.quadraticCurveTo(x+o.w*.1,GROUND-o.h,x+o.w*.52,GROUND-o.h*.72);ctx.quadraticCurveTo(x+o.w*.83,GROUND-o.h*1.1,x+o.w,GROUND);ctx.fill();
-      rect(x+12,GROUND-8,7,3,'#b4d9e1');
-    } else {
-      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+24,GROUND-35,21,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(x+24,GROUND-7,25,0,Math.PI*2);ctx.fill();
-      rect(x+15,GROUND-40,4,4,'#20314d');rect(x+29,GROUND-40,4,4,'#20314d');rect(x+20,GROUND-32,11,3,'#e78958');rect(x+6,GROUND-18,34,4,'#ae4248');rect(x+13,GROUND-60,22,7,'#253653');
-    }
+    if(x<-90||x>W+90)return;
+    if(o.kind==='snowbank')drawBarrier(x,o);
+    else drawGrumpySnowman(x);
   }
   function drawSnowball(ball) {
     const x = ball.x - camera, y = GROUND - 19;
     if(!ball.active||x < -25||x > W+25)return;
+    rect(x+22,y-8,14,3,'rgba(26,34,56,.45)');rect(x+24,y,18,3,'rgba(26,34,56,.35)');rect(x+21,y+8,12,3,'rgba(26,34,56,.45)');
+    ctx.fillStyle=OUTLINE;ctx.beginPath();ctx.arc(x,y,19,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#f7fbf5';ctx.beginPath();ctx.arc(x,y,17,0,Math.PI*2);ctx.fill();
     rect(x-8,y-8,7,5,'#fff');rect(x+5,y+5,6,5,'#d7e8eb');rect(x-19,y+3,4,3,'#d7e8eb');
   }
