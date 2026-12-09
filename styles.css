@@ -150,3 +150,4 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 @media(max-width:760px){.supply-board{grid-template-columns:1fr}.supply-intro-card{padding:14px}.supply-rules li{font-size:.8rem;grid-template-columns:52px 1fr}}
 @media(max-width:450px){.supply-overlay{position:fixed;z-index:20}.supply-row{padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){.supply-panel .hint{animation:none;box-shadow:0 0 0 3px rgba(255,201,109,.55)}}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
