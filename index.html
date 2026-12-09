@@ -7,7 +7,7 @@
   <meta name="description" content="Three quick Christmas games from Kiel. Choose your mission and play on phone or laptop.">
   <title>Kiel Christmas Arcade</title>
   <link rel="stylesheet" href="styles.css?v=20261208-1">
-  <script src="shared/audio.js" defer></script>
+  <script type="module" src="shared/audio.js?v=20261209-1"></script>
 </head>
 <body class="home-page">
   <div class="snow-layer" aria-hidden="true"></div>
@@ -16,9 +16,7 @@
       <span class="brand-mark" aria-hidden="true">✦</span>
       <span>Kiel Christmas <strong>Arcade</strong></span>
     </a>
-    <button class="sound-toggle" type="button" aria-pressed="false" data-sound-toggle>
-      <span aria-hidden="true">♪</span> Sound off
-    </button>
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off" data-sound-toggle>♪</button>
   </header>
 
   <main class="home-main">
