@@ -5,14 +5,14 @@
 
 export const CONFIG = {
   weeks: 4,
-  demand: [3, 4, 5, 6],
+  demand: [2, 4, 6, 8], // the Christmas rush
   startCoins: 10,
-  weeklyIncome: 8,
+  weeklyIncome: 6,
   presentValue: 5,
   storageFee: 0.5, // coins per stored parcel per week, rounded up per week
   suppliers: {
-    home: { price: 3, lead: 0, capacity: 3 },    // North Pole: reshoring, never hit by storms
-    friend: { price: 2, lead: 0, capacity: 4 },  // Baltic partner: friendshoring
+    home: { price: 3, lead: 0, capacity: 2 },    // North Pole: reshoring, never hit by storms
+    friend: { price: 2, lead: 0, capacity: 3 },  // Baltic partner: friendshoring
     distant: { price: 1, lead: 2, capacity: 8 }  // Faraway port: offshoring, 2 weeks at sea
   }
 };
@@ -141,7 +141,7 @@ export function finalScore(state, config = CONFIG) {
 }
 
 // End title from how the game went. Checked in this order:
-//   on time ≤ 10 of 18           → bullwhip
+//   on time ≤ 60 % of demand          → bullwhip
 //   4+ presents left in stock    → just-in-case champion
 //   more than half from Faraway  → comparative advantage (≥ 15 on time) or weaponised interdependence
 //   more than half North Pole    → strategic autonomy
@@ -172,7 +172,7 @@ export function mulberry32(seed) {
 
 // Tunable scenario parameters (see the balance test).
 export const SCENARIO_PARAMS = {
-  friendRisk: [0.1, 0.35],
+  friendRisk: [0, 0.5],
   distantRisk: [0.2, 0.5],
   calmChance: 0.25
 };
@@ -211,7 +211,7 @@ export const FIRST_SCENARIO = Object.freeze({
     fixedWeek(0.1, 0.3, null, 'balticDeal'),          // friendshoring pays early
     fixedWeek(0.3, 0.3, 'friend', 'canal'),            // chokepoint + a Baltic storm
     fixedWeek(0.2, 0.45, 'distant', 'exportControls'), // Faraway hit as it arrives
-    fixedWeek(0.15, 0.35, null, 'tariff')
+    fixedWeek(0.3, 0.35, 'friend', 'tariff')          // a Baltic storm on Christmas week
   ])
 });
 

@@ -13,18 +13,23 @@ function scenario(overrides = {}) {
   }));
   return { id: 'test', weeks };
 }
+// Mechanics are tested with fixed numbers, independent of the balance tuning in CONFIG.
+const T = {
+  weeks: 4, demand: [3, 4, 5, 6], startCoins: 10, weeklyIncome: 8, presentValue: 5, storageFee: 0.5,
+  suppliers: { home: { price: 3, lead: 0, capacity: 3 }, friend: { price: 2, lead: 0, capacity: 4 }, distant: { price: 1, lead: 2, capacity: 8 } }
+};
 const none = { home: 0, friend: 0, distant: 0 };
 const o = (x) => ({ ...none, ...x });
 // Play a list of weekly orders and return the final state plus all reports.
 function play(sc, ordersList) {
-  let state = newGame(sc); const reports = [];
-  for (const orders of ordersList) { const r = resolveWeek(state, orders); state = r.state; reports.push(r.report); }
+  let state = newGame(sc, T); const reports = [];
+  for (const orders of ordersList) { const r = resolveWeek(state, orders, T); state = r.state; reports.push(r.report); }
   return { state, reports };
 }
 
 test('new game starts in week 1 with 18 coins and no stock', () => {
-  const s = newGame(scenario());
-  assert.equal(s.week, 0); assert.equal(s.coins, CONFIG.startCoins + CONFIG.weeklyIncome); assert.equal(s.coins, 18);
+  const s = newGame(scenario(), T);
+  assert.equal(s.week, 0); assert.equal(s.coins, T.startCoins + T.weeklyIncome); assert.equal(s.coins, 18);
   assert.equal(s.stock, 0); assert.equal(s.served, 0); assert.equal(s.spent, 0);
 });
 
@@ -77,7 +82,7 @@ test('canal event adds one week to Faraway orders placed that week, which then f
 });
 
 test('each event changes prices or availability as specified', () => {
-  const lim = event => orderLimits(newGame(scenario({ 0: { event } })));
+  const lim = event => orderLimits(newGame(scenario({ 0: { event } }), T), T);
   assert.deepEqual(lim('calm'), {
     home: { price: 3, capacity: 3, available: true }, friend: { price: 2, capacity: 4, available: true },
     distant: { price: 1, capacity: 8, available: true }
@@ -88,7 +93,7 @@ test('each event changes prices or availability as specified', () => {
   assert.equal(lim('balticDeal').friend.price, 1);
   const boom = lim('boom');
   assert.deepEqual([boom.home.price, boom.friend.price, boom.distant.price], [2, 1, 1]);
-  assert.equal(orderCost(newGame(scenario({ 0: { event: 'tariff' } })), o({ distant: 3, home: 1 })), 9);
+  assert.equal(orderCost(newGame(scenario({ 0: { event: 'tariff' } }), T), o({ distant: 3, home: 1 }), T), 9);
 });
 
 test('iceberg melts half (rounded down) of arriving Faraway parcels', () => {
@@ -105,40 +110,41 @@ test('fee never pushes coins below zero and an unpaid fee is not counted as spen
 });
 
 test('invalid orders throw RangeError', () => {
-  const s = newGame(scenario({ 0: { event: 'exportControls' } }));
-  assert.throws(() => resolveWeek(s, o({ home: 4 })), RangeError);       // over capacity
-  assert.throws(() => resolveWeek(s, o({ distant: 1 })), RangeError);    // unavailable
-  assert.throws(() => resolveWeek(s, o({ home: -1 })), RangeError);      // negative
-  assert.throws(() => resolveWeek(s, o({ friend: 1.5 })), RangeError);   // not an integer
-  assert.throws(() => resolveWeek(s, o({ home: 3, friend: 4, distant: 0, x: 1 })), RangeError); // unknown supplier
-  const poor = { ...newGame(scenario()), coins: 2 };
-  assert.throws(() => resolveWeek(poor, o({ home: 1 })), RangeError);    // over the coins
+  const s = newGame(scenario({ 0: { event: 'exportControls' } }), T);
+  assert.throws(() => resolveWeek(s, o({ home: 4 }), T), RangeError);       // over capacity
+  assert.throws(() => resolveWeek(s, o({ distant: 1 }), T), RangeError);    // unavailable
+  assert.throws(() => resolveWeek(s, o({ home: -1 }), T), RangeError);      // negative
+  assert.throws(() => resolveWeek(s, o({ friend: 1.5 }), T), RangeError);   // not an integer
+  assert.throws(() => resolveWeek(s, o({ home: 3, friend: 4, distant: 0, x: 1 }), T), RangeError); // unknown supplier
+  const poor = { ...newGame(scenario(), T), coins: 2 };
+  assert.throws(() => resolveWeek(poor, o({ home: 1 }), T), RangeError);    // over the coins
   const { state } = play(scenario(), [none, none, none, none]);
-  assert.ok(isOver(state));
-  assert.throws(() => resolveWeek(state, none), RangeError);            // after week 4
+  assert.ok(isOver(state, T));
+  assert.throws(() => resolveWeek(state, none, T), RangeError);            // after week 4
 });
 
 test('resolveWeek never mutates its input state', () => {
-  const s = newGame(scenario({ 0: { storm: 'friend' } }));
+  const s = newGame(scenario({ 0: { storm: 'friend' } }), T);
   const before = structuredClone(s);
-  resolveWeek(s, o({ friend: 2, distant: 3 }));
+  resolveWeek(s, o({ friend: 2, distant: 3 }), T);
   assert.deepEqual(s, before);
 });
 
 test('score is 5 × on-time presents − coins spent and always an integer', () => {
   const { state } = play(scenario(), [o({ home: 3 }), o({ friend: 4 }), o({ friend: 4, home: 1 }), o({ friend: 4, home: 2 })]);
-  assert.equal(finalScore(state), 5 * state.served - state.spent);
-  assert.ok(Number.isInteger(finalScore(state)));
+  assert.equal(finalScore(state, T), 5 * state.served - state.spent);
+  assert.ok(Number.isInteger(finalScore(state, T)));
 });
 
 test('theoretical bounds fit inside SCORE_BOUNDS', () => {
-  assert.deepEqual(theoreticalBounds(), { min: -42, max: 90 });
+  assert.deepEqual(theoreticalBounds(T), { min: -42, max: 90 });
+  assert.deepEqual(theoreticalBounds(), { min: -34, max: 100 });
   const b = theoreticalBounds();
   assert.ok(b.min >= SCORE_BOUNDS.min && b.max <= SCORE_BOUNDS.max);
 });
 
 test('end title follows how the game went', () => {
-  const titleOf = (sc, list) => endTitle(play(sc, list).state);
+  const titleOf = (sc, list) => endTitle(play(sc, list).state, T);
   // Too few presents on time.
   assert.equal(titleOf(scenario(), [none, none, none, none]), 'supply.title.bullwhip');
   // Mostly Faraway (11 of 18), delivered well.

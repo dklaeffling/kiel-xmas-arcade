@@ -146,3 +146,22 @@ The builder tunes the numbers above until these hold and records the final numbe
 - The final balanced numbers, within the rules' shape above.
 - Whether map drawing lives in its own file.
 - The exact layout of the week-result moment, kept minimal.
+
+## Final numbers (after the balance simulation, 2026-12-09)
+- **Demand per week:** 2, 4, 6, 8 (20 in total; it builds to a Christmas rush).
+- **Coins:** start with 10, plus +6 each week (34 in total). Score range: −34…100.
+- **North Pole:** price 3, capacity 2. **Baltic:** price 2, capacity 3. **Faraway:** price 1, capacity 8, arrives 2 weeks later.
+
+  The two same-week suppliers deliver at most 5 parcels per week together. Late weeks therefore need Faraway or stockpiling, and that is where planning pays off.
+- **Storm risk ranges:** Baltic 0–50 %, Faraway 20–50 %. The chance of a calm event week is 25 %.
+- **Simulation results** (2,000 random scenarios):
+
+  | Strategy | Mean score | Beats the reacting player in |
+  |---|---|---|
+  | Reacting player | 47.7 | — |
+  | All Faraway | 45.4 | 33 % |
+  | Even spread | 39.1 | 17 % |
+  | All Baltic | 38.8 | 21 % |
+  | All North Pole | 32.9 | 11 % |
+
+  The reacting player's 10th–90th percentile range is 31–61. The first scenario scores 55 (the 25th–75th percentile range is 41–56).
