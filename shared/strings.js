@@ -135,7 +135,7 @@ const de = {
   'common.otherGame': 'Anderes Spiel',
 
   'home.title1': 'Wähle deine',
-  'home.title2': 'Weihnachtsmission',
+  'home.title2': 'Weihnachts\u00ADmission', // soft hyphen: breaks as Weihnachts-mission if needed
   'home.play': 'Spielen',
   'home.games': 'Spiele',
   'home.heroAlt': 'Das verschneite Kiel Institut bei Nacht an Heiligabend',

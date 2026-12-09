@@ -3,16 +3,18 @@
 // Confirming the very first time also switches sound on (that click is the
 // user gesture browsers require before audio may play).
 import { DEFAULT_NICKNAME, getNickname, setNickname } from './leaderboards.js?v=20261209-1';
+import { t, applyTranslations } from './i18n.js?v=20261209-5';
 
 const dialog = document.createElement('dialog');
 dialog.className = 'welcome-dialog';
 dialog.innerHTML = `
   <form method="dialog" class="welcome-form">
-    <input name="nickname" maxlength="18" placeholder="Your name" autocomplete="nickname" aria-label="Your name">
-    <button type="submit" class="pixel-button welcome-go" aria-label="Start">→</button>
+    <input name="nickname" maxlength="18" autocomplete="nickname" data-i18n-attr="placeholder:name.placeholder;aria-label:name.placeholder">
+    <button type="submit" class="pixel-button welcome-go" data-i18n-attr="aria-label:name.start">→</button>
   </form>`;
 const input = dialog.querySelector('input');
 document.body.append(dialog);
+applyTranslations(dialog);
 
 const nameButton = document.querySelector('[data-player-name]');
 
@@ -21,7 +23,7 @@ function renderName() {
   if (!nameButton) return;
   nameButton.textContent = name;
   nameButton.hidden = !name;
-  nameButton.setAttribute('aria-label', `Player name: ${name}. Change name`);
+  nameButton.setAttribute('aria-label', t('name.change', { name }));
 }
 
 // True while this is the visitor's first confirm (no name saved yet).
@@ -61,5 +63,6 @@ export function openWelcome() {
 }
 
 nameButton?.addEventListener('click', openWelcome);
+window.addEventListener('arcade:langchange', renderName);
 renderName();
 if (firstVisit) openWelcome();

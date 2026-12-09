@@ -1,5 +1,6 @@
 // Homepage: fill each game's compact top-3 board from the shared leaderboard.
 import { loadTopScores } from "./leaderboards.js?v=20261209-1";
+import { t } from "./i18n.js?v=20261209-5";
 
 const SHOWN = 3;
 const formatters = {
@@ -8,10 +9,12 @@ const formatters = {
   "santas-supply-chain": score => `${score > 0 ? "+" : ""}${Number(score)}`
 };
 
-function showMessage(list, message) {
+// Messages carry data-i18n so switching language re-translates them.
+function showMessage(list, key) {
   const item = document.createElement("li");
   item.className = "leaderboard-message";
-  item.textContent = message;
+  item.dataset.i18n = key;
+  item.textContent = t(key);
   list.replaceChildren(item);
 }
 
@@ -20,7 +23,7 @@ async function renderLeaderboard(list) {
   try {
     const records = (await loadTopScores(gameId)).slice(0, SHOWN);
     if (!records.length) {
-      showMessage(list, "No scores yet");
+      showMessage(list, "board.empty");
       return;
     }
     list.replaceChildren(...records.map(record => {
@@ -33,7 +36,7 @@ async function renderLeaderboard(list) {
       return item;
     }));
   } catch {
-    showMessage(list, "Scores offline");
+    showMessage(list, "board.offline");
   }
 }
 

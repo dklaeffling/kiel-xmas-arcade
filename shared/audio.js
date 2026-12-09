@@ -3,6 +3,7 @@
 // Audio only starts from a user gesture (toggle click, name pop-up, or the first
 // click/tap/key on a page when sound was already switched on earlier).
 import { noteToFrequency, SONGS } from './chiptune.js?v=20261209-1';
+import { t } from './i18n.js?v=20261209-5';
 
 const STORAGE_KEY = 'kiel-christmas-arcade-sound';
 const MUSIC_VOLUME = 0.05;
@@ -121,7 +122,7 @@ function stopMusic() {
 function paint() {
   document.querySelectorAll('[data-sound-toggle]').forEach(button => {
     button.setAttribute('aria-pressed', String(enabled));
-    button.setAttribute('aria-label', enabled ? 'Sound on' : 'Sound off');
+    button.setAttribute('aria-label', t(enabled ? 'sound.on' : 'sound.off'));
   });
 }
 
@@ -177,3 +178,4 @@ window.ArcadeAudio = {
 };
 
 paint(); // Module scripts run after parsing, so the buttons exist.
+window.addEventListener('arcade:langchange', paint);

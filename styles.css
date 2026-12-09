@@ -55,9 +55,9 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 .hero:before{content:"";position:absolute;left:8%;right:40%;top:-40px;height:70%;background:radial-gradient(ellipse 45% 50% at 50% 50%,rgba(255,236,190,.12),transparent);pointer-events:none}
 .hero-frame{position:relative;padding:clamp(10px,1.6vw,18px);background:#f3ead4;box-shadow:0 0 0 4px #c9b98f,0 0 0 8px #0b1129,0 0 0 11px var(--gold),0 40px 80px rgba(0,0,0,.55)}
 .hero-art{display:block;width:100%;height:auto;image-rendering:pixelated;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
-.hero-copy{padding-bottom:6px}
-.hero-copy h1{margin:0 0 30px;font:800 clamp(2.4rem,5.2vw,4.6rem)/.95 "Trebuchet MS",Arial,sans-serif;letter-spacing:-.045em;color:var(--cream);text-shadow:4px 4px 0 #23305a}
-.hero-copy h1 span{color:var(--gold)}
+.hero-copy{padding-bottom:6px;min-width:0}
+.hero-copy h1{hyphens:manual;margin:0 0 30px;font:800 clamp(2.2rem,4.3vw,4.2rem)/.95 "Trebuchet MS",Arial,sans-serif;letter-spacing:-.045em;color:var(--cream);text-shadow:4px 4px 0 #23305a}
+.hero-copy h1 .accent{color:var(--gold)}
 .pixel-button{border-radius:0;box-shadow:0 6px 0 var(--red-dark);padding:14px 26px;letter-spacing:.06em}
 .pixel-button:hover{box-shadow:0 8px 0 var(--red-dark)}
 .pixel-button:active{box-shadow:0 2px 0 var(--red-dark)}
@@ -85,3 +85,5 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 .game-footer .keys-hint{font:600 .78rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:var(--gold)}
 @media (hover:none) and (pointer:coarse){.game-footer .keys-hint{display:none}}
 .result-card p:empty{display:none}
+/* EN | DE language toggle */
+.lang-toggle{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--line);background:rgba(13,24,49,.65);cursor:pointer;font:700 .7rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}.lang-toggle span{padding:5px 6px;color:var(--muted)}.lang-toggle span.is-active{background:var(--gold);color:var(--night)}.lang-toggle:hover{border-color:var(--gold)}.lang-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
