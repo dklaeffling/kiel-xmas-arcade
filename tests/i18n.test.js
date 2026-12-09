@@ -50,10 +50,10 @@ test('every Supply Chain key used by the game exists in both languages', async (
     'supply.send', 'supply.home.name', 'supply.friend.name', 'supply.distant.name', 'supply.closed', 'supply.late', 'supply.forecast.week', 'supply.outlook.calm', 'supply.outlook.snowy',
     'supply.outlook.stormy', 'supply.max', 'supply.end.score', 'supply.fewer', 'supply.more',
     'supply.task', 'supply.coach.need', 'supply.coach.rows', 'supply.coach.send', 'supply.coach.ok', 'supply.arrives',
-    'supply.thisWeek', 'supply.legend.safe', 'supply.legend.risk', 'supply.stormRule', 'supply.noStorms', 'supply.lateTag',
-    'supply.banner.storm', 'supply.banner.delayed', 'supply.banner.delayedOne', 'supply.banner.missed', 'supply.banner.none',
+    'supply.thisWeek', 'supply.legend.safe', 'supply.legend.risk', 'supply.stormRule', 'supply.noStorms',
+    'supply.banner.storm', 'supply.banner.lost', 'supply.banner.lostOne', 'supply.banner.none',
     'supply.banner.clear', 'supply.sum.title', 'supply.sum.onTime', 'supply.sum.arrived', 'supply.sum.nothing',
-    'supply.sum.delayed', 'supply.sum.missed', 'supply.sum.melted', 'supply.sum.spent', 'supply.sum.stored',
+    'supply.sum.lost', 'supply.sum.melted', 'supply.sum.spent', 'supply.sum.stored',
     'supply.next', 'supply.toEnd',
     ...['comparative', 'interdependence', 'derisking', 'autonomy', 'justInCase', 'bullwhip'].map(k => `supply.title.${k}`),
     ...EVENTS.flatMap(e => [`supply.event.${e}.title`, `supply.event.${e}.effect`])

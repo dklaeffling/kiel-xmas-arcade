@@ -1,12 +1,12 @@
 // Santa's Supply Chain: game flow (intro → 4 × [look & decide → watch → week summary] → end).
 // Rules live in supply-sim.js, the map in map.js; this file wires the HTML panel.
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-2';
-import { t, setText } from '../shared/i18n.js?v=20261209-8';
+import { t, setText } from '../shared/i18n.js?v=20261209-9';
 import {
   CONFIG, SUPPLIERS, newGame, orderLimits, orderCost, resolveWeek, isOver, finalScore, endTitle,
   firstGameFlag, pickScenario, createScenario, arrivalWeek, planCoverage, demandAt
-} from './supply-sim.js?v=20261209-4';
-import { createMap } from './map.js?v=20261209-5';
+} from './supply-sim.js?v=20261209-5';
+import { createMap } from './map.js?v=20261209-6';
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -124,9 +124,7 @@ import { createMap } from './map.js?v=20261209-5';
     $('sum-main').textContent = `${t('supply.sum.onTime', { served: r.served, demand: r.demand })} ${ok ? '✓' : '✗'}`;
     $('sum-main').className = `supply-sum-main ${ok ? 'ok' : 'short'}`;
     const items = [`<li>${t('supply.sum.arrived', { list: listOf(r.arrived) || t('supply.sum.nothing') })}</li>`];
-    const late = { ...r.delayed };
-    if (late.friend + late.distant > 0 && !r.missed) items.push(`<li class="bad">⛈ ${t('supply.sum.delayed', { list: listOf(late), w: r.week + 2 })}</li>`);
-    if (r.missed) items.push(`<li class="bad">⛈ ${t('supply.sum.missed', { n: r.missed })}</li>`);
+    if (r.lost.friend + r.lost.distant > 0) items.push(`<li class="bad">⛈ ${t('supply.sum.lost', { list: listOf(r.lost) })}</li>`);
     if (r.melted) items.push(`<li class="bad">🧊 ${t('supply.sum.melted', { n: r.melted })}</li>`);
     items.push(`<li>${t('supply.sum.spent', { n: r.cost + r.fee })}</li>`);
     items.push(`<li>${t('supply.sum.stored', { n: r.stored })}</li>`);
@@ -144,8 +142,8 @@ import { createMap } from './map.js?v=20261209-5';
     paidCoins = before.coins - report.cost; // paid now; income comes next week
     renderPanel();
     $('skip-hint').hidden = false;
-    const delayed = report.delayed.friend + report.delayed.distant;
-    if (window.ArcadeAudio) window.ArcadeAudio.play(delayed > 0 ? 'storm' : 'bell');
+    const lost = report.lost.friend + report.lost.distant;
+    if (window.ArcadeAudio) window.ArcadeAudio.play(lost > 0 ? 'storm' : 'bell');
     await map.play(report, before, after);
     $('skip-hint').hidden = true;
     state = after; lastReport = report; paidCoins = null;
@@ -184,11 +182,10 @@ import { createMap } from './map.js?v=20261209-5';
     if (window.ArcadeAudio) window.ArcadeAudio.play('bell');
     const status = $('leaderboard-status');
     if (!getNickname()) { setText(status, 'score.addName'); return; }
-    setText(status, null); status.textContent = '…';
+    setText(status, null); // no save-status text in the end box (user request)
     const myGame = gameId;
     const saved = await saveBestScore('santas-supply-chain-v2', finalScore(state));
     if (myGame !== gameId) return;
-    setText(status, saved === 'saved' || saved === 'unchanged' ? null : 'score.notSaved');
     newBest.hidden = saved !== 'saved';
   }
 

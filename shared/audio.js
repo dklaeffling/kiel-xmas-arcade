@@ -3,7 +3,7 @@
 // Audio only starts from a user gesture (toggle click, name pop-up, or the first
 // click/tap/key on a page when sound was already switched on earlier).
 import { noteToFrequency, SONGS } from './chiptune.js?v=20261209-1';
-import { t } from './i18n.js?v=20261209-8';
+import { t } from './i18n.js?v=20261209-9';
 
 const STORAGE_KEY = 'kiel-christmas-arcade-sound';
 const MUSIC_VOLUME = 0.05;

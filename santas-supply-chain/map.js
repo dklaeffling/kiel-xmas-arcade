@@ -2,8 +2,8 @@
 // draw(state) shows the "look & decide" view; play(report, before, after) animates one week:
 // parcels travel, the storm (if any) rains and flashes on one route and knocks the parcels
 // there into the sea, a banner says what happened, and arrivals reach Kiel.
-import { t } from '../shared/i18n.js?v=20261209-8';
-import { orderLimits } from './supply-sim.js?v=20261209-4';
+import { t } from '../shared/i18n.js?v=20261209-9';
+import { orderLimits } from './supply-sim.js?v=20261209-5';
 
 const W = 640, H = 400;
 const KIEL = { x: 128, y: 268 };
@@ -51,7 +51,6 @@ const ease = x => { x = clamp01(x); return x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2
 const lerp = (a, b, k) => a + (b - a) * k;
 // Where a parcel sits on its route in the look view, from the weeks left until it arrives.
 function spot(item, week) {
-  if (item.delayed) return HIT_AT[item.supplier];
   if (item.supplier !== 'distant') return 0.15;
   const left = item.arriveWeek - week;
   return left <= 0 ? 0.84 : left === 1 ? 0.5 : 0.22;
@@ -140,16 +139,16 @@ export function createMap(canvas) {
     if (pop) label(pop.text, KIEL.x - 44, KIEL.y - 52 - pop.rise, pop.color);
   }
 
-  // A parcel on a sled (North Pole) or boat; `sea` = knocked into the water (bobbing, "late").
+  // A parcel on a sled (North Pole) or boat; `sea` = sinking after a storm hit.
   function drawParcel(x, y, supplier, qty, opts = {}) {
-    const { sea = false, now = 0, alpha = 1, missed = false } = opts;
+    const { sea = false, now = 0, alpha = 1 } = opts;
     ctx.globalAlpha = alpha;
     if (sea) {
       y += Math.sin(now / 300 + x) * 2;
       if (ready(ART.gift)) ctx.drawImage(ART.gift, x - 7, y - 4, 14, 14); else rect(x - 6, y - 4, 12, 12, '#ffc96d');
       rect(x - 12, y + 8, 24, 3, '#8fd0ff'); // waves around it
       if (qty > 1) label(`×${qty}`, x + 18, y - 6);
-      label(missed ? '✗' : t('supply.lateTag'), x, y - 16, '#fff', '#a93c46');
+      label('✗', x, y - 16, '#fff', '#a93c46');
       ctx.globalAlpha = 1;
       return;
     }
@@ -228,7 +227,7 @@ export function createMap(canvas) {
   function groupedPipeline(state) {
     const groups = new Map();
     for (const item of state.pipeline) {
-      const f = spot(item, state.week); const key = `${item.supplier}:${f}:${item.delayed}`;
+      const f = spot(item, state.week); const key = `${item.supplier}:${f}`;
       groups.set(key, { ...item, f, qty: (groups.get(key)?.qty || 0) + item.qty });
     }
     return [...groups.values()];
@@ -241,7 +240,7 @@ export function createMap(canvas) {
     drawBase(now); drawRoutes(limits, week); drawPlaces(limits);
     for (const g of groupedPipeline(state)) {
       const p = along(ROUTES[g.supplier], g.f);
-      drawParcel(p.x, p.y, g.supplier, g.qty, { sea: g.delayed, now });
+      drawParcel(p.x, p.y, g.supplier, g.qty, { now });
     }
     drawKielStock(state.stock);
     if (week) drawForecastClouds(week, limits, now);
@@ -252,15 +251,14 @@ export function createMap(canvas) {
   function buildAnimation(report, before, after) {
     const w = before.week; const movers = [];
     const storm = report.storm === 'friend' || report.storm === 'distant' ? report.storm : null;
-    const lastWeek = !after.scenario.weeks[w + 1];
     const canal = report.event === 'canal';
     for (const item of before.pipeline) {
       const from = spot(item, w);
-      const held = canal && item.supplier === 'distant' && !item.delayed; // stuck behind the blocked canal
+      const held = canal && item.supplier === 'distant'; // stuck behind the blocked canal
       if (held) { movers.push({ supplier: item.supplier, qty: item.qty, from, to: from, start: 0.4, end: 2.4 }); continue; }
       if (item.arriveWeek === w) {
-        const hit = !item.delayed && storm === item.supplier;
-        movers.push({ supplier: item.supplier, qty: item.qty, from, to: hit ? HIT_AT[item.supplier] : 1, hit, sea: item.delayed, start: 0.4, end: hit ? 2.4 : 4.6 });
+        const hit = storm === item.supplier;
+        movers.push({ supplier: item.supplier, qty: item.qty, from, to: hit ? HIT_AT[item.supplier] : 1, hit, start: 0.4, end: hit ? 2.4 : 4.6 });
       } else {
         movers.push({ supplier: item.supplier, qty: item.qty, from, to: spot(item, w + 1), start: 0.4, end: 2.4 });
       }
@@ -276,17 +274,16 @@ export function createMap(canvas) {
       }
     }
     // Banner lines: what the storm did.
-    const delayed = report.delayed.friend + report.delayed.distant;
+    const lost = report.lost.friend + report.lost.distant;
     let lines, color;
     if (!storm) { lines = [`☀ ${t('supply.banner.clear')}`]; color = '#8fe3b8'; }
     else {
       const route = t(`supply.${storm}.name`);
-      const second = report.missed ? t('supply.banner.missed', { n: report.missed })
-        : delayed === 1 ? t('supply.banner.delayedOne') : delayed > 1 ? t('supply.banner.delayed', { n: delayed }) : t('supply.banner.none');
+      const second = lost === 1 ? t('supply.banner.lostOne') : lost > 1 ? t('supply.banner.lost', { n: lost }) : t('supply.banner.none');
       lines = [`⛈ ${t('supply.banner.storm', { route })}`, second]; color = '#ff8f8c';
     }
     if (report.melted) lines.push(`🧊 −${report.melted}`);
-    return { report, before, after, movers, storm, lastWeek, lines, color, t0: performance.now(), duration: 6800 };
+    return { report, before, after, movers, storm, lines, color, t0: performance.now(), duration: 6800 };
   }
 
   function renderPlay(now) {
@@ -294,7 +291,7 @@ export function createMap(canvas) {
     const week = a.before.scenario.weeks[a.before.week];
     const limits = orderLimits(a.before);
     drawBase(now); drawRoutes(limits, week); drawPlaces(null);
-    // Parcels: travel; the hit ones drop into the sea (2.9–3.5 s) and bob there (or sink in Christmas week).
+    // Parcels: travel; the hit ones drop into the sea (2.9–3.5 s) and sink.
     for (const m of a.movers) {
       const k = ease((s - m.start) / (m.end - m.start));
       if (m.to === 1 && k >= 1) continue; // arrived in Kiel
@@ -302,11 +299,11 @@ export function createMap(canvas) {
       if (m.hit && s >= 2.9) {
         const drop = ease((s - 2.9) / 0.6);
         if (drop < 1) drawParcel(p.x, p.y + drop * 16, m.supplier, m.qty, { alpha: 1 - drop * 0.3 });
-        else drawParcel(p.x, p.y + 6, m.supplier, m.qty, { sea: true, now, missed: a.lastWeek, alpha: a.lastWeek ? Math.max(0.25, 1 - (s - 3.5)) : 1 });
+        else drawParcel(p.x, p.y + 6, m.supplier, m.qty, { sea: true, now, alpha: Math.max(0, 1 - (s - 3.5) / 1.5) });
         if (drop > 0.6 && s < 4.2) { ctx.strokeStyle = '#c9e8f3'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y + 14, 6 + (s - 3.2) * 18, 0, Math.PI * 2); ctx.stroke(); }
         continue;
       }
-      drawParcel(p.x, p.y, m.supplier, m.qty, { sea: m.sea && k < 0.05, now }); // fished-out parcels start in the water
+      drawParcel(p.x, p.y, m.supplier, m.qty, { now });
     }
     // Clouds: the storm cloud moves over the hit spot, darkens, rains and flashes; the others drift off.
     for (const route of ['friend', 'distant']) {

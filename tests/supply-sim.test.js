@@ -53,11 +53,13 @@ test('unmet demand is lost, surplus is stored and charged half a coin each, roun
   assert.equal(four.reports[0].fee, 1); // 1 stored → 0.5 → 1
 });
 
-test('storm delays that route by one week and the delayed parcels arrive safely', () => {
-  const sc = scenario({ 0: { storm: 'friend' }, 1: { storm: 'friend' } });
-  const { reports } = play(sc, [o({ friend: 4 }), none]);
-  assert.equal(reports[0].arrived.friend, 0); assert.equal(reports[0].delayed.friend, 4);
-  assert.equal(reports[1].arrived.friend, 4); assert.equal(reports[1].delayed.friend, 0);
+test('a storm sinks the parcels arriving on its route; they never arrive', () => {
+  const sc = scenario({ 0: { storm: 'friend' } });
+  const { state, reports } = play(sc, [o({ friend: 4, home: 1 }), none]);
+  assert.equal(reports[0].arrived.friend, 0); assert.equal(reports[0].lost.friend, 4);
+  assert.equal(reports[0].arrived.home, 1);
+  assert.equal(reports[1].arrived.friend, 0); assert.equal(state.pipeline.length, 0);
+  assert.equal(state.served, 1);
 });
 
 test('the North Pole is never hit by a storm', () => {
@@ -65,7 +67,7 @@ test('the North Pole is never hit by a storm', () => {
   assert.equal(reports[0].arrived.home, 3);
 });
 
-test('parcels delayed past week 4 miss Christmas', () => {
+test('storm-hit parcels in week 4 are lost too', () => {
   const sc = scenario({ 3: { storm: 'friend' } });
   const { state, reports } = play(sc, [none, none, none, o({ friend: 4 })]);
   assert.equal(reports[3].served, 0); assert.equal(state.served, 0);
@@ -75,7 +77,7 @@ test('canal event adds one week to Faraway orders placed that week, which then f
   const sc = scenario({ 0: { event: 'canal' }, 3: { storm: 'distant' } });
   const { reports } = play(sc, [o({ distant: 2 }), none, none, none]);
   assert.equal(reports[2].arrived.distant, 0);
-  assert.equal(reports[3].delayed.distant, 2); // arrived in week 4, hit by its storm
+  assert.equal(reports[3].lost.distant, 2); // arrived in week 4, sunk by its storm
   // Orders in a later week are not slowed by an earlier canal week.
   const later = play(scenario({ 0: { event: 'canal' } }), [none, o({ distant: 2 }), none, none]);
   assert.equal(later.reports[3].arrived.distant, 2);
@@ -138,7 +140,7 @@ test('score is 5 × on-time presents − coins spent and always an integer', () 
 
 test('theoretical bounds fit inside SCORE_BOUNDS', () => {
   assert.deepEqual(theoreticalBounds(T), { min: -42, max: 100 });
-  assert.deepEqual(theoreticalBounds(), { min: -38, max: 110 });
+  assert.deepEqual(theoreticalBounds(), { min: -34, max: 110 });
   const b = theoreticalBounds();
   assert.ok(b.min >= SCORE_BOUNDS.min && b.max <= SCORE_BOUNDS.max);
 });
@@ -272,20 +274,12 @@ test('planCoverage splits this week into safe, at storm risk and missing', () =>
   assert.equal(s.stock, 1);
   const cov = planCoverage(s, o({ home: 1, friend: 1 }), T);
   assert.deepEqual(cov, { need: 5, safe: 2, atRisk: 3, missing: 0 });
-  // A parcel already delayed by a storm is safe now.
-  const stormy = scenario({ 0: { storm: 'friend' } });
-  const d = resolveWeek(newGame(stormy, T), o({ friend: 2 }), T).state;
-  assert.deepEqual(planCoverage(d, none, T), { need: 4, safe: 2, atRisk: 0, missing: 2 });
 });
 
-test('storm-hit parcels in the last week miss Christmas and are reported', () => {
-  const sc = scenario({ 3: { storm: 'friend' } });
-  let s = newGame(sc, T);
-  for (let i = 0; i < 3; i++) s = resolveWeek(s, none, T).state;
-  const { report } = resolveWeek(s, o({ friend: 3 }), T);
-  assert.equal(report.missed, 3); assert.equal(report.delayed.friend, 3);
-  const calm = resolveWeek(newGame(scenario(), T), o({ friend: 1 }), T).report;
-  assert.equal(calm.missed, 0);
+test('a calm week loses nothing', () => {
+  const { report } = resolveWeek(newGame(scenario(), T), o({ friend: 1 }), T);
+  assert.deepEqual(report.lost, { home: 0, friend: 0, distant: 0 });
+  assert.equal('delayed' in report, false); assert.equal('missed' in report, false);
 });
 
 // ---- Week-aware event cards (every card matters when it is drawn) ----

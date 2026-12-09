@@ -3,7 +3,7 @@
 // - In the browser: translates [data-i18n] text and [data-i18n-attr] attributes,
 //   wires the EN | DE toggle, and fires 'arcade:langchange' so games can
 //   re-render text they draw themselves.
-import { STRINGS } from './strings.js?v=20261209-8';
+import { STRINGS } from './strings.js?v=20261209-9';
 
 const STORAGE_KEY = 'kiel-christmas-arcade-lang';
 const SUPPORTED = ['en', 'de'];

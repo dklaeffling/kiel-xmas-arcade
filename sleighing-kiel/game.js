@@ -1,5 +1,5 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-2';
-import { t, setText } from '../shared/i18n.js?v=20261209-8';
+import { t, setText } from '../shared/i18n.js?v=20261209-9';
 
 (() => {
   const canvas = document.getElementById('runner-canvas');

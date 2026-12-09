@@ -235,3 +235,20 @@ User feedback: unclear what to do, unclear whether a storm hits (one cloud sat o
   | 2 | export controls | — |
   | 3 | canal | Faraway storm |
   | 4 | toy craze | Baltic storm |
+
+## Addendum 3: storms sink parcels (2026-12-09, user feedback "too easy")
+- **Storms sink parcels.** A storm now sinks the parcels arriving on its route. There are no more delays: the "late" tag, the "missed Christmas" count and the delayed parcels in the warehouse plan are gone.
+- **Sourcing at home is the insurance.** The North Pole is more expensive but never hit, and its capacity rises from 2 to 3 a week. There is no separate insurance mechanic (user decision).
+- **Weekly income is 6** (was 7).
+- **The "Not saved" status is no longer shown in the end box.**
+- **Simulation, 2,000 scenarios.** The reacting player averages 32.8. The best fixed strategy is all Faraway at 30.0, which beats the reacting player in 39.6 % of games. Score percentiles:
+
+  | Percentile | Score |
+  |---|---|
+  | 10th | 12 |
+  | 25th | 21 |
+  | 75th | 46 |
+  | 90th | 52 |
+
+  The luck-spread limit in the balance test was raised from 35 to 45, because sinking parcels add luck.
+- **First scenario:** a Baltic storm every week. The cards are: week 1 Baltic deal, week 2 export controls, week 3 canal, week 4 toy craze. The reacting player scores 36.

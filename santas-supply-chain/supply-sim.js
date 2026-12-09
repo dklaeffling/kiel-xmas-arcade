@@ -7,11 +7,11 @@ export const CONFIG = {
   weeks: 4,
   demand: [2, 4, 6, 8], // the Christmas rush
   startCoins: 10,
-  weeklyIncome: 7,
+  weeklyIncome: 6,
   presentValue: 5,
   storageFee: 0.5, // coins per stored parcel per week, rounded up per week
   suppliers: {
-    home: { price: 3, lead: 0, capacity: 2 },    // North Pole: reshoring, never hit by storms
+    home: { price: 3, lead: 0, capacity: 3 },    // North Pole: reshoring, never hit by storms
     friend: { price: 2, lead: 0, capacity: 3 },  // Baltic partner: friendshoring
     distant: { price: 1, lead: 2, capacity: 8 }  // Faraway port: offshoring, 2 weeks at sea
   }
@@ -57,16 +57,16 @@ export function demandAt(state, config = CONFIG) {
   return config.demand[state.week] + (event === 'toyCraze' ? TOY_CRAZE_EXTRA : 0);
 }
 
-// This week's plan for the Kiel bar: safe presents (stock, North Pole, parcels already
-// delayed once), presents at storm risk (other parcels arriving this week), and the gap.
+// This week's plan for the Kiel bar: safe presents (stock and the North Pole), presents
+// at storm risk (Baltic and Faraway parcels arriving this week), and the gap.
 export function planCoverage(state, orders, config = CONFIG) {
   const need = demandAt(state, config);
   const canal = state.scenario.weeks[state.week]?.event === 'canal';
   let safe = state.stock + (orders.home || 0), atRisk = orders.friend || 0;
   for (const item of state.pipeline) {
     if (item.arriveWeek !== state.week) continue;
-    if (canal && item.supplier === 'distant' && !item.delayed) continue; // stuck behind the canal
-    if (item.delayed || item.supplier === 'home') safe += item.qty; else atRisk += item.qty;
+    if (canal && item.supplier === 'distant') continue; // stuck behind the canal
+    if (item.supplier === 'home') safe += item.qty; else atRisk += item.qty;
   }
   return { need, safe, atRisk, missing: Math.max(0, need - safe - atRisk) };
 }
@@ -118,8 +118,8 @@ export function resolveWeek(state, orders, config = CONFIG) {
   let coins = state.coins - cost;
   let spent = state.spent + cost;
   const ordered = { ...state.ordered };
-  // A blocked canal also holds up Faraway ships already at sea (not parcels already knocked into the water).
-  const pipeline = state.pipeline.map(item => (week.event === 'canal' && item.supplier === 'distant' && !item.delayed
+  // A blocked canal also holds up Faraway ships already at sea.
+  const pipeline = state.pipeline.map(item => (week.event === 'canal' && item.supplier === 'distant'
     ? { ...item, arriveWeek: item.arriveWeek + 1 } : { ...item }));
 
   // 1–2. Pay and dispatch.
@@ -127,17 +127,16 @@ export function resolveWeek(state, orders, config = CONFIG) {
     if (!ord[name]) continue;
     ordered[name] += ord[name];
     const extra = name === 'distant' && week.event === 'canal' ? 1 : 0;
-    pipeline.push({ supplier: name, qty: ord[name], arriveWeek: w + config.suppliers[name].lead + extra, delayed: false });
+    pipeline.push({ supplier: name, qty: ord[name], arriveWeek: w + config.suppliers[name].lead + extra });
   }
 
-  // 3–4. Arrivals; a storm delays the not-yet-delayed arrivals on its route by one week.
-  const arrived = zero(), delayed = zero();
+  // 3–4. Arrivals; a storm sinks this week's arrivals on its route (they are lost).
+  const arrived = zero(), lost = zero();
   const remaining = [];
   for (const item of pipeline) {
     if (item.arriveWeek !== w) { remaining.push(item); continue; }
-    if (week.storm && week.storm !== 'home' && item.supplier === week.storm && !item.delayed) {
-      delayed[item.supplier] += item.qty;
-      remaining.push({ ...item, arriveWeek: w + 1, delayed: true });
+    if (week.storm && week.storm !== 'home' && item.supplier === week.storm) {
+      lost[item.supplier] += item.qty;
     } else {
       arrived[item.supplier] += item.qty;
     }
@@ -163,8 +162,7 @@ export function resolveWeek(state, orders, config = CONFIG) {
 
   const report = {
     week: w, event: week.event, storm: week.storm, orders: ord, cost,
-    arrived, delayed, melted, demand, served: servedNow, stored: stock, fee,
-    missed: w + 1 >= config.weeks ? delayed.friend + delayed.distant : 0 // delayed past Christmas
+    arrived, lost, melted, demand, served: servedNow, stored: stock, fee
   };
   const next = {
     ...state, week: nextWeek, coins, stock, pipeline: remaining.filter(item => item.arriveWeek < config.weeks),
@@ -246,9 +244,9 @@ const fixedWeek = (friend, distant, storm, event) => Object.freeze({
 export const FIRST_SCENARIO = Object.freeze({
   id: 'first',
   weeks: Object.freeze([
-    fixedWeek(0.15, 0.3, 'friend', 'balticDeal'),       // cheap Baltic, but a small storm shows how delays work
-    fixedWeek(0.3, 0.3, null, 'exportControls'),        // no Faraway this week
-    fixedWeek(0.2, 0.45, 'distant', 'canal'),           // chokepoint + a Faraway storm
+    fixedWeek(0.15, 0.3, 'friend', 'balticDeal'),       // cheap Baltic, but even a small storm risk can sink it
+    fixedWeek(0.3, 0.3, 'friend', 'exportControls'),    // no Faraway this week
+    fixedWeek(0.35, 0.3, 'friend', 'canal'),            // chokepoint holds Faraway ships at sea
     fixedWeek(0.4, 0.3, 'friend', 'toyCraze')           // demand shock in Christmas week
   ])
 });
