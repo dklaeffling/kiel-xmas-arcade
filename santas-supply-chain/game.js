@@ -1,5 +1,5 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
-import { t, setText } from '../shared/i18n.js?v=20261209-6';
+import { t, setText } from '../shared/i18n.js?v=20261209-7';
 
 (() => {
   const target = 4;
@@ -85,7 +85,8 @@ import { t, setText } from '../shared/i18n.js?v=20261209-6';
     } else {
       setText(leaderboardStatus, null); leaderboardStatus.textContent = '…';
       const saved = await saveBestScore('santas-supply-chain', score);
-      setText(leaderboardStatus, saved === 'saved' ? 'score.best' : saved === 'unchanged' ? null : 'score.notSaved');
+      setText(leaderboardStatus, saved === 'saved' || saved === 'unchanged' ? null : 'score.notSaved');
+      document.querySelector('[data-new-best]').hidden = saved !== 'saved';
     }
     if (window.ArcadeAudio && disrupted && delayed > 0) window.ArcadeAudio.play('storm');
     else if (window.ArcadeAudio) window.ArcadeAudio.play('bell');

@@ -1,5 +1,5 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
-import { t, setText } from '../shared/i18n.js?v=20261209-6';
+import { t, setText } from '../shared/i18n.js?v=20261209-7';
 import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './difficulty.js?v=20261209-5';
 
 (() => {
@@ -195,13 +195,16 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
 
   function submitRecord() {
     const status=document.getElementById('sprint-score-status');
+    const newBest=document.querySelector('[data-new-best]');
+    newBest.hidden=true;
     if(!getNickname()){
       setText(status,'score.addName');
       return;
     }
     setText(status,null);status.textContent='…';
     saveBestScore('snowstorm-sprint',elapsed).then(saved=>{
-      setText(status,saved==='saved'?'score.best':saved==='unchanged'?null:'score.notSaved');
+      setText(status,saved==='saved'||saved==='unchanged'?null:'score.notSaved');
+      newBest.hidden=saved!=='saved';
     });
   }
 

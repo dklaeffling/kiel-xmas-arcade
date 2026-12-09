@@ -1,6 +1,6 @@
 // Homepage: fill each game's compact top-3 board from the shared leaderboard.
 import { loadTopScores } from "./leaderboards.js?v=20261209-1";
-import { t } from "./i18n.js?v=20261209-6";
+import { t } from "./i18n.js?v=20261209-7";
 
 const SHOWN = 3;
 const formatters = {

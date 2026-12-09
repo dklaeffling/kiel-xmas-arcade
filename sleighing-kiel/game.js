@@ -1,5 +1,5 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
-import { t, setText } from '../shared/i18n.js?v=20261209-6';
+import { t, setText } from '../shared/i18n.js?v=20261209-7';
 
 (() => {
   const canvas = document.getElementById('runner-canvas');
@@ -12,13 +12,13 @@ import { t, setText } from '../shared/i18n.js?v=20261209-6';
     { x: 730, w: 58, h: 38, kind: 'snowbank' }, { x: 1230, w: 48, h: 54, kind: 'snowman' },
     { x: 1750, w: 70, h: 42, kind: 'snowbank' }, { x: 2360, w: 48, h: 54, kind: 'snowman' },
     { x: 2950, w: 64, h: 39, kind: 'snowbank' }, { x: 3560, w: 48, h: 54, kind: 'snowman' },
-    { x: 4020, w: 62, h: 40, kind: 'snowbank' }, { x: 4510, w: 48, h: 54, kind: 'snowman' },
-    { x: 4780, w: 70, h: 42, kind: 'snowbank' }
+    { x: 3900, w: 62, h: 40, kind: 'snowbank' }, { x: 4130, w: 48, h: 54, kind: 'snowman' },
+    { x: 4330, w: 70, h: 42, kind: 'snowbank' } // last obstacle: ends before the Institute
   ];
   const snowballStart = [
     { x: 980, speed: 155 }, { x: 1510, speed: 175 }, { x: 2180, speed: 160 },
-    { x: 2860, speed: 185 }, { x: 3480, speed: 165 }, { x: 3920, speed: 180 },
-    { x: 4440, speed: 185 }, { x: 4710, speed: 195 }
+    { x: 2860, speed: 185 }, { x: 3480, speed: 165 }, { x: 3780, speed: 180 },
+    { x: 4060, speed: 185 }, { x: 4250, speed: 195 }
   ];
   let snowballs = snowballStart.map(ball => ({ ...ball, active: true }));
   const instituteArt = new Image();
@@ -60,6 +60,7 @@ import { t, setText } from '../shared/i18n.js?v=20261209-6';
       timeLabel.textContent = t('sleigh.hud.time', { t: scoredSeconds.toFixed(1) });
     }
   }
+  const newBest = document.querySelector('[data-new-best]');
   function finish() {
     if (state !== 'playing') return;
     state = 'won'; result.hidden = false;
@@ -69,11 +70,13 @@ import { t, setText } from '../shared/i18n.js?v=20261209-6';
     setText(document.getElementById('result-title'), null);
     document.getElementById('result-title').textContent = `${elapsedSeconds.toFixed(1)} s`;
     const scoreStatus=document.getElementById('score-status');
+    newBest.hidden=true;
     if(!getNickname())setText(scoreStatus,'score.addName');
     else {
       setText(scoreStatus,null);scoreStatus.textContent='…';
       saveBestScore('sleighing-kiel',elapsedSeconds).then(saved=>{
-        setText(scoreStatus,saved==='saved'?'score.best':saved==='unchanged'?null:'score.notSaved');
+        setText(scoreStatus,saved==='saved'||saved==='unchanged'?null:'score.notSaved');
+        newBest.hidden=saved!=='saved';
       });
     }
     if (window.ArcadeAudio) window.ArcadeAudio.play('bell');
@@ -85,6 +88,7 @@ import { t, setText } from '../shared/i18n.js?v=20261209-6';
     setText(document.getElementById('result-title'), 'sleigh.out');
     document.getElementById('result-copy').textContent = '';
     setText(document.getElementById('score-status'), null);
+    newBest.hidden = true;
     if (window.ArcadeAudio) window.ArcadeAudio.play('storm');
   }
   function hitObstacle(messageText, obstacle) {
@@ -260,6 +264,7 @@ import { t, setText } from '../shared/i18n.js?v=20261209-6';
     for(const ball of snowballs){
       if(!ball.active)continue;
       ball.x-=ball.speed*dt;
+      if(ball.x>WORLD-560)continue; // keep the Institute area obstacle-free
       const overlaps=player.x+player.w>ball.x-14&&player.x<ball.x+14;
       if(overlaps&&player.y+player.h>GROUND-36){
         hitObstacle('sleigh.snowball', ball);

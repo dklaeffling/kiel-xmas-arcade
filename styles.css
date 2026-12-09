@@ -88,3 +88,14 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opaci
 /* EN | DE language toggle */
 .lang-toggle{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--line);background:rgba(13,24,49,.65);cursor:pointer;font:700 .7rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}.lang-toggle span{padding:5px 6px;color:var(--muted)}.lang-toggle span.is-active{background:var(--gold);color:var(--night)}.lang-toggle:hover{border-color:var(--gold)}.lang-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:450px){.header-tools{gap:6px}.player-name{max-width:26vw;font-size:.68rem}.lang-toggle span{padding:4px 5px}.sound-toggle{width:36px;height:36px}}
+/* New best: big animated banner above the result box */
+.new-best{margin:6px auto 12px;text-align:center;color:var(--gold);font-weight:900;font-size:clamp(2rem,6vw,3.4rem);line-height:1;letter-spacing:.02em;text-shadow:0 4px 0 var(--red-dark),0 0 26px rgba(255,201,109,.55);animation:new-best-pop .7s cubic-bezier(.2,1.6,.4,1) both,new-best-glow 1.6s ease-in-out .7s infinite}
+.new-best[hidden]{display:none}
+.new-best::before,.new-best::after{content:"★";display:inline-block;margin:0 .22em;animation:new-best-twinkle 1.2s ease-in-out infinite}
+.new-best::after{animation-delay:.6s}
+@keyframes new-best-pop{0%{opacity:0;transform:scale(.2) rotate(-8deg)}60%{opacity:1;transform:scale(1.15) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes new-best-glow{50%{transform:scale(1.06)}}
+@keyframes new-best-twinkle{50%{opacity:.7;transform:scale(1.35) rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){.new-best,.new-best::before,.new-best::after{animation:none}}
+/* The banner replaces the big icon, so the box does not grow */
+.new-best:not([hidden]) + .result-card .big-icon{display:none}

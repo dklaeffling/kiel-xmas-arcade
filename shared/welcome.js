@@ -3,7 +3,7 @@
 // Confirming the very first time also switches sound on (that click is the
 // user gesture browsers require before audio may play).
 import { DEFAULT_NICKNAME, getNickname, setNickname } from './leaderboards.js?v=20261209-1';
-import { t, applyTranslations } from './i18n.js?v=20261209-6';
+import { t, applyTranslations } from './i18n.js?v=20261209-7';
 
 const dialog = document.createElement('dialog');
 dialog.className = 'welcome-dialog';

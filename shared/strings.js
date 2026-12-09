@@ -30,14 +30,9 @@ const en = {
   'board.offline': 'Scores offline',
 
   // Game titles
-  'game.sleigh.title': 'Sleighing Kiel',
-  'game.sprint.title': 'Santa’s Snowstorm Sprint',
-  'game.sprint.short': 'Snowstorm Sprint',
-  'game.supply.title': 'Santa’s Supply Chain',
-  'game.supply.short': 'Supply Chain',
 
   // Score notes on result screens
-  'score.best': '★ New best',
+  'score.best': 'New best!',
   'score.notSaved': 'Not saved',
   'score.addName': 'Add a name at the top',
 
@@ -149,13 +144,8 @@ const de = {
   'board.empty': 'Noch keine Punkte',
   'board.offline': 'Punkte offline',
 
-  'game.sleigh.title': 'Sleighing Kiel',
-  'game.sprint.title': 'Santas Schneesturm-Sprint',
-  'game.sprint.short': 'Schneesturm-Sprint',
-  'game.supply.title': 'Santas Lieferkette',
-  'game.supply.short': 'Lieferkette',
 
-  'score.best': '★ Neuer Rekord',
+  'score.best': 'Neuer Rekord!',
   'score.notSaved': 'Nicht gespeichert',
   'score.addName': 'Oben einen Namen eintragen',
 
