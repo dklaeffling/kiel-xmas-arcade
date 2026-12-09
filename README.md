@@ -41,4 +41,4 @@ The intended host is a separate public GitHub repository and Pages project site;
 
 ## Project notes
 
-See the design specs in `docs/superpowers/specs/` (latest: `2026-12-09-arcade-refresh-design.md`) and the plans in `docs/superpowers/plans/`.
+Design specs and implementation plans are kept locally in `docs/` and are not part of the published repository.
