@@ -12,23 +12,23 @@
   <main class="game-main">
     <header class="game-header"><a class="back-link" href="../index.html" data-i18n="nav.back">← Arcade</a><div class="header-tools"><button class="player-name" type="button" data-player-name hidden></button><button class="lang-toggle" type="button" data-lang-toggle>EN DE</button><button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off" data-sound-toggle>♪</button></div></header>
     <section class="game-shell">
-      <div class="game-heading"><h1>Sleighing Kiel</h1></div>
+      <div class="game-heading"><h1 data-i18n="game.sleigh.title">Sleighing Kiel</h1></div>
       <div class="game-screen">
         <div class="canvas-wrap">
-          <canvas id="runner-canvas" class="game-canvas" width="960" height="540" aria-label="A snowy side-scrolling game through Kiel. Use the controls to pull the Christmas tree to the Institute."></canvas>
-          <div class="game-hud runner-hud"><span class="hud-chip" id="gift-count">PRESENTS 0 / 5</span><span class="hud-chip" id="distance-count">KIEL → INSTITUTE</span><span class="hud-chip" id="runner-time">TIME 0.0s</span><span class="hud-chip runner-lives" id="runner-lives" role="img" aria-label="3 lives remaining"><span class="lives-label">LIVES</span><img data-life src="../assets/santa-hat-pixel.svg" alt=""><img data-life src="../assets/santa-hat-pixel.svg" alt=""><img data-life src="../assets/santa-hat-pixel.svg" alt=""></span></div>
+          <canvas id="runner-canvas" class="game-canvas" width="960" height="540" aria-label="A snowy side-scrolling game through Kiel. Use the controls to pull the Christmas tree to the Institute." data-i18n-attr="aria-label:sleigh.canvas"></canvas>
+          <div class="game-hud runner-hud"><span class="hud-chip" id="gift-count">PRESENTS 0 / 5</span><span class="hud-chip" id="distance-count" data-i18n="sleigh.hud.route">KIEL → INSTITUTE</span><span class="hud-chip" id="runner-time">TIME 0.0s</span><span class="hud-chip runner-lives" id="runner-lives" role="img" aria-label="3 lives remaining"><span class="lives-label" data-i18n="sleigh.hud.lives">LIVES</span><img data-life src="../assets/santa-hat-pixel.svg" alt=""><img data-life src="../assets/santa-hat-pixel.svg" alt=""><img data-life src="../assets/santa-hat-pixel.svg" alt=""></span></div>
           <div class="result-layer" id="runner-result" hidden>
-            <div class="result-card"><img class="big-icon" id="result-icon" src="../assets/christmas-tree-pixel.svg" alt=""><h2 id="result-title">Tree delivered!</h2><p id="result-copy"></p><p class="leaderboard-submit-status" id="score-status" role="status"></p><div class="result-actions"><button class="pixel-button" type="button" id="restart-run">Play again <span aria-hidden="true">↻</span></button><a class="secondary-button" href="../index.html">Choose another game</a></div></div>
+            <div class="result-card"><img class="big-icon" id="result-icon" src="../assets/christmas-tree-pixel.svg" alt=""><h2 id="result-title">Tree delivered!</h2><p id="result-copy"></p><p class="leaderboard-submit-status" id="score-status" role="status"></p><div class="result-actions"><button class="pixel-button" type="button" id="restart-run"><span data-i18n="common.playAgain">Play again</span> <span aria-hidden="true">↻</span></button><a class="secondary-button" href="../index.html" data-i18n="common.otherGame">Choose another game</a></div></div>
           </div>
         </div>
-        <div class="touch-controls" aria-label="Touch game controls">
-          <div class="control-cluster"><button class="control-button" type="button" data-control="left" aria-label="Move left">←</button><button class="control-button" type="button" data-control="right" aria-label="Move right">→</button></div>
-          <button class="control-button jump" type="button" data-control="jump">JUMP</button>
+        <div class="touch-controls" aria-label="Touch game controls" data-i18n-attr="aria-label:ctrl.controls">
+          <div class="control-cluster"><button class="control-button" type="button" data-control="left" aria-label="Move left" data-i18n-attr="aria-label:ctrl.left">←</button><button class="control-button" type="button" data-control="right" aria-label="Move right" data-i18n-attr="aria-label:ctrl.right">→</button></div>
+          <button class="control-button jump" type="button" data-control="jump" data-i18n="ctrl.jump">JUMP</button>
         </div>
       </div>
-      <footer class="game-footer"><span class="keys-hint">← → · Space</span><span class="game-message" id="runner-message" aria-live="polite"></span></footer>
+      <footer class="game-footer"><span class="keys-hint" data-i18n="sleigh.keys">← → · Space</span><span class="game-message" id="runner-message" aria-live="polite"></span></footer>
     </section>
   </main>
-  <script type="module" src="game.js?v=20261209-3"></script>
+  <script type="module" src="game.js?v=20261209-5"></script>
 </body>
 </html>

@@ -47,6 +47,14 @@ export function applyTranslations(root = document) {
   });
 }
 
+/** Set an element to a translated key and keep it in sync on language change; no key clears it. */
+export function setText(el, key) {
+  if (!el) return;
+  if (!key) { delete el.dataset.i18n; el.textContent = ''; return; }
+  el.dataset.i18n = key;
+  el.textContent = t(key);
+}
+
 function paintToggles() {
   document.querySelectorAll('[data-lang-toggle]').forEach(button => {
     button.innerHTML = SUPPORTED.map(lang => `<span class="${lang === current ? 'is-active' : ''}">${lang.toUpperCase()}</span>`).join('');

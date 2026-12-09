@@ -1,5 +1,6 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
-import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './difficulty.js?v=20261209-4';
+import { t, setText } from '../shared/i18n.js?v=20261209-5';
+import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './difficulty.js?v=20261209-5';
 
 (() => {
   const canvas = document.getElementById('sprint-canvas');
@@ -179,25 +180,28 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
     drawSanta();
     for(const hazard of hazards)if(inFront(hazard))drawHazard(hazard);
     if(state==='ready'){
-      ctx.fillStyle='rgba(11,21,42,.68)';ctx.fillRect(116,204,728,151);ctx.strokeStyle='#ffc96d';ctx.lineWidth=2;ctx.strokeRect(117,205,726,149);
-      ctx.textAlign='center';ctx.fillStyle='#fff5df';ctx.font='bold 30px Trebuchet MS,Arial';ctx.fillText('Keep Santa moving!',W/2,258);
-      ctx.fillStyle='#d5e5ee';ctx.font='18px Trebuchet MS,Arial';ctx.fillText('Lanes past crates · jump baubles & snowballs · duck garlands',W/2,293);ctx.fillText('Press a key or tap to start',W/2,324);
+      ctx.fillStyle='rgba(11,21,42,.72)';ctx.fillRect(136,176,688,200);ctx.strokeStyle='#ffc96d';ctx.lineWidth=2;ctx.strokeRect(137,177,686,198);
+      ctx.textAlign='center';ctx.fillStyle='#fff5df';ctx.font='bold 30px Trebuchet MS,Arial';ctx.fillText(t('sprint.start1'),W/2,222);
+      // One rule per line: jump · duck · dodge.
+      ctx.fillStyle='#d5e5ee';ctx.font='18px Trebuchet MS,Arial';
+      t('sprint.start2').split(' · ').forEach((line,i)=>ctx.fillText(line,W/2,258+i*28));
+      ctx.fillStyle='#ffc96d';ctx.font='bold 16px Trebuchet MS,Arial';ctx.fillText(t('sprint.start3'),W/2,354);
     }
   }
 
   function showTime() {
-    timeLabel.textContent=`SURVIVAL ${elapsed.toFixed(1)} SEC`;
+    timeLabel.textContent=t('sprint.hud.time',{t:elapsed.toFixed(1)});
   }
 
   function submitRecord() {
     const status=document.getElementById('sprint-score-status');
     if(!getNickname()){
-      status.textContent='Add a name at the top';
+      setText(status,'score.addName');
       return;
     }
-    status.textContent='…';
+    setText(status,null);status.textContent='…';
     saveBestScore('snowstorm-sprint',elapsed).then(saved=>{
-      status.textContent=saved==='saved'?'★ New best':saved==='unchanged'?'':'Not saved';
+      setText(status,saved==='saved'?'score.best':saved==='unchanged'?null:'score.notSaved');
     });
   }
 
@@ -205,7 +209,7 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
     if(state!=='playing')return;
     state='ended';
     showTime();
-    document.getElementById('sprint-result-title').textContent='Snowy wipeout!';
+    setText(document.getElementById('sprint-result-title'),'sprint.wipeout');
     document.getElementById('sprint-result-copy').textContent=`${elapsed.toFixed(1)} s`;
     result.hidden=false;
     message.textContent='';
@@ -287,5 +291,7 @@ import { speedAt, spawnGapAt, pickPattern, advanceClock, JUMPABLE } from './diff
     button.addEventListener('pointerdown',event=>{event.preventDefault();act(button.dataset.sprintAction);});
   });
   document.getElementById('sprint-restart').addEventListener('click',reset);
+  // Language switch: refresh HUD and the canvas start screen.
+  window.addEventListener('arcade:langchange',()=>{showTime();if(state!=='playing')draw();});
   showTime();draw();
 })();

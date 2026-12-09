@@ -1,4 +1,5 @@
 import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209-1';
+import { t, setText } from '../shared/i18n.js?v=20261209-5';
 
 (() => {
   const canvas = document.getElementById('runner-canvas');
@@ -41,22 +42,22 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     obstacles.forEach(obstacle => { obstacle.active = true; });
     lives = 3; hitPenaltySeconds = 0;
     sleighBase = GROUND - 9; state = 'playing'; hitCooldown = 0; lastTime = 0; startedAt = performance.now();
-    result.hidden = true; message.textContent = 'The harbor is snowy. The tree is… not small.';
+    result.hidden = true; setText(message, 'sleigh.intro');
     updateHud(); requestAnimationFrame(loop);
   }
   function updateHud() {
-    giftLabel.textContent = `PRESENTS ${collected.length} / ${gifts.length}`;
+    giftLabel.textContent = t('sleigh.hud.presents', { n: collected.length, total: gifts.length });
     const left = Math.max(0, Math.ceil((WORLD - player.x) / 100));
-    distLabel.textContent = left < 6 ? 'INSTITUTE AHEAD' : `${left} SNOWY STREETS LEFT`;
+    distLabel.textContent = left < 6 ? t('sleigh.hud.ahead') : t('sleigh.hud.streets', { n: left });
     lifeHats.forEach((hat, index) => {
       hat.classList.toggle('life-lost', index >= lives);
       hat.setAttribute('aria-hidden', index >= lives ? 'true' : 'false');
     });
-    if (lifeDisplay) lifeDisplay.setAttribute('aria-label', `${lives} ${lives === 1 ? 'life' : 'lives'} remaining`);
+    if (lifeDisplay) lifeDisplay.setAttribute('aria-label', lives === 1 ? t('sleigh.lifeAria') : t('sleigh.livesAria', { n: lives }));
     if (timeLabel) {
       const rawSeconds = startedAt ? (performance.now() - startedAt) / 1000 : 0;
       const scoredSeconds = Math.max(0, rawSeconds + hitPenaltySeconds - collected.length);
-      timeLabel.textContent = `TIME ${scoredSeconds.toFixed(1)}s`;
+      timeLabel.textContent = t('sleigh.hud.time', { t: scoredSeconds.toFixed(1) });
     }
   }
   function finish() {
@@ -65,13 +66,14 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     const rawSeconds = (performance.now() - startedAt) / 1000;
     const elapsedSeconds = Math.max(.1, rawSeconds + hitPenaltySeconds - collected.length);
     document.getElementById('result-copy').textContent = '';
+    setText(document.getElementById('result-title'), null);
     document.getElementById('result-title').textContent = `${elapsedSeconds.toFixed(1)} s`;
     const scoreStatus=document.getElementById('score-status');
-    if(!getNickname())scoreStatus.textContent='Add a name at the top';
+    if(!getNickname())setText(scoreStatus,'score.addName');
     else {
-      scoreStatus.textContent='…';
+      setText(scoreStatus,null);scoreStatus.textContent='…';
       saveBestScore('sleighing-kiel',elapsedSeconds).then(saved=>{
-        scoreStatus.textContent=saved==='saved'?'★ New best':saved==='unchanged'?'':'Not saved';
+        setText(scoreStatus,saved==='saved'?'score.best':saved==='unchanged'?null:'score.notSaved');
       });
     }
     if (window.ArcadeAudio) window.ArcadeAudio.play('bell');
@@ -80,9 +82,9 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     if (state !== 'playing') return;
     state = 'lost';
     result.hidden = false;
-    document.getElementById('result-title').textContent = 'Out of lives';
+    setText(document.getElementById('result-title'), 'sleigh.out');
     document.getElementById('result-copy').textContent = '';
-    document.getElementById('score-status').textContent = '';
+    setText(document.getElementById('score-status'), null);
     if (window.ArcadeAudio) window.ArcadeAudio.play('storm');
   }
   function hitObstacle(messageText, obstacle) {
@@ -99,7 +101,8 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
       loseRun();
       return;
     }
-    message.textContent = `${messageText} +5 seconds · ${lives} ${lives === 1 ? 'life' : 'lives'} left.`;
+    setText(message, null);
+    message.textContent = lives === 1 ? t('sleigh.hitOne', { what: t(messageText) }) : t('sleigh.hit', { what: t(messageText), n: lives });
   }
   function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
   function drawPine(x, base, size, color='#25604f') {
@@ -232,7 +235,7 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     for(const ball of snowballs)drawSnowball(ball);
     drawSanta();
     if(state==='ready'){
-      ctx.fillStyle='rgba(14,24,45,.72)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff5df';ctx.textAlign='center';ctx.font='bold 28px Trebuchet MS,Arial';ctx.fillText('Pull the tree to the Institute!',W/2,H/2-12);ctx.font='18px Trebuchet MS,Arial';ctx.fillText('Use ← → and Space, or the buttons below.',W/2,H/2+23);
+      ctx.fillStyle='rgba(14,24,45,.72)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff5df';ctx.textAlign='center';ctx.font='bold 28px Trebuchet MS,Arial';ctx.fillText(t('sleigh.start1'),W/2,H/2-12);ctx.font='18px Trebuchet MS,Arial';ctx.fillText(t('sleigh.start2'),W/2,H/2+23);
     }
   }
   function update(dt) {
@@ -250,7 +253,7 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     for (const o of obstacles) {
       if (o.active === false) continue;
       if (player.x + player.w > o.x + 7 && player.x < o.x + o.w - 5 && player.y + player.h > GROUND - o.h + 9) {
-        hitObstacle('Snowy slip!', o);
+        hitObstacle('sleigh.slip', o);
         if (state !== 'playing') return;
       }
     }
@@ -259,11 +262,11 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
       ball.x-=ball.speed*dt;
       const overlaps=player.x+player.w>ball.x-14&&player.x<ball.x+14;
       if(overlaps&&player.y+player.h>GROUND-36){
-        hitObstacle('Snowball hit!', ball);
+        hitObstacle('sleigh.snowball', ball);
         if (state !== 'playing') return;
       }
     }
-    for(const g of gifts){const giftY=GROUND-70-(g%3)*22;const overlaps=player.x+player.w>g-9&&player.x<g+10&&player.y<giftY+8&&player.y+player.h>giftY-11;if(!collected.includes(g)&&overlaps){collected.push(g);message.textContent='A present rescued!';if(window.ArcadeAudio)window.ArcadeAudio.play('pickup');}}
+    for(const g of gifts){const giftY=GROUND-70-(g%3)*22;const overlaps=player.x+player.w>g-9&&player.x<g+10&&player.y<giftY+8&&player.y+player.h>giftY-11;if(!collected.includes(g)&&overlaps){collected.push(g);setText(message,'sleigh.present');if(window.ArcadeAudio)window.ArcadeAudio.play('pickup');}}
     camera=Math.max(0,Math.min(WORLD-W,player.x-240));updateHud();
     if(player.x>=WORLD-190)finish();
   }
@@ -278,6 +281,8 @@ import { getNickname, saveBestScore } from '../shared/leaderboards.js?v=20261209
     button.addEventListener('pointerdown',down);button.addEventListener('pointerup',up);button.addEventListener('pointercancel',up);button.addEventListener('lostpointercapture',up);
   });
   document.getElementById('restart-run').addEventListener('click',reset);
+  // Language switch: refresh HUD text and the canvas start screen.
+  window.addEventListener('arcade:langchange',()=>{updateHud();if(state!=='playing')draw();});
   instituteArt.addEventListener('load', draw);
   draw();
 })();

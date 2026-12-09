@@ -12,40 +12,40 @@
   <main class="game-main">
     <header class="game-header"><a class="back-link" href="../index.html" data-i18n="nav.back">← Arcade</a><div class="header-tools"><button class="player-name" type="button" data-player-name hidden></button><button class="lang-toggle" type="button" data-lang-toggle>EN DE</button><button class="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off" data-sound-toggle>♪</button></div></header>
     <section class="game-shell">
-      <div class="game-heading"><h1>Santa’s Supply Chain</h1></div>
+      <div class="game-heading"><h1 data-i18n="game.supply.title">Santa’s Supply Chain</h1></div>
       <div class="supply-game">
         <div class="supply-holiday-trim" aria-hidden="true"><img src="../assets/garland-pixel.svg" alt=""><img class="holiday-candle" src="../assets/candle-pixel.svg" alt=""><img class="holiday-cookie" src="../assets/gingerbread-pixel.svg" alt=""></div>
-        <p class="supply-intro">Place all four parcels. Cheap is risky; spreading out softens a storm.</p>
+        <p class="supply-intro" data-i18n="supply.intro"></p>
         <div class="supply-topline" aria-live="polite">
-          <span class="supply-stat">PARCELS <strong id="assigned-count">4 / 4</strong></span>
-          <span class="supply-stat">BUDGET <strong>12 snowcoins</strong></span>
-          <span class="supply-stat">ORDER COST <strong id="order-cost">4</strong></span>
-          <span class="supply-stat">IF ALL ARRIVE <strong id="best-score">+12 pts</strong></span>
+          <span class="supply-stat"><span data-i18n="supply.stat.parcels">PARCELS</span> <strong id="assigned-count">4 / 4</strong></span>
+          <span class="supply-stat"><span data-i18n="supply.stat.budget">BUDGET</span> <strong data-i18n="supply.stat.budgetValue">12 snowcoins</strong></span>
+          <span class="supply-stat"><span data-i18n="supply.stat.cost">ORDER COST</span> <strong id="order-cost">4</strong></span>
+          <span class="supply-stat"><span data-i18n="supply.stat.ifAll">IF ALL ARRIVE</span> <strong id="best-score">+12 pts</strong></span>
         </div>
         <div class="supplier-grid" id="supplier-grid">
           <article class="supplier-card" data-supplier="home">
-            <div class="supplier-icon" aria-hidden="true"><img src="../assets/supply-chain/supplier-home.svg" alt=""></div><div><span class="supplier-type">RESHORE · LOCAL</span><h2>North Pole Workshop</h2></div>
-            <div class="supplier-stats"><span>Cost: <strong>3 coins</strong></span><span>Storm risk: <strong>None</strong></span><span>Capacity: <strong>4 parcels</strong></span></div>
-            <div class="allocation-row"><span>Orders here</span><div class="allocation-controls"><button type="button" data-step="-1" aria-label="Send one fewer parcel to North Pole">−</button><span class="allocation-count" data-count>0</span><button type="button" data-step="1" aria-label="Send one more parcel to North Pole">+</button></div></div>
+            <div class="supplier-icon" aria-hidden="true"><img src="../assets/supply-chain/supplier-home.svg" alt=""></div><div><span class="supplier-type" data-i18n="supply.home.type"></span><h2 data-i18n="supply.home.name"></h2></div>
+            <div class="supplier-stats"><span><span data-i18n="supply.label.cost"></span> <strong data-cost></strong></span><span><span data-i18n="supply.label.risk"></span> <strong data-i18n="supply.risk.none"></strong></span><span><span data-i18n="supply.label.capacity"></span> <strong data-i18n="supply.capacity"></strong></span></div>
+            <div class="allocation-row"><span data-i18n="supply.ordersHere"></span><div class="allocation-controls"><button type="button" data-step="-1" data-step-label="fewer">−</button><span class="allocation-count" data-count>0</span><button type="button" data-step="1" data-step-label="more">+</button></div></div>
           </article>
           <article class="supplier-card" data-supplier="friend">
-            <div class="supplier-icon" aria-hidden="true"><img src="../assets/supply-chain/supplier-friend.svg" alt=""></div><div><span class="supplier-type">FRIENDSHORE · BALTIC PARTNER</span><h2>Snowy Harbour Workshop</h2></div>
-            <div class="supplier-stats"><span>Cost: <strong>2 coins</strong></span><span>Storm risk: <strong>1 in 5</strong></span><span>Capacity: <strong>4 parcels</strong></span></div>
-            <div class="allocation-row"><span>Orders here</span><div class="allocation-controls"><button type="button" data-step="-1" aria-label="Send one fewer parcel to the Baltic partner">−</button><span class="allocation-count" data-count>0</span><button type="button" data-step="1" aria-label="Send one more parcel to the Baltic partner">+</button></div></div>
+            <div class="supplier-icon" aria-hidden="true"><img src="../assets/supply-chain/supplier-friend.svg" alt=""></div><div><span class="supplier-type" data-i18n="supply.friend.type"></span><h2 data-i18n="supply.friend.name"></h2></div>
+            <div class="supplier-stats"><span><span data-i18n="supply.label.cost"></span> <strong data-cost></strong></span><span><span data-i18n="supply.label.risk"></span> <strong data-i18n="supply.risk.oneInFive"></strong></span><span><span data-i18n="supply.label.capacity"></span> <strong data-i18n="supply.capacity"></strong></span></div>
+            <div class="allocation-row"><span data-i18n="supply.ordersHere"></span><div class="allocation-controls"><button type="button" data-step="-1" data-step-label="fewer">−</button><span class="allocation-count" data-count>0</span><button type="button" data-step="1" data-step-label="more">+</button></div></div>
           </article>
           <article class="supplier-card" data-supplier="distant">
-            <div class="supplier-icon" aria-hidden="true"><img src="../assets/supply-chain/supplier-distant.svg" alt=""></div><div><span class="supplier-type">GLOBAL SOURCING · LOW COST</span><h2>Faraway Toy Port</h2></div>
-            <div class="supplier-stats"><span>Cost: <strong>1 coin</strong></span><span>Storm risk: <strong>2 in 5</strong></span><span>Capacity: <strong>4 parcels</strong></span></div>
-            <div class="allocation-row"><span>Orders here</span><div class="allocation-controls"><button type="button" data-step="-1" aria-label="Send one fewer parcel to Faraway Toy Port">−</button><span class="allocation-count" data-count>4</span><button type="button" data-step="1" aria-label="Send one more parcel to Faraway Toy Port">+</button></div></div>
+            <div class="supplier-icon" aria-hidden="true"><img src="../assets/supply-chain/supplier-distant.svg" alt=""></div><div><span class="supplier-type" data-i18n="supply.distant.type"></span><h2 data-i18n="supply.distant.name"></h2></div>
+            <div class="supplier-stats"><span><span data-i18n="supply.label.cost"></span> <strong data-cost></strong></span><span><span data-i18n="supply.label.risk"></span> <strong data-i18n="supply.risk.twoInFive"></strong></span><span><span data-i18n="supply.label.capacity"></span> <strong data-i18n="supply.capacity"></strong></span></div>
+            <div class="allocation-row"><span data-i18n="supply.ordersHere"></span><div class="allocation-controls"><button type="button" data-step="-1" data-step-label="fewer">−</button><span class="allocation-count" data-count>4</span><button type="button" data-step="1" data-step-label="more">+</button></div></div>
           </article>
         </div>
-        <p class="supplier-risk-note">Weather forecast: 2 of 5 cards hit the distant port, 1 of 5 hits the Baltic route, and 2 of 5 are clear. The card is drawn after you dispatch; storms only delay parcels on the affected route.</p>
-        <div class="dispatch-row"><p id="dispatch-guidance">All four parcels are assigned. Each delivered present earns 4 points; sourcing costs are deducted whether the parcel arrives or not.</p><button class="pixel-button" type="button" id="dispatch-button">Dispatch presents <span aria-hidden="true">→</span></button></div>
-        <div class="storm-reveal" id="storm-reveal" hidden aria-live="polite"><img class="storm-icon" id="storm-icon" src="../assets/supply-chain/storm.svg" alt=""><div><h2 id="storm-title">Snowstorm!</h2><p id="storm-copy"></p><p class="score-pill" id="score-result"></p><p class="leaderboard-submit-status" id="leaderboard-status" role="status"></p></div></div>
-        <div class="supply-controls"><a class="secondary-button" href="../index.html">Choose another game</a><button class="pixel-button" id="replay-button" type="button" hidden>Play again <span aria-hidden="true">↻</span></button></div>
+        <p class="supplier-risk-note" data-i18n="supply.riskNote"></p>
+        <div class="dispatch-row"><p id="dispatch-guidance"></p><button class="pixel-button" type="button" id="dispatch-button"><span data-i18n="supply.dispatch">Dispatch presents</span> <span aria-hidden="true">→</span></button></div>
+        <div class="storm-reveal" id="storm-reveal" hidden aria-live="polite"><img class="storm-icon" id="storm-icon" src="../assets/supply-chain/storm.svg" alt=""><div><h2 id="storm-title"></h2><p id="storm-copy"></p><p class="score-pill" id="score-result"></p><p class="leaderboard-submit-status" id="leaderboard-status" role="status"></p></div></div>
+        <div class="supply-controls"><a class="secondary-button" href="../index.html" data-i18n="common.otherGame">Choose another game</a><button class="pixel-button" id="replay-button" type="button" hidden><span data-i18n="common.playAgain">Play again</span> <span aria-hidden="true">↻</span></button></div>
       </div>
     </section>
   </main>
-  <script type="module" src="game.js?v=20261209-3"></script>
+  <script type="module" src="game.js?v=20261209-5"></script>
 </body>
 </html>
