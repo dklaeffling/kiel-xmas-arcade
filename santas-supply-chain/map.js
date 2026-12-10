@@ -50,10 +50,11 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
 const ease = x => { x = clamp01(x); return x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2; };
 const lerp = (a, b, k) => a + (b - a) * k;
 // Where a parcel sits on its route in the look view, from the weeks left until it arrives.
+// A parcel due this week waits before the storm spot (HIT_AT.distant), so a storm never sends it backwards.
 function spot(item, week) {
   if (item.supplier !== 'distant') return 0.15;
   const left = item.arriveWeek - week;
-  return left <= 0 ? 0.84 : left === 1 ? 0.5 : 0.22;
+  return left <= 0 ? 0.66 : left === 1 ? 0.5 : 0.22;
 }
 
 export function createMap(canvas) {
